@@ -674,9 +674,6 @@
     margin-block: clamp(3rem, 9vh, 6rem) clamp(1.75rem, 5vh, 3rem);
   }
   .film-card {
-    /* how far this frame has got, each one a little after the last */
-    --q: clamp(0, (var(--p) - var(--t)) / 0.62, 1);
-    --left: calc(1 - var(--q) * var(--q));
     position: relative;
     grid-area: 1 / 1;
     width: var(--c);
@@ -685,7 +682,12 @@
     border-radius: 0.875rem;
     background: #0d0c0b;
     box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.9);
-    transform: translate(calc(var(--w) * var(--x) * var(--left)), calc(var(--w) * var(--y) * var(--left))) rotate(calc(var(--a) * var(--left)));
+    transform: translate(calc(var(--w) * var(--x)), calc(var(--w) * var(--y))) rotate(var(--a));
+  }
+  /* each frame goes in a little after the last */
+  .film-stage[data-in] .film-card {
+    transform: translate(0, 0) rotate(0deg);
+    transition: transform 1100ms cubic-bezier(0.65, 0, 0.3, 1) calc(var(--t) * 2s);
   }
   .film-card-0 { --x: -0.86; --y: -0.72; --a: -5deg; --t: 0.1; }
   .film-card-1 { --x: 0.88; --y: -0.62; --a: 4deg; --t: 0.16; }
@@ -908,6 +910,10 @@
   [data-shot] .other {
     transform: translate(var(--x), var(--y)) rotate(var(--r));
     transition: opacity 300ms linear;
+  }
+  .film-stage[data-in] .film-card {
+    transform: translate(calc(var(--w) * var(--x)), calc(var(--w) * var(--y))) rotate(var(--a));
+    transition: none;
   }
   .roll-film {
     transition: none;

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll } from "motion/react";
+import { useInView } from "motion/react";
 import { PlayToggle, usePlayback } from "@/components/playback";
 import { FAME } from "@/lib/fame";
 
@@ -13,20 +13,21 @@ const CUT = 0.6;
 export function Film() {
   const ref = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const still = useReducedMotion();
   const { wants, playing, toggle } = usePlayback(ref);
-  const { scrollYProgress } = useScroll({ target: stage, offset: ["start 0.72", "center 0.36"] });
+  // once the photos show, they all go in on their own, wherever the scrolling stops
+  const seen = useInView(stage, { once: true, margin: "0px 0px -10% 0px" });
 
   return (
     <section ref={ref} className="film" data-quiet data-playing={playing || undefined}>
       <h2 className="wrap display-lg text-center text-balance">
         <span className="font-light">Each night, they become</span> one film.
       </h2>
-      <motion.div
+      <div
         ref={stage}
         aria-hidden
         className="film-stage"
-        style={{ "--p": still ? 0 : scrollYProgress, "--cut": `${CUT}s`, "--all": `${CUT * FAME.length}s` } as React.CSSProperties}
+        data-in={seen || undefined}
+        style={{ "--cut": `${CUT}s`, "--all": `${CUT * FAME.length}s` } as React.CSSProperties}
       >
         {FAME.map(({ src, at }, i) => (
           <div key={src} className={`film-card film-card-${i}`}>
@@ -54,7 +55,7 @@ export function Film() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
       <PlayToggle wants={wants} name="tonight's film" onToggle={toggle} />
     </section>
   );

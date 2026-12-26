@@ -38,33 +38,19 @@ function Card({ id, depth, order, onGone, onOut }: CardProps) {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-320, 320], still ? [0, 0] : [-11, 11]);
   const fade = useMotionValue(1);
-  /** Space between the resting card and the right edge of the screen. */
-  const room = useRef(0);
-  const tag = useRef<HTMLSpanElement>(null);
-  const badge = useTransform(x, [18, 95], [0, 1]);
-  // stays in the top right of whatever part of the photo is still on screen
-  const badgeX = useTransform(x, (v) => {
-    const most = tag.current ? card.current!.offsetWidth - tag.current.offsetWidth - 40 : 0;
-    return -Math.min(most, Math.max(0, v - room.current));
-  });
-  const badgeScale = useTransform(x, [18, 95], [0.82, 1]);
+  const badge = useTransform(x, [10, 45], [0, 1]);
   const leaving = useRef(false);
-
-  const measure = () => {
-    const rest = card.current!.parentElement!.getBoundingClientRect();
-    room.current = innerWidth - rest.right;
-    return rest;
-  };
 
   // Both ways share one distance, one duration and one fade, so a pass leaves exactly like a whoa.
   const leave = useCallback(
     async (way: Way, speed?: number) => {
       if (leaving.current) return;
       leaving.current = true;
-      const rest = measure();
+      const rest = card.current!.parentElement!.getBoundingClientRect();
       if (way > 0) eyeBus.current?.ripple(rest.left + rest.width / 2, rest.top + rest.height / 2);
-      // a button press pauses first, so you see what it did
-      if (speed === undefined) await animate(x, way * 104, { duration: 0.26, ease: [0.23, 1, 0.32, 1] });
+      // a button press pauses first, while the badge is still on screen, so you see what it did
+      const pause = Math.min(104, innerWidth - rest.right + 6);
+      if (speed === undefined) await animate(x, way * pause, { duration: 0.26, ease: [0.23, 1, 0.32, 1] });
       onGone(id);
       if (still) await animate(fade, 0, { duration: 0.3, ease: "linear" });
       else {
@@ -96,7 +82,6 @@ function Card({ id, depth, order, onGone, onOut }: CardProps) {
       dragElastic={1}
       dragConstraints={{ left: 0, right: 0 }}
       dragTransition={{ bounceStiffness: 320, bounceDamping: 28 }}
-      onDragStart={measure}
       onDragEnd={(_, { offset, velocity }) => {
         const far = Math.abs(offset.x) > card.current!.offsetWidth * 0.3;
         const fast = Math.abs(velocity.x) > 220 && Math.abs(offset.x) > 30 && offset.x * velocity.x > 0;
@@ -105,7 +90,7 @@ function Card({ id, depth, order, onGone, onOut }: CardProps) {
     >
       <motion.div className="deck-face" style={{ opacity: fade }}>
         <Image src={`/photos/${photo.src}.webp`} alt={depth === 0 ? photo.alt : ""} fill sizes="380px" loading="eager" fetchPriority="low" draggable={false} />
-        <motion.span ref={tag} aria-hidden className="deck-badge glass" style={{ x: badgeX, opacity: badge, scale: badgeScale }}>
+        <motion.span aria-hidden className="deck-badge glass" style={{ opacity: badge }}>
           whoa
         </motion.span>
       </motion.div>

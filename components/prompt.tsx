@@ -54,7 +54,7 @@ export function Prompt() {
           <Image src="/photos/blossom-soft.webp" alt="" fill sizes="360px" loading="eager" fetchPriority="low" className="camera-soft" />
           <span ref={flash} aria-hidden className="camera-flash" />
           <p className="camera-prompt glass">
-            <span className="text-muted-foreground">Prompt</span> A reflection
+            <span className="text-muted-foreground">Prompt</span> <b className="ml-[0.2em] font-medium [word-spacing:0.08em]">A reflection</b>
           </p>
           <button type="button" className="shutter" onClick={shoot} aria-label={shot ? "Take it again" : "Take the shot"}>
             <i />
