@@ -1,0 +1,257 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { EyeEngine, type EyeEvent, type EyeFrame } from "@/lib/eye-engine";
+import { eyeBus } from "@/lib/eye-bus";
+import { lockIntro, type IntroLock } from "@/lib/intro-lock";
+import { Button } from "@/components/ui/button";
+import { LiveEye } from "@/components/live-eye";
+import { WaitlistForm } from "@/components/waitlist";
+
+type Box = { x: number; y: number; w: number; h: number };
+
+const clamp = (x: number) => Math.min(1, Math.max(0, x));
+const LETTERS = ["w", "h", "o", "a", "?"];
+
+/** Position on the page, ignoring any transform an entrance animation has applied. */
+function box(el: HTMLElement): Box {
+  let x = 0;
+  let y = 0;
+  for (let n: HTMLElement | null = el; n; n = n.offsetParent as HTMLElement | null) {
+    x += n.offsetLeft;
+    y += n.offsetTop;
+  }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+
+function measurePage(root: HTMLElement, canvas: HTMLCanvasElement) {
+  const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+  const word = box($(".whoa"));
+  const pad = word.h * 0.25;
+  return {
+    o: box($(".whoa-o")),
+    word: { x: word.x - pad, y: word.y - pad, w: word.w + pad * 2, h: word.h + pad * 2, base: box($(".whoa-base")).y },
+    copy: box($(".hero-copy")),
+    hero: box(root),
+    join: box(document.getElementById("join")!),
+    joinCopy: box(document.getElementById("join-copy")!),
+    w: canvas.clientWidth,
+    h: innerHeight,
+  };
+}
+
+/** The live eye behind the whole page, and the hero it lands in. */
+export function Experience() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const hero = useRef<HTMLElement>(null);
+  const [on, setOn] = useState<EyeEvent[]>([]);
+  const [failed, setFailed] = useState(false);
+  const landed = on.includes("impact");
+
+  useEffect(() => {
+    const root = hero.current!;
+    const node = canvas.current!;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let layout = measurePage(root, node);
+    let engine: EyeEngine | null = null;
+    let live = true;
+    const lock: IntroLock | null = eyeBus.played ? null : lockIntro(() => engine?.skip());
+    /** Skips the intro. Before the eye has loaded, letting go of the page means it won't play. */
+    const hurry = () => {
+      engine?.skip();
+      if (!eyeBus.current) lock?.release();
+    };
+
+    const show = (...e: EyeEvent[]) => {
+      if (!live) return;
+      setOn((s) => [...new Set([...s, ...e])]);
+      if (e.includes("lettered")) lock?.release();
+    };
+    const giveUp = () => {
+      if (live) setFailed(true);
+      show("start", "words", "impact", "lettered");
+    };
+
+    const frame = (): EyeFrame => {
+      const y = scrollY;
+      const { o, word, copy, w, h, join, joinCopy: c } = layout;
+      const common = { oRadius: o.w / 2 };
+      if (y > layout.hero.h) {
+        const half = Math.max(c.w, Math.min(w * 0.9, c.h)) / 2;
+        const x = c.x + c.w / 2;
+        const top = c.y + c.h / 2 - y;
+        return { ...common, x, y: top, pupil: half * 1.12, calm: [x, top, c.w / 2, c.h / 2], dive: clamp((join.y - y - h * 0.12) / (h * 0.62)), word: null };
+      }
+      return {
+        ...common,
+        x: o.x + o.w / 2,
+        y: o.y + o.h / 2 - y,
+        pupil: word.w / 2,
+        calm: [copy.x + copy.w / 2, copy.y + copy.h / 2 - y, copy.w / 2, copy.h / 2],
+        // on a tall screen the next words come up through the ring, so it clears sooner
+        dive: clamp((y - h * 0.02) / (h * (w < h ? 0.36 : 0.72))),
+        word: { ...word, y: word.y - y, base: word.base - y },
+      };
+    };
+
+    /** Draws "whoa?" into a texture, letter by letter, where the browser laid it out. */
+    const letter = async () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const whoa = root.querySelector<HTMLElement>(".whoa")!;
+      const img = root.querySelector<HTMLImageElement>(".whoa-o img")!;
+      await img.decode().catch(() => {});
+      if (!live || !engine) return;
+      const { word, o } = layout;
+      const c = document.createElement("canvas");
+      c.width = Math.round(word.w * dpr);
+      c.height = Math.round(word.h * dpr);
+      const ctx = c.getContext("2d")!;
+      const css = getComputedStyle(whoa);
+      ctx.scale(dpr, dpr);
+      ctx.translate(-word.x, -word.y);
+      ctx.font = `600 ${css.fontSize} ${css.fontFamily}`;
+      ctx.fillStyle = css.color;
+      whoa.querySelectorAll<HTMLElement>(".whoa-letter").forEach((l) => ctx.fillText(l.textContent!, box(l).x, word.base));
+      const r = o.w / 2;
+      ctx.translate(o.x + r, o.y + r);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, 7);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.89, 0, 7);
+      ctx.clip();
+      if (img.naturalWidth) ctx.drawImage(img, -r, -r, r * 2, r * 2);
+      engine.setWord(c);
+    };
+
+    let queued = 0;
+    let size = "";
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(queued);
+      queued = requestAnimationFrame(() => {
+        layout = measurePage(root, node);
+        const now = `${node.clientWidth}x${node.clientHeight}`;
+        if (now !== size) engine?.resize();
+        size = now;
+        engine?.redraw();
+        void letter();
+      });
+    });
+
+    let lastY = scrollY;
+    const onScroll = () => {
+      // the page is locked during the intro, so only a restored position or a jump gets here
+      if (scrollY > 40 && lock?.held) {
+        hurry();
+        lock.release();
+      }
+      engine?.stir(Math.abs(scrollY - lastY) / 260);
+      engine?.redraw();
+      lastY = scrollY;
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") engine?.movePointer(e.clientX, e.clientY);
+    };
+    const onLeave = () => engine?.leavePointer();
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as Element).closest("a,button,input,form,[data-quiet]")) engine?.wave(0.8);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") hurry();
+    };
+    // tabbing on into the page
+    const onFocus = (e: FocusEvent) => {
+      if (lock?.held && !(e.target as Element).closest(".skip")) hurry();
+    };
+
+    (async () => {
+      const late = (ms: number) => new Promise<never>((_, no) => setTimeout(() => no(new Error("The eye took too long to load")), ms));
+      try {
+        const family = getComputedStyle(root).fontFamily;
+        await Promise.race([document.fonts.load(`600 40px ${family}`), late(6000)]);
+        if (!live) return;
+        layout = measurePage(root, node);
+        engine = new EyeEngine(node, { still, frame, onEvent: (e) => show(e), onFail: giveUp });
+        await Promise.race([engine.load(), late(8000)]);
+        await letter();
+        if (!live) return;
+        eyeBus.current = engine;
+        observer.observe(document.body);
+        observer.observe(node);
+        lock?.renew();
+        engine.start(!!lock?.held && scrollY < 40);
+        eyeBus.played = true;
+      } catch {
+        engine?.destroy();
+        engine = null;
+        giveUp();
+      }
+    })();
+
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("pointermove", onMove, { passive: true });
+    addEventListener("pointerdown", onDown, { passive: true });
+    addEventListener("keydown", onKey);
+    addEventListener("focusin", onFocus);
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      live = false;
+      cancelAnimationFrame(queued);
+      observer.disconnect();
+      removeEventListener("scroll", onScroll);
+      removeEventListener("pointermove", onMove);
+      removeEventListener("pointerdown", onDown);
+      removeEventListener("keydown", onKey);
+      removeEventListener("focusin", onFocus);
+      lock?.destroy();
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      if (eyeBus.current === engine) eyeBus.current = null;
+      engine?.destroy();
+    };
+  }, []);
+
+  return (
+    <>
+      <canvas ref={canvas} aria-hidden className="stage" data-failed={failed || undefined} data-live={on.length > 0 || undefined} />
+      <section ref={hero} id="top" className="hero" data-on={on.join(" ")} data-plain={failed || undefined}>
+        <h1 aria-label="What makes you go whoa?">
+          <span aria-hidden className="motto">
+            <span className="font-light">What</span> <span>makes</span> <span className="font-semibold">you</span>{" "}
+            <span className="font-light">go</span>
+          </span>
+          <span aria-hidden className="whoa">
+            {LETTERS.map((l) =>
+              l === "o" ? (
+                <span key={l} className="whoa-o">
+                  <LiveEye src="/eye/iris.webp" range={0.06} className="live-eye-ring" />
+                </span>
+              ) : (
+                <span key={l} className="whoa-letter">
+                  {l}
+                </span>
+              ),
+            )}
+            <i className="whoa-base" />
+          </span>
+        </h1>
+        <Button variant="glass" className="skip" data-gone={landed || undefined} tabIndex={landed ? -1 : 0} onClick={(e) => {
+            eyeBus.current?.skip();
+            // left focused, it would swallow the space bar once hidden
+            e.currentTarget.blur();
+          }}
+        >
+          Skip intro
+        </Button>
+        <div className="hero-copy">
+          <p className="hero-line">
+            A new era of personal social media. <span>One photo a day, through everyone&rsquo;s eyes.</span>
+          </p>
+          <WaitlistForm />
+        </div>
+        <a href="#how" className="more glass">
+          How it works
+        </a>
+      </section>
+    </>
+  );
+}

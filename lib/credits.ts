@@ -1,0 +1,28 @@
+export type Credit = { title: string; by: string; url: string; cc0: boolean; note: string };
+
+export const CREDITS: Credit[] = [
+  { title: "House with house-in-puddle", by: "Jack Wallsten", url: "https://www.flickr.com/photos/jackwallsten/19614854191/", cc0: false, note: "AI-upscaled, number plate blurred" },
+  { title: "Sidewalk trees", by: "Ruth and Dave", url: "https://www.flickr.com/photos/ruthanddave/52996943944/", cc0: false, note: "AI-upscaled" },
+  { title: "Puddle People 6", by: "andressolo", url: "https://www.flickr.com/photos/andressolo/14867816598/", cc0: false, note: "AI-upscaled" },
+  { title: "Stop! Puddle!", by: "judithjackson957", url: "https://www.flickr.com/photos/130010035@N04/51319341946/", cc0: false, note: "AI-upscaled" },
+  { title: "Harbour Centre at my feet", by: "Peggy2012CREATIVELENZ", url: "https://www.flickr.com/photos/73230975@N03/7339592090/", cc0: false, note: "AI-upscaled" },
+  { title: "Traffic safety mirror", by: "Matthew Paul Argall", url: "https://www.flickr.com/photos/79157069@N03/40529304482/", cc0: false, note: "AI-upscaled" },
+  { title: "Bloomsbury on a rainy day", by: "Donnchadh H", url: "https://www.flickr.com/photos/duncanh1/45203204242/", cc0: false, note: "AI-upscaled" },
+  { title: "Jack London Square reflection in the Christmas tree ornament", by: "Hitchster", url: "https://www.flickr.com/photos/hitchster/3033067096/", cc0: false, note: "AI-upscaled" },
+  { title: "IMG_0116", by: "Under the same moon...", url: "https://www.flickr.com/photos/71119007@N03/8525312702/", cc0: false, note: "AI-upscaled" },
+  { title: "Mind the puddle...", by: "Julie anne Johnson", url: "https://www.flickr.com/photos/pyride/48809579262/", cc0: false, note: "AI-upscaled, number plate blurred" },
+  { title: "Day 151 of 365: flooded prague", by: "Arek Olek", url: "https://www.flickr.com/photos/arekolek/9409428663/", cc0: false, note: "AI-upscaled" },
+  { title: "Don't Look Back", by: "Shelby L. Bell", url: "https://www.flickr.com/photos/vwcampin/50072339611/", cc0: false, note: "AI-upscaled" },
+  { title: "Church of St Michael Reflected in a Puddle in the Disabled Parking Bays", by: "Michael Alford", url: "https://www.flickr.com/photos/michael_tradovate/53954427912/", cc0: false, note: "AI-upscaled" },
+  { title: "Great St. Mary's in a puddle", by: "James Bowe", url: "https://www.flickr.com/photos/jamesrbowe/3237214972/", cc0: false, note: "AI-upscaled" },
+  { title: "Glass Glass Glass", by: "lamdogjunkie", url: "https://www.flickr.com/photos/lamdogjunkie/9665274679/", cc0: false, note: "AI-upscaled" },
+  { title: "context", by: "Jeremy Noble", url: "https://www.flickr.com/photos/uberculture/56725708/", cc0: false, note: "AI-upscaled" },
+  { title: "Reflets - The revenge of reflection !", by: "Délirante bestiole [la poésie des goupils]", url: "https://www.flickr.com/photos/86778817@N00/86369789/", cc0: false, note: "AI-upscaled" },
+  { title: "Mountains by lake Tovel (Unsplash).jpg", by: "Pietro De Grandi", url: "https://commons.wikimedia.org/wiki/File:Mountains_by_lake_Tovel_(Unsplash).jpg", cc0: true, note: "placed inside a pupil" },
+  { title: "2013.04 - 'Reflections in a puddle of rain & a shop-window'…", by: "Fons Heijnsbroek", url: "https://www.flickr.com/photos/city-amsterdam/12049724866/", cc0: true, note: "AI-upscaled, number plate blurred" },
+  { title: "Bloomin (Unsplash).jpg", by: "Redd Angelo", url: "https://commons.wikimedia.org/wiki/File:Bloomin_(Unsplash).jpg", cc0: true, note: "a blurred copy is used for the focus effect" },
+  { title: "Window reflection cn tower (Unsplash).jpg", by: "Nadine Shaabana", url: "https://commons.wikimedia.org/wiki/File:Window_reflection_cn_tower_(Unsplash).jpg", cc0: true, note: "AI-upscaled" },
+  { title: "Our Past is Behind Us. (Unsplash).jpg", by: "Jake Weirick", url: "https://commons.wikimedia.org/wiki/File:Our_Past_is_Behind_Us._(Unsplash).jpg", cc0: true, note: "AI-upscaled" },
+  { title: "Eye Contact (Unsplash).jpg", by: "Jordan Whitfield", url: "https://commons.wikimedia.org/wiki/File:Eye_Contact_(Unsplash).jpg", cc0: true, note: "iris recoloured in nine shades, reflections added in the pupils" },
+  { title: "Reflections", by: "Chuck Grimmett", url: "https://www.flickr.com/photos/cagrimmett/1088144516/", cc0: true, note: "AI-upscaled" },
+];
