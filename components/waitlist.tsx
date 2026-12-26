@@ -7,10 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LiveEye } from "@/components/live-eye";
 import { eyeBus } from "@/lib/eye-bus";
+import { EMAIL } from "@/lib/email";
 import { joinWaitlist } from "@/lib/join-waitlist";
 import { cn } from "@/lib/utils";
 
-const EMAIL = /^[^\s@,;<>()[\]\\"]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
 const Joined = createContext<{ email: string | null; setEmail: (e: string | null) => void }>({ email: null, setEmail: () => {} });
 
 /** Both forms on the page share this, so joining in one shows in the other. */
@@ -27,12 +27,13 @@ export function WaitlistForm({ className }: { className?: string }) {
   const input = useRef<HTMLInputElement>(null);
   const done = useRef<HTMLDivElement>(null);
   const mine = useRef(false);
+  const busy = useRef(false);
   const id = useId();
   const still = useReducedMotion();
 
   async function submit(e: FormEvent) {
     e.preventDefault();
-    if (pending) return;
+    if (busy.current) return;
     const value = email.trim();
     if (!EMAIL.test(value)) {
       setError(value ? "That email doesn’t look right." : "Enter your email to join.");
@@ -40,6 +41,7 @@ export function WaitlistForm({ className }: { className?: string }) {
       return;
     }
     setError("");
+    busy.current = true;
     setPending(true);
     try {
       await joinWaitlist(value);
@@ -48,8 +50,9 @@ export function WaitlistForm({ className }: { className?: string }) {
       eyeBus.current?.wave(1.3, 1700);
     } catch {
       setError("That didn’t go through. Try again in a moment.");
-      input.current?.focus();
+      input.current?.focus({ preventScroll: true });
     } finally {
+      busy.current = false;
       setPending(false);
     }
   }
@@ -116,6 +119,7 @@ export function WaitlistForm({ className }: { className?: string }) {
                 maxLength={254}
                 placeholder="Your email"
                 value={email}
+                readOnly={pending}
                 aria-invalid={!!error}
                 aria-describedby={error ? `${id}-error` : undefined}
                 onChange={(e) => {
