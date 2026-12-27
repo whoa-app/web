@@ -77,6 +77,10 @@
     touch-action: pinch-zoom;
     overscroll-behavior: none;
   }
+  /* Only past the hero, so pulling down at the top still refreshes. */
+  html[data-deep] {
+    overscroll-behavior-y: none;
+  }
   /* Without a reserved gutter, hiding the scrollbar would shift the page. */
   @supports (scrollbar-gutter: stable) {
     html[data-intro]:not([data-intro="over"]) {
@@ -85,6 +89,10 @@
   }
   body {
     @apply text-foreground;
+    overflow-x: clip;
+  }
+  /* A phone would widen the whole page to fit a card leaving to the right. */
+  main {
     overflow-x: clip;
   }
   a,
@@ -590,6 +598,7 @@
     user-select: none;
   }
   .deck-face {
+    will-change: transform, opacity;
     position: relative;
     height: 100%;
     overflow: hidden;

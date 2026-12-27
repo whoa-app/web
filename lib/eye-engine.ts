@@ -81,6 +81,8 @@ export class EyeEngine {
   private maxDpr = 2;
   private slow = { n: 0, sum: 0 };
   private dead = false;
+  private restUntil = 0;
+  private touch = matchMedia("(pointer: coarse)").matches;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -179,6 +181,11 @@ export class EyeEngine {
     this.hits = [...this.hits.slice(-2), { x, y, at: this.time }];
   }
 
+  /** Holds the picture still for a moment on touch screens, to leave the phone's graphics chip free for a gesture. */
+  rest(ms: number) {
+    if (this.touch) this.restUntil = Math.max(this.restUntil, performance.now() + ms);
+  }
+
   movePointer(x: number, y: number) {
     if (!this.pointer.on && !this.pointer.ton) Object.assign(this.pointer, { x, y });
     Object.assign(this.pointer, { tx: x, ty: y, ton: 1 });
@@ -253,6 +260,10 @@ export class EyeEngine {
 
   private tick = (now: number) => {
     this.raf = requestAnimationFrame(this.tick);
+    if (now < this.restUntil) {
+      this.last = 0;
+      return;
+    }
     const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 1 / 60;
     // deep in the page only the liquid shows, so half the frames are enough
     if (this.dive >= 1 && (this.skipFrame = !this.skipFrame)) return;

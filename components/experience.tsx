@@ -145,6 +145,8 @@ export function Experience() {
         hurry();
         lock.release();
       }
+      // past the hero the page stops dead at its end, or the bounce would show the eye under the footer
+      document.documentElement.toggleAttribute("data-deep", scrollY > innerHeight);
       engine?.stir(Math.abs(scrollY - lastY) / 260);
       engine?.redraw();
       lastY = scrollY;
@@ -204,6 +206,7 @@ export function Experience() {
       removeEventListener("keydown", onKey);
       removeEventListener("focusin", onFocus);
       lock?.destroy();
+      document.documentElement.removeAttribute("data-deep");
       document.documentElement.removeEventListener("pointerleave", onLeave);
       if (eyeBus.current === engine) eyeBus.current = null;
       engine?.destroy();

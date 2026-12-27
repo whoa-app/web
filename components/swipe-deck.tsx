@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { eyeBus } from "@/lib/eye-bus";
 
@@ -18,8 +18,6 @@ const PHOTOS = [
 ];
 
 type Way = 1 | -1;
-/** Seconds a card takes to leave. */
-const LEAVE = 1;
 
 type CardProps = {
   id: number;
@@ -37,32 +35,42 @@ function Card({ id, depth, order, onGone, onOut }: CardProps) {
   const still = useReducedMotion();
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-320, 320], still ? [0, 0] : [-11, 11]);
-  const fade = useMotionValue(1);
-  const badge = useTransform(x, [10, 45], [0, 1]);
+  const shown = useTransform(x, [10, 45], [0, 1]);
+  const face = useRef<HTMLDivElement>(null);
+  const badge = useRef<HTMLSpanElement>(null);
   const leaving = useRef(false);
 
   // Both ways share one distance, one duration and one fade, so a pass leaves exactly like a whoa.
+  // It runs on the compositor, so nothing else the page is doing can make it stutter.
   const leave = useCallback(
-    async (way: Way, speed?: number) => {
+    async (way: Way, speed = 0) => {
       if (leaving.current) return;
       leaving.current = true;
+      x.stop();
+      const el = face.current!;
       const rest = card.current!.parentElement!.getBoundingClientRect();
-      if (way > 0) eyeBus.current?.ripple(rest.left + rest.width / 2, rest.top + rest.height / 2);
-      // a button press pauses first, while the badge is still on screen, so you see what it did
-      const pause = Math.min(104, innerWidth - rest.right + 6);
-      if (speed === undefined) await animate(x, way * pause, { duration: 0.26, ease: [0.23, 1, 0.32, 1] });
-      onGone(id);
-      if (still) await animate(fade, 0, { duration: 0.3, ease: "linear" });
-      else {
-        const far = Math.max(rest.right, innerWidth - rest.left) + rest.width * 0.15;
-        animate(fade, 0, { duration: LEAVE * 0.65, delay: LEAVE * 0.2, ease: "linear" });
-        // sets off at the speed of the finger, with a slow start when there wasn't one
-        const pace = Math.min(2.2, Math.max(0.35, ((speed ?? 0) * LEAVE) / far));
-        await animate(x, way * far, { duration: LEAVE, ease: [0.42, 0.42 * pace, 0.6, 1] });
+      const far = Math.max(rest.right, innerWidth - rest.left) + rest.width * 0.15 - Math.abs(x.get());
+      const slowest = 320 + far * 0.24;
+      const duration = still ? 300 : speed ? Math.max(260, Math.min(slowest, (far / speed) * 1500)) : slowest + 60;
+      // sets off at the speed of the finger, and gathers speed when there wasn't one
+      const pace = Math.min(3.2, Math.max(0.5, (speed * duration) / 1000 / far));
+      const easing = `cubic-bezier(0.3, ${0.3 * pace}, 0.7, 0.9)`;
+
+      eyeBus.current?.rest(duration);
+      if (way > 0) {
+        eyeBus.current?.ripple(rest.left + rest.width / 2, rest.top + rest.height / 2);
+        badge.current!.animate({ opacity: 1 }, { duration: 90, fill: "forwards" });
       }
+      if (!still) {
+        const turn = way * 11 - rotate.get();
+        el.animate({ transform: ["none", `translateX(${way * far}px) rotate(${turn}deg)`] }, { duration, easing, fill: "forwards" });
+      }
+      const fade = el.animate({ opacity: [1, 0] }, { duration: duration * (still ? 1 : 0.65), delay: still ? 0 : duration * 0.3, fill: "forwards" });
+      onGone(id);
+      await fade.finished;
       onOut(id);
     },
-    [fade, id, onGone, onOut, still, x],
+    [id, onGone, onOut, rotate, still, x],
   );
 
   useEffect(() => {
@@ -76,24 +84,25 @@ function Card({ id, depth, order, onGone, onOut }: CardProps) {
       style={{ x, rotate, zIndex: 10 - depth }}
       initial={{ opacity: 0, scale: 0.86, y: 44 }}
       animate={{ opacity: depth > 2 ? 0 : 1, scale: 1 - Math.max(0, depth) * 0.055, y: Math.max(0, depth) * 22 }}
-      transition={{ type: "spring", stiffness: 260, damping: 30 }}
+      transition={{ type: "spring", stiffness: 380, damping: 36 }}
       drag={depth === 0 ? "x" : false}
       dragSnapToOrigin
       dragElastic={1}
       dragConstraints={{ left: 0, right: 0 }}
       dragTransition={{ bounceStiffness: 320, bounceDamping: 28 }}
+      onDrag={() => eyeBus.current?.rest(120)}
       onDragEnd={(_, { offset, velocity }) => {
         const far = Math.abs(offset.x) > card.current!.offsetWidth * 0.3;
         const fast = Math.abs(velocity.x) > 220 && Math.abs(offset.x) > 30 && offset.x * velocity.x > 0;
         if (far || fast) leave(offset.x > 0 ? 1 : -1, Math.abs(velocity.x));
       }}
     >
-      <motion.div className="deck-face" style={{ opacity: fade }}>
+      <div ref={face} className="deck-face">
         <Image src={`/photos/${photo.src}.webp`} alt={depth === 0 ? photo.alt : ""} fill sizes="380px" loading="eager" fetchPriority="low" draggable={false} />
-        <motion.span aria-hidden className="deck-badge glass" style={{ opacity: badge }}>
+        <motion.span ref={badge} aria-hidden className="deck-badge glass" style={{ opacity: shown }}>
           whoa
         </motion.span>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
