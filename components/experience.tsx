@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { EyeEngine, type EyeEvent, type EyeFrame } from "@/lib/eye-engine";
-import { eyeBus } from "@/lib/eye-bus";
+import { eyeBus, markEyeLoaded } from "@/lib/eye-bus";
 import { lockIntro, type IntroLock } from "@/lib/intro-lock";
 import { Button } from "@/components/ui/button";
 import { LiveEye } from "@/components/live-eye";
@@ -22,6 +22,24 @@ function box(el: HTMLElement): Box {
     y += n.offsetTop;
   }
   return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+
+/**
+ * A phone's address bar changes the height of the screen as the page scrolls. The hero keeps the height it
+ * first had, and the canvas is as tall as the phone, so nothing is laid out again until the width changes.
+ */
+function holdSize(root: HTMLElement, canvas: HTMLCanvasElement) {
+  if (!matchMedia("(pointer: coarse)").matches) return null;
+  root.style.minHeight = "";
+  root.style.removeProperty("--size");
+  canvas.style.height = "";
+  const held = { width: innerWidth, h: innerHeight, view: canvas.clientHeight };
+  const { width, height } = screen;
+  const tall = innerWidth > innerHeight ? Math.min(width, height) : Math.max(width, height);
+  root.style.minHeight = getComputedStyle(root).minHeight;
+  root.style.setProperty("--size", getComputedStyle(root.querySelector(".whoa")!).fontSize);
+  canvas.style.height = `${Math.max(held.view, tall)}px`;
+  return held;
 }
 
 function measurePage(root: HTMLElement, canvas: HTMLCanvasElement) {
@@ -52,6 +70,7 @@ export function Experience() {
     const root = hero.current!;
     const node = canvas.current!;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let held = holdSize(root, node);
     let layout = measurePage(root, node);
     let engine: EyeEngine | null = null;
     let live = true;
@@ -74,7 +93,8 @@ export function Experience() {
 
     const frame = (): EyeFrame => {
       const y = scrollY;
-      const { o, word, copy, w, h, join, joinCopy: c } = layout;
+      const { o, word, copy, w, join, joinCopy: c } = layout;
+      const h = held?.h ?? layout.h;
       const common = { oRadius: o.w / 2 };
       if (y > layout.hero.h) {
         const half = Math.max(c.w, Math.min(w * 0.9, c.h)) / 2;
@@ -129,9 +149,10 @@ export function Experience() {
     const observer = new ResizeObserver(() => {
       cancelAnimationFrame(queued);
       queued = requestAnimationFrame(() => {
+        if (held && held.width !== innerWidth) held = holdSize(root, node);
         layout = measurePage(root, node);
         const now = `${node.clientWidth}x${node.clientHeight}`;
-        if (now !== size) engine?.resize();
+        if (now !== size) engine?.resize(held?.view);
         size = now;
         engine?.redraw();
         void letter();
@@ -155,7 +176,16 @@ export function Experience() {
       if (e.pointerType === "mouse") engine?.movePointer(e.clientX, e.clientY);
     };
     const onLeave = () => engine?.leavePointer();
+    let press = { x: 0, y: 0 };
     const onDown = (e: PointerEvent) => {
+      press = { x: e.clientX, y: e.clientY };
+      if (e.pointerType !== "touch") onPress(e);
+    };
+    // a finger may be about to scroll, so only a tap counts
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerType === "touch" && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 10) onPress(e);
+    };
+    const onPress = (e: PointerEvent) => {
       if (!(e.target as Element).closest("a,button,input,form,[data-quiet]")) engine?.wave(0.8);
     };
     const onKey = (e: KeyboardEvent) => {
@@ -174,7 +204,9 @@ export function Experience() {
         if (!live) return;
         layout = measurePage(root, node);
         engine = new EyeEngine(node, { still, frame, onEvent: (e) => show(e), onFail: giveUp });
+        engine.resize(held?.view);
         await Promise.race([engine.load(), late(8000)]);
+        markEyeLoaded();
         await letter();
         if (!live) return;
         eyeBus.current = engine;
@@ -186,6 +218,7 @@ export function Experience() {
       } catch {
         engine?.destroy();
         engine = null;
+        markEyeLoaded();
         giveUp();
       }
     })();
@@ -193,6 +226,7 @@ export function Experience() {
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("pointermove", onMove, { passive: true });
     addEventListener("pointerdown", onDown, { passive: true });
+    addEventListener("pointerup", onUp, { passive: true });
     addEventListener("keydown", onKey);
     addEventListener("focusin", onFocus);
     document.documentElement.addEventListener("pointerleave", onLeave);
@@ -203,6 +237,7 @@ export function Experience() {
       removeEventListener("scroll", onScroll);
       removeEventListener("pointermove", onMove);
       removeEventListener("pointerdown", onDown);
+      removeEventListener("pointerup", onUp);
       removeEventListener("keydown", onKey);
       removeEventListener("focusin", onFocus);
       lock?.destroy();

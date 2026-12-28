@@ -77,11 +77,14 @@ export class EyeEngine {
   private scrollPush = 0;
   private w = 1;
   private h = 1;
+  /** Height the picture is composed for. A phone's canvas is taller, so its address bar never resizes it. */
+  private view = 1;
   private dpr = 1;
   private maxDpr = 2;
   private slow = { n: 0, sum: 0 };
   private dead = false;
   private restUntil = 0;
+  /** On a phone the photos keep their size: they turn and part, but never swell or drift outwards. */
   private touch = matchMedia("(pointer: coarse)").matches;
 
   constructor(
@@ -199,10 +202,11 @@ export class EyeEngine {
     this.scrollPush = Math.min(3, this.scrollPush + amount);
   }
 
-  resize() {
+  resize(view = this.canvas.clientHeight) {
     const { gl, canvas } = this;
     this.w = canvas.clientWidth || 1;
     this.h = canvas.clientHeight || 1;
+    this.view = view || 1;
     this.dpr = Math.min(window.devicePixelRatio || 1, this.maxDpr);
     const W = Math.round(this.w * this.dpr);
     const H = Math.round(this.h * this.dpr);
@@ -218,6 +222,8 @@ export class EyeEngine {
     gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, this.msaa.depth);
     this.target(this.flat, W, H);
     this.target(this.low, Math.max(2, Math.ceil(this.w / 2.5)), Math.max(2, Math.ceil(this.h / 2.5)));
+    // resizing empties the canvas, so fill it before it's shown
+    if (!this.opts.still && this.clock >= 0) this.draw(0);
     this.redraw();
   }
 
@@ -282,7 +288,7 @@ export class EyeEngine {
     this.slow = { n: 0, sum: 0 };
     if (average > 23) {
       this.maxDpr = Math.max(1, Math.min(this.maxDpr, this.dpr) * 0.75);
-      this.resize();
+      this.resize(this.view);
     }
   }
 
@@ -293,7 +299,7 @@ export class EyeEngine {
   }
 
   private draw(dt: number) {
-    const { gl, w, h } = this;
+    const { gl, w, view: h } = this;
     const still = this.opts.still;
     const f = this.opts.frame();
     const t = this.clock;
@@ -328,9 +334,10 @@ export class EyeEngine {
     gl.disable(gl.DEPTH_TEST);
     gl.disable(gl.BLEND);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.low.fb);
-    gl.viewport(0, 0, Math.ceil(w / 2.5), Math.ceil(h / 2.5));
+    gl.viewport(0, 0, Math.ceil(w / 2.5), Math.ceil(this.h / 2.5));
     this.use(this.liquid, {
-      res: [w, h],
+      res: [w, this.h],
+      view: h,
       s: 4 + this.time * 0.22,
       k: smooth(-0.1, 0.9, tc),
       hit,
@@ -350,7 +357,7 @@ export class EyeEngine {
     this.bind(0, gl.TEXTURE_2D_ARRAY, this.tex.T);
     this.bind(1, gl.TEXTURE_2D, this.tex.E);
     this.bind(2, gl.TEXTURE_2D, this.tex.B);
-    const shared = { T: 0, E: 1, B: 2, layers: TILE_COUNT, baspect: 2 / 3 };
+    const shared = { T: 0, E: 1, B: 2, layers: TILE_COUNT, baspect: 2 / 3, edge: this.touch ? [-1.2, 0] : [-1, 0.5] };
     let blur = [0, 0];
     let halo = [0, 0, 1, 0];
     let centre = [f.x, f.y];
@@ -368,7 +375,8 @@ export class EyeEngine {
       const cen = [w / 2 / k, h / 2 / k + (f.y / k - h / 2 / k) * 0.35 * u];
       this.use(this.eye, {
         ...shared,
-        half_: [w / 2 / k, h / 2 / k],
+        half_: [w / 2 / k, this.h / 2 / k],
+        mid: [w / 2 / k, h / 2 / k],
         zoom: zoom * drift,
         phi: 2.6 * (1 - u) ** 1.5,
         bend: smooth(0, 0.12, u) * (1 - smooth(0.72, 1, u)),
@@ -404,9 +412,11 @@ export class EyeEngine {
         const reach = still ? 0 : 1;
         this.use(this.iris, {
           ...shared,
-          half_: [w / 2 / k, h / 2 / k],
+          half_: [w / 2 / k, this.h / 2 / k],
+          mid: [w / 2 / k, h / 2 / k],
+          swell: this.touch ? 0 : 1,
           spin: 1.5 * ex + 0.03 * tc - 1.5,
-          flow: -330 + 330 * ex + 6 * tc + IRIS_TILES,
+          flow: -330 + 330 * ex + (this.touch ? 0 : 6 * tc) + IRIS_TILES,
           pupil: (170 + (PUPIL - 170) * (1 - Math.exp(-tc * 3.6))) * (1 + 1.1 * f.dive * reach),
           fade: 1 - smooth(still ? 0 : 0.45, 1, f.dive),
           count: IRIS_TILES,
@@ -442,7 +452,7 @@ export class EyeEngine {
     const after = Math.max(0, tc);
     this.use(this.final, {
       C: 0, E: 1, L: 2, W: 3,
-      res: [w, h],
+      res: [w, this.h],
       cen: centre,
       blur,
       seed: (this.time * 7.3) % 10,

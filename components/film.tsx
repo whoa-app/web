@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { useInView } from "motion/react";
 import { PlayToggle, usePlayback } from "@/components/playback";
 import { FAME } from "@/lib/fame";
+import { useDue } from "@/lib/use-due";
 
 /** Seconds each photo holds in the film. */
 const CUT = 0.6;
@@ -14,6 +15,7 @@ export function Film() {
   const ref = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const { wants, playing, toggle } = usePlayback(ref);
+  const due = useDue(ref);
   // once the photos show, they all go in on their own, wherever the scrolling stops
   const seen = useInView(stage, { once: true, margin: "0px 0px -10% 0px" });
 
@@ -31,12 +33,12 @@ export function Film() {
       >
         {FAME.map(({ src, at }, i) => (
           <div key={src} className={`film-card film-card-${i}`}>
-            <Image src={`/photos/${src}.webp`} alt="" fill sizes="200px" loading="eager" fetchPriority="low" style={{ objectPosition: at }} />
+            {due && <Image src={`/photos/${src}.webp`} alt="" fill sizes="200px" loading="eager" fetchPriority="low" style={{ objectPosition: at }} />}
           </div>
         ))}
         <div className="phone">
           <div className="phone-screen">
-            {FAME.map(({ src, tall }, i) => (
+            {due && FAME.map(({ src, tall }, i) => (
               <Image
                 key={src}
                 src={`/photos/${src}.webp`}

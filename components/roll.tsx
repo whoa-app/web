@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { PlayToggle, usePlayback } from "@/components/playback";
 import { FAME } from "@/lib/fame";
+import { useDue } from "@/lib/use-due";
 
 const HOLD = 2100;
 /** Frames kept either side of the middle one. The rest are round the back of the roll. */
@@ -14,6 +15,7 @@ export function Roll() {
   const ref = useRef<HTMLElement>(null);
   const [at, setAt] = useState(0);
   const { wants, playing, toggle } = usePlayback(ref);
+  const due = useDue(ref);
 
   useEffect(() => {
     if (!playing) return;
@@ -33,7 +35,7 @@ export function Roll() {
             return (
               <div key={n} className="roll-frame" data-on={n === at || undefined} style={{ "--n": n } as React.CSSProperties}>
                 <div>
-                  <Image src={`/photos/${FAME[i].src}.webp`} alt="" fill sizes="420px" loading="eager" fetchPriority="low" style={{ objectPosition: FAME[i].at }} />
+                  {due && <Image src={`/photos/${FAME[i].src}.webp`} alt="" fill sizes="420px" loading="eager" fetchPriority="low" style={{ objectPosition: FAME[i].at }} />}
                 </div>
               </div>
             );

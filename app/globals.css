@@ -606,6 +606,12 @@
     background: #0d0c0b;
     box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.9);
   }
+  .deck-tiny {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+  }
   .deck-card:active {
     cursor: grabbing;
   }
