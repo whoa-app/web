@@ -21,14 +21,13 @@ export function Sharks() {
                 style={{
                   width: `max(2px, ${(s.since / 450) * 100}%)`,
                   animationDuration: `${Math.max(0.05, (s.since / 450) * RUN)}s`,
-                  animationDelay: `${0.25 + (1 - s.since / 450) * RUN}s`,
                 }}
               />
             </li>
           ))}
         </ul>
       </div>
-      <Say title="Sharks are older than trees." sub="We’re the sliver at the end." />
+      <Say title="Sharks are older than trees." sub="We’re the sliver." />
     </>
   );
 }
