@@ -955,6 +955,86 @@
     padding-block: 26vh;
   }
 
+  /* searches nobody makes */
+  .search {
+    padding-block: 20vh 22vh;
+  }
+  .search-box {
+    max-width: 46rem;
+  }
+  .search-line {
+    display: grid;
+    align-items: end;
+    padding-bottom: 0.5em;
+    border-bottom: 1px solid rgb(246 241 234 / 0.3);
+    font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+  }
+  .search-line > span {
+    grid-area: 1 / 1;
+  }
+  /* holds the height of the longest one */
+  .search-room {
+    visibility: hidden;
+  }
+  .search-line i {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 0.08em;
+    vertical-align: -0.14em;
+    background: #e85c3e;
+    animation: caret 1.1s steps(1) infinite;
+  }
+  .search-line i[data-busy] {
+    animation: none;
+  }
+  .search-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.75rem;
+    margin-top: 1rem;
+  }
+  .search-answer {
+    font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.012em;
+  }
+  .search-answer[data-on] {
+    animation: search-answer 0.42s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .search-more {
+    flex: none;
+    margin-left: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.4s linear 0.5s;
+  }
+  .search-say {
+    margin-top: clamp(2.5rem, 7vh, 4.5rem);
+  }
+  .search-say span {
+    display: block;
+    opacity: 0;
+    transform: translateY(0.35em);
+    transition:
+      opacity 0.4s linear,
+      transform 0.7s var(--ease-out);
+  }
+  .search-say span + span {
+    transition-delay: 0.28s;
+  }
+  .search[data-landed] :is(.search-say span, .search-more) {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
   /* add yours */
   .yours {
     padding-block: 16vh 18vh;
@@ -1218,6 +1298,17 @@
     transform: none;
   }
 }
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes search-answer {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
 @keyframes appear {
   from {
     opacity: 0;
@@ -1245,6 +1336,14 @@
   .grey i {
     transition: none !important;
   }
+  .search-say span,
+  .search-more {
+    transition: none !important;
+  }
+  .search-line i {
+    display: none;
+  }
+  .search-answer,
   .big-ring,
   .moon-handle::before,
   .ages i,

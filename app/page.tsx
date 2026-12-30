@@ -7,11 +7,12 @@ import { Deep } from "@/components/play/deep";
 import { Listen } from "@/components/play/listen";
 import { Moon } from "@/components/play/moon";
 import { Yours } from "@/components/play/yours";
+import { Search } from "@/components/search";
 import { SiteHeader } from "@/components/site-header";
 import { TryDay } from "@/components/try-day";
 import { WaitlistForm, WaitlistProvider } from "@/components/waitlist";
 
-const SHOW_WITHOUT_JS = ".hero *{opacity:1!important;visibility:visible!important}.skip{display:none!important}";
+const SHOW_WITHOUT_JS = ".hero *{opacity:1!important;visibility:visible!important}.skip,.search-more{display:none!important}.search-say span{opacity:1!important;transform:none!important}";
 
 /** For anyone who needs a comparison. Delete this and <Comparison /> below to drop it. */
 function Comparison() {
@@ -37,13 +38,7 @@ export default function Home() {
           <Comparison />
         </BigButton>
 
-        <Lit
-          className="wrap display-lg line"
-          parts={[
-            ["You didn’t search for", 300],
-            ["any of that.", 600],
-          ]}
-        />
+        <Search />
 
         <TryDay>
           <h2 className="display-lg">
