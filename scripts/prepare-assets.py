@@ -47,12 +47,12 @@ op = lambda p: Image.open(p).convert("RGB")
 play = lambda n: op(media / f"{n}.jpg")
 sky = lambda n: op(out / f"skyline/{n}-900.webp")
 
-# --- the wall: 23 portraits, a few pictures among type, sounds, polls and questions ---
+# --- the wall: 29 portraits, a few pictures among type, sounds, polls and questions ---
 CSS = """
 *{margin:0;box-sizing:border-box}
 @font-face{font-family:C;src:url(FONT) format('woff2');font-weight:200 700}
 body{width:320px;height:480px;font-family:C;background:#0b0a09;color:#f6f1ea;letter-spacing:-.025em;overflow:hidden}
-.c{position:absolute;inset:0;padding:30px 28px;display:flex;flex-direction:column;justify-content:flex-end;font-size:58px;line-height:.94;font-weight:600}
+.c{position:absolute;inset:0;padding:38px 30px;display:flex;flex-direction:column;justify-content:flex-end;font-size:58px;line-height:.94;font-weight:600}
 .l{background:#f6f1ea;color:#0a0908}.r{background:#c9462c;color:#fff}.m{align-items:center;justify-content:center;text-align:center}
 .t{font-weight:300}svg{position:absolute;inset:0}
 """
@@ -73,13 +73,19 @@ CARDS = {
     "guess": '<div class="c m r" style="font-size:380px">?</div>',
     "poll": '<div class="c m l" style="bottom:50%;font-size:92px">this</div><div class="c m" style="top:50%;font-size:92px;font-weight:300">that</div>',
     "rings": f'<svg style="background:#0b0a09">{rings}</svg>',
-    "line": '<div class="c l" style="justify-content:flex-start;font-size:66px;font-weight:500">Today<br>I saw<i style="width:7px;height:62px;background:#0a0908;margin-top:12px"></i></div>',
-    "site": f'<div class="c" style="background:#121110"></div><svg>{wind}</svg><div style="position:absolute;inset:26px 24px auto;height:56px;border-radius:28px;background:#f6f1ea;color:#0a0908;font-size:27px;font-weight:500;padding:12px 22px">https://</div>',
+    "line": '<div class="c l" style="justify-content:center;font-size:66px;font-weight:500">Today<br>I saw<i style="width:7px;height:62px;background:#0a0908;margin-top:12px"></i></div>',
+    "site": f'<div class="c" style="background:#121110"></div><svg>{wind}</svg><div style="position:absolute;inset:64px 24px auto;height:56px;border-radius:28px;background:#f6f1ea;color:#0a0908;font-size:27px;font-weight:500;padding:12px 22px">https://</div>',
     "whoa": '<div class="c m" style="font-size:100px">whoa</div>',
     "bend": f'<svg style="background:#f6f1ea">{bend}</svg>',
     "count": '<div class="c m l" style="font-size:420px;padding:0 0 30px">5</div>',
     "far": '<div class="c"><span style="font-size:176px;line-height:.8;letter-spacing:-.04em">30</span><span class="t" style="margin-top:22px;font-size:44px">Earths to the Moon</span></div>',
-    "deep": '<div class="c r"><span class="t" style="font-size:44px">Down to</span><span style="font-size:76px">10,935</span><span class="t" style="font-size:44px">metres</span></div>',
+    "deep": '<div class="c r"><span class="t" style="font-size:44px">Down to</span><span style="font-size:74px">10,935</span><span class="t" style="font-size:44px">metres</span></div>',
+    "shuffle": '<div class="c l"><span style="font-size:168px;line-height:.8;letter-spacing:-.05em">52!</span><span class="t" style="margin-top:26px;font-size:46px;line-height:1">ways to shuffle a deck</span></div>',
+    "venus": '<i style="position:absolute;left:96px;top:-84px;width:300px;height:300px;border-radius:50%;background:#e3c79c"></i><div class="c" style="font-size:54px"><span class="t">On Venus,</span>a day outlasts a year.</div>',
+    "closer": '<div class="c r" style="font-size:72px"><span class="t">Closer.</span>Closer.</div><svg><path d="M30,170H290" stroke="#fff" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/><path d="M30,170H196" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="206" cy="170" r="40" fill="#fff"/></svg>',
+    "grey": '<div class="c" style="font-size:64px;background:linear-gradient(#f6f1ea 4%,#0b0a09 66%)">One grey.</div><i style="position:absolute;left:104px;right:104px;top:36px;bottom:192px;background:#817e7a"></i>',
+    "circle": '<svg style="background:#f6f1ea"><path d="M206,58C130,34 52,84 48,164C44,250 112,292 178,280C250,266 286,196 266,128C254,88 226,64 190,60" fill="none" stroke="#0a0908" stroke-width="11" stroke-linecap="round"/></svg><div class="c" style="color:#0a0908;font-size:50px"><span class="t">Draw a</span>perfect circle.</div>',
+    "stare": '<div class="c" style="font-size:80px"><span class="t">Don’t</span>blink.</div><svg><circle cx="160" cy="150" r="26" fill="#c9462c"/></svg>',
 }
 
 
@@ -109,8 +115,10 @@ PICTURES = {
     "lights": lambda: crop(sky("lights"), (0.5, 0.5, 0.9), P),
     "lake": lambda: crop(op(photos / "tovel.jpg"), (0.5, 0.5, 0.86), P),
 }
-# Keep the count in step with TILE_COUNT in lib/eye-engine.ts. Neighbours in this list sit near each other on the wall.
-ORDER = "older earth sound guess medusa poll rings snow line astronaut site moon whoa nebula bend lights count jupiter far eclipse deep lake bridge".split()
+# Neighbours on the wall are 13, 21, 34 or 55 places apart in this list, going round. The order keeps words from
+# landing beside words, and 29 cards keep repeats furthest apart. In lib/eye-engine.ts, match TILE_COUNT to the
+# count. In lib/eye-shaders.ts, match WORDS to the cards with words and LOW to those whose words sit at the bottom.
+ORDER = "sound grey shuffle line stare site whoa count poll snow bridge medusa eclipse moon earth lights deep circle venus older far closer guess rings nebula astronaut lake jupiter bend".split()
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
@@ -120,7 +128,7 @@ with sync_playwright() as p:
     sheet = Image.new("RGB", (TW, TH * len(ORDER)))
     for i, n in enumerate(ORDER):
         if n in CARDS:
-            tmp.write_text(f"<style>{css} svg{{width:320px;height:480px}}</style>{CARDS[n]}")
+            tmp.write_text(f"<meta charset=utf-8><style>{css} svg{{width:320px;height:480px}}</style>{CARDS[n]}")
             page.goto(tmp.as_uri())
             page.evaluate("document.fonts.ready")
             im = Image.open(io.BytesIO(page.screenshot())).convert("RGB")

@@ -32,6 +32,7 @@ export const SOURCES: { claim: string; from: { name: string; url: string }[] }[]
   { claim: "Sharks go back 450 million years", from: [{ name: "Natural History Museum", url: "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html" }] },
   { claim: "The oldest known forest is 390 million years old", from: [{ name: "University of Cambridge", url: "https://www.esc.cam.ac.uk/news/earths-earliest-forest-revealed-somerset-fossils" }] },
   { claim: "People go back about 300,000 years", from: [{ name: "Smithsonian", url: "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" }] },
+  { claim: "On Venus, a day outlasts a year: 243 Earth days against 225", from: [{ name: "NASA", url: "https://science.nasa.gov/venus/venus-facts/" }] },
   { claim: "The Moon is 30 Earths away", from: [{ name: "NASA", url: "https://science.nasa.gov/moon/facts/" }] },
   { claim: "The sound was ice, heard more than 3,000 km apart", from: [{ name: "NOAA", url: "https://oceanservice.noaa.gov/facts/bloop.html" }, { name: "NOAA/PMEL", url: "https://www.pmel.noaa.gov/acoustics/sounds/bloop.html" }] },
   { claim: "The deepest scuba dive, 332 m", from: [{ name: "Guinness World Records", url: "https://www.guinnessworldrecords.com/world-records/deepest-scuba-dive-male" }] },

@@ -15,7 +15,11 @@ const SHOW_WITHOUT_JS = ".hero *{opacity:1!important;visibility:visible!importan
 
 /** For anyone who needs a comparison. Delete this and <Comparison /> below to drop it. */
 function Comparison() {
-  return <p className="body mt-5">Remember StumbleUpon? It&rsquo;s that feeling, five times a day. And you add your own.</p>;
+  return (
+    <p className="body mt-5">
+      <span>Remember StumbleUpon?</span> <span>That thrill of never knowing what&rsquo;s next.</span> <span>Five finds a day, then one of your own.</span>
+    </p>
+  );
 }
 
 export default function Home() {

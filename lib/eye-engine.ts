@@ -1,6 +1,6 @@
 import { EYE_VERT, FINAL_FRAG, IRIS_VERT, LIQUID_FRAG, QUAD_VERT, TILE_FRAG } from "./eye-shaders";
 
-const TILE_COUNT = 23;
+const TILE_COUNT = 29;
 const EYE_TILES = 7600;
 const IRIS_TILES = 1597;
 /** Pull back from one photo, in seconds. The iris lands in the "o" at IMPACT. */

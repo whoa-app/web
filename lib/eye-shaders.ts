@@ -40,6 +40,7 @@ void main(){
 
 /** The giant iris: one endless spiral. The tiles stay upright as it turns. count is a Fibonacci number, so the spiral closes on itself without a seam. */
 export const IRIS_VERT = `${COMMON}${TILE_IO}
+const int WORDS=0x7f01fe,LOW=0x3f0016;
 uniform float spin,flow,pupil,fade,layers,count,dive,ptrOn,calmK,swell;uniform vec2 oc,look,ptr;uniform vec2 wv[4];uniform vec4 calm;
 void main(){
  float n=float(gl_InstanceID),a0=.0031,m=mod(n+flow,count),r=52.*exp(a0*m),th=n*GOLD+spin;vec2 dir=vec2(cos(th),sin(th));
@@ -64,6 +65,8 @@ void main(){
  vec3 v=vec3(q*hs,0);v.yz=rot(tx)*v.yz;v.xz=rot(ty)*v.xz;v.xy=rot(tz)*v.xy;
  float back=mod(floor((w+PI*.5)/PI),2.);uv=q*(back>.5?vec2(-1,1):vec2(1))*.5+.5;
  gl_Position=project(v+vec3(at-mid,z));
+ // cards with words go in front, and where two with words at the bottom meet, the upper one wins
+ int l=int(layer);if((WORDS>>l&1)==1)gl_Position.z-=((LOW>>l&1)==1?.17-.1*clamp((at.y-mid.y)/900.,-1.,1.):.05)*gl_Position.w;
 }`;
 
 export const TILE_FRAG = `#version 300 es

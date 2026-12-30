@@ -7,7 +7,7 @@ import { useStill } from "@/lib/still";
 
 const MOST = 60;
 /** The type cards on the wall that give up their place. */
-const PLACES = [0, 16, 5];
+const PLACES = [3, 7, 19];
 
 /** The visitor's words as one of the eye's cards. */
 function card(text: string, family: string) {
@@ -27,9 +27,9 @@ function card(text: string, family: string) {
       if (lines.length && g.measureText(longer).width <= 268) lines[lines.length - 1] = longer;
       else lines.push(word);
     }
-    const fits = lines.every((l) => g.measureText(l).width <= 268) && lines.length * size * 0.98 <= 424;
+    const fits = lines.every((l) => g.measureText(l).width <= 268) && lines.length * size * 0.98 <= 380;
     if (!fits && size > 22) continue;
-    lines.forEach((l, i) => g.fillText(l, 26, 28 + i * size * 0.98, 268));
+    lines.forEach((l, i) => g.fillText(l, 26, (480 - lines.length * size * 0.98) / 2 + i * size * 0.98, 268));
     break;
   }
   return c;

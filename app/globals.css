@@ -468,6 +468,11 @@
   }
   .press-lead .body {
     margin-inline: auto;
+    text-wrap: balance;
+  }
+  /* a line per sentence */
+  .press-lead .body span {
+    display: block;
   }
   .press[data-on] .press-lead {
     opacity: 0;
