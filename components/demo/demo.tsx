@@ -3,6 +3,7 @@
 import { AnimatePresence, animate, motion, motionValue, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CardBody } from "@/components/demo/card-body";
+import { Fact } from "@/components/demo/fact";
 import { Finish } from "@/components/demo/finish";
 import { Opening } from "@/components/demo/opening";
 import { openPhoto } from "@/components/demo/photo";
@@ -15,7 +16,10 @@ import "./demo.css";
 
 const { cards } = today;
 
-const picturesOf = (card: Card) => (card.type === "poll" ? card.options.map((o) => o.picture) : [card.picture]);
+const picturesOf = (card: Card) => {
+  if (card.type === "poll") return card.options.map((o) => o.picture);
+  return card.type === "video" ? [card.picture, card.after.picture] : [card.picture];
+};
 const nameOf = (card: Card) => (card.type === "poll" ? card.question : `${card.light} ${card.bold}`);
 
 type Props = {
@@ -31,7 +35,9 @@ export function Demo({ active, onClose }: Props) {
   const [swipes, setSwipes] = useState<Swipe[]>([]);
   const [vote, setVote] = useState<string | null>(null);
   const [photo, setPhoto] = useState<string | null>(null);
-  const [opening, setOpening] = useState(true);
+  /** The theme, then a fact to begin with, then the five. */
+  const [stage, setStage] = useState<"theme" | "fact" | "cards">("theme");
+  const opening = stage !== "cards";
   const [begun, setBegun] = useState(active);
   const [hint, setHint] = useState(true);
   /** Cards that have finished flying away. */
@@ -94,10 +100,10 @@ export function Demo({ active, onClose }: Props) {
   useEffect(() => {
     const swiped = last.current !== index;
     last.current = index;
-    // the opening ends by itself, which mustn't take focus from the rest of the page
-    if (opening || !(swiped || onClose || frame.current?.contains(document.activeElement))) return;
-    frame.current?.querySelector<HTMLElement>("[data-current]")?.focus({ preventScroll: true });
-  }, [index, opening, onClose]);
+    // the opening moves on by itself, which mustn't take focus from the rest of the page
+    if (stage === "theme" || !(swiped || onClose || frame.current?.contains(document.activeElement))) return;
+    frame.current?.querySelector<HTMLElement>(stage === "fact" ? "[role=slider]" : "[data-current]")?.focus({ preventScroll: true });
+  }, [index, stage, onClose]);
 
   useEffect(() => {
     if (opening || finished || !active) return;
@@ -121,6 +127,7 @@ export function Demo({ active, onClose }: Props) {
     lifts.forEach((l, i) => l.set(i === 0 ? 1 : 0));
     setGone(0);
     setSwipes([]);
+    setVote(null);
   };
 
   return (
@@ -167,7 +174,8 @@ export function Demo({ active, onClose }: Props) {
         </motion.div>
 
         <AnimatePresence>
-          {opening && begun && <Opening key="opening" theme={today.theme} line={today.line} calm={calm} onDone={() => setOpening(false)} />}
+          {stage === "theme" && begun && <Opening key="theme" theme={today.theme} line={today.line} calm={calm} onDone={() => setStage("fact")} />}
+          {stage === "fact" && <Fact key="fact" calm={calm} onDone={() => setStage("cards")} />}
         </AnimatePresence>
 
         <div className="chrome">

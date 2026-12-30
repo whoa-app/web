@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { Card, Option, Picture } from "@/components/demo/today";
+import { Lake } from "@/components/demo/lake";
 import { SIZES, srcOf, srcSetOf } from "@/components/demo/pictures";
 
 type Of<T extends Card["type"]> = Extract<Card, { type: T }>;
@@ -23,14 +24,14 @@ export function CardBody({ card, depth, active, calm, vote, onVote, photo, onPho
   switch (card.type) {
     case "site":
       return <Site card={card} />;
-    case "photo":
-      return <Photo card={card} />;
+    case "guess":
+      return <Guess card={card} />;
     case "video":
       return <Video card={card} depth={depth} active={active} calm={calm} />;
     case "poll":
       return <Poll card={card} vote={vote} onVote={onVote} />;
     case "turn":
-      return <Turn card={card} photo={photo} onPhoto={onPhoto} />;
+      return <Turn card={card} moving={active && !calm && depth === 0} photo={photo} onPhoto={onPhoto} />;
   }
 }
 
@@ -54,9 +55,12 @@ export function Pic({ picture, className = "", style }: { picture: Picture; clas
   );
 }
 
-function Words({ kind, light, bold, detail, children }: { kind: string; light: string; bold: string; detail?: string; children?: React.ReactNode }) {
+type WordsProps = { kind: string; light: string; bold: string; detail?: string; fresh?: boolean; children?: React.ReactNode };
+
+/** `fresh` words fade in, for an answer that takes the place of a question. */
+export function Words({ kind, light, bold, detail, fresh, children }: WordsProps) {
   return (
-    <div className="words">
+    <div className="words" data-fresh={fresh || undefined}>
       <p className="kind">{kind}</p>
       <h3 className="title">
         {light} <b>{bold}</b>
@@ -84,12 +88,37 @@ function Site({ card }: { card: Of<"site"> }) {
   );
 }
 
-function Photo({ card }: { card: Of<"photo"> }) {
+function Guess({ card }: { card: Of<"guess"> }) {
+  const [guess, setGuess] = useState<string | null>(null);
+  const pick = (choice: string, button: HTMLElement) => {
+    setGuess(choice);
+    // the buttons go away, so the card takes the focus back
+    button.closest<HTMLElement>("[data-current]")?.focus({ preventScroll: true });
+  };
   return (
     <>
-      <Pic picture={card.picture} />
-      <div className="scrim" />
-      <Words {...card} />
+      <div className="guess-view" data-out={guess ? "" : undefined}>
+        <Pic picture={card.picture} />
+      </div>
+      <div className="scrim deep" />
+      <div aria-live="polite">
+        {guess ? (
+          <Words key="done" fresh kind={guess === card.answer ? "You got it" : `Not ${guess.toLowerCase()}`} {...card.done}>
+            <p className="note">{card.note}</p>
+          </Words>
+        ) : (
+          <Words key="ask" kind={card.kind} light={card.light} bold={card.bold}>
+            <div className="actions">
+              {card.choices.map((choice) => (
+                <button key={choice} className="button glass" onClick={(e) => pick(choice, e.currentTarget)}>
+                  {choice}
+                </button>
+              ))}
+            </div>
+            <p className="note">{card.note}</p>
+          </Words>
+        )}
+      </div>
     </>
   );
 }
@@ -99,8 +128,9 @@ function Video({ card, depth, active, calm }: { card: Of<"video">; depth: number
   const [wanted, setWanted] = useState(!calm);
   const [playing, setPlaying] = useState(false);
   const [seen, setSeen] = useState(false);
+  const [after, setAfter] = useState(false);
   // it starts one card early, so it is already moving when it comes into view
-  const near = active && (depth === 0 || depth === 1);
+  const near = active && !after && (depth === 0 || depth === 1);
 
   useEffect(() => {
     const el = video.current;
@@ -149,11 +179,21 @@ function Video({ card, depth, active, calm }: { card: Of<"video">; depth: number
         <source src={card.video.mp4} type="video/mp4" />
         <source src={card.video.webm} type="video/webm" />
       </video>
-      <div className="scrim" />
-      <button className="cover" onClick={toggle} aria-label={playing ? "Pause the video" : "Play the video"}>
-        <PlayMark shown={!playing && depth === 0} />
+      <div className="after" data-on={after || undefined} aria-hidden={!after}>
+        <Pic picture={card.after.picture} />
+      </div>
+      <div className="scrim deep" />
+      {!after && (
+        <button className="cover" onClick={toggle} aria-label={playing ? "Pause the video" : "Play the video"}>
+          <PlayMark shown={!playing && depth === 0} />
+        </button>
+      )}
+      <div aria-live="polite">
+        <Words key={String(after)} fresh={after} {...(after ? { ...card.after, kind: card.kind } : card)} />
+      </div>
+      <button className="button glass film-switch" onClick={() => setAfter(!after)}>
+        {after ? card.after.hide : card.after.show}
       </button>
-      <Words {...card} />
     </>
   );
 }
@@ -185,22 +225,32 @@ function Poll({ card, vote, onVote }: { card: Of<"poll">; vote: string | null; o
     <button
       className={`half ${where}`}
       aria-pressed={vote === option.id}
-      aria-label={option.id === first.id ? `${option.lead} ${option.bold}` : `${option.lead} ${option.bold}`.replace(/^or |\?$/g, "")}
+      aria-label={option.bold}
       onClick={() => onVote(option.id)}
     >
       <Pic picture={option.picture} />
       <span className="half-shade" />
       <span className="half-scrim" />
       <span className="half-words">
-        {where === "first" && <span className="kind">{card.kind}</span>}
+        {where === "first" && (
+          <>
+            <span className="kind">{card.kind}</span>
+            <span className="ask">{card.question}</span>
+          </>
+        )}
         <span className="title">
           {option.lead} <b>{option.bold}</b>
         </span>
         <span className="picked" aria-hidden>
-          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m3 8.6 3.2 3.2L13 4.8" />
-          </svg>
-          Your pick
+          {vote === option.id && (
+            <>
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m3 8.6 3.2 3.2L13 4.8" />
+              </svg>
+              Your pick ·{" "}
+            </>
+          )}
+          {option.share}%
         </span>
       </span>
     </button>
@@ -210,16 +260,16 @@ function Poll({ card, vote, onVote }: { card: Of<"poll">; vote: string | null; o
       {half(first, "first")}
       {half(second, "second")}
       <span className="seam" aria-hidden>
-        <span>Tap one</span>
+        <span>{side ? card.measure : "Tap one"}</span>
       </span>
       <span className="sr-only" aria-live="polite">
-        {side && `Your pick is saved: ${side === "first" ? "sunrise" : "lights"}.`}
+        {side && `${card.options.map((o) => `${o.bold}, ${o.share}%`).join(". ")}. ${card.measure}`}
       </span>
     </div>
   );
 }
 
-function Turn({ card, photo, onPhoto }: { card: Of<"turn">; photo: string | null; onPhoto: (file: File) => Promise<void> }) {
+function Turn({ card, moving, photo, onPhoto }: { card: Of<"turn">; moving: boolean; photo: string | null; onPhoto: (file: File) => Promise<void> }) {
   const [state, setState] = useState<"idle" | "opening" | "failed">("idle");
 
   const choose = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -238,23 +288,21 @@ function Turn({ card, photo, onPhoto }: { card: Of<"turn">; photo: string | null
   return (
     <>
       <Pic picture={card.picture} />
-      {!photo && <div className="finder" aria-hidden />}
       <AnimatePresence>
         {photo && (
-          <motion.img
+          <motion.div
             key={photo}
-            className="pic"
-            src={photo}
-            alt="The photo you added"
-            draggable={false}
-            initial={{ opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
+            className="lake"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.3, 1] }}
-          />
+          >
+            <Lake src={photo} moving={moving} />
+          </motion.div>
         )}
       </AnimatePresence>
       <div className="scrim" />
-      <Words kind={card.kind} light={photo ? card.done.light : card.light} bold={photo ? card.done.bold : card.bold}>
+      <Words kind={card.kind} light={photo ? card.done.light : card.light} bold={photo ? card.done.bold : card.bold} detail={photo ? card.done.detail : card.detail}>
         <div className="actions">
           {!photo && (
             <label className="button solid touch-only">

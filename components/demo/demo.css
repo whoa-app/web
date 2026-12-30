@@ -152,7 +152,7 @@
     max-width: 19rem;
     font-size: 0.9375rem;
     color: rgb(246 241 234 / 0.86);
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   .note {
     margin-top: 0.875rem;
@@ -173,6 +173,9 @@
     font-weight: 500;
     cursor: pointer;
     transition: transform 0.16s var(--ease-out);
+  }
+  .words[data-fresh] {
+    animation: fresh 0.6s var(--ease-out) both;
   }
   .button svg {
     translate: 0 1px;
@@ -289,6 +292,49 @@
     border-radius: 50%;
   }
 
+  /* the button stays put while the words over it change */
+  .film-switch {
+    position: absolute;
+    left: var(--edge);
+    bottom: var(--bottom);
+    margin: 0;
+  }
+  .words:has(~ .film-switch),
+  div:has(~ .film-switch) > .words {
+    bottom: calc(var(--bottom) + 4rem);
+  }
+  .after {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.9s linear;
+  }
+  .after .pic {
+    transform: scale(1.35);
+    transform-origin: 50% 45%;
+    transition: transform 2.4s var(--ease-out);
+  }
+  .after[data-on] {
+    opacity: 1;
+  }
+  .after[data-on] .pic {
+    transform: none;
+  }
+
+  /* ---- guess: close in on the towers, then back to see where they stand ---- */
+
+  .guess-view {
+    position: absolute;
+    inset: 0;
+    transform: scale(1.5);
+    transform-origin: 40% 44%;
+    transition: transform 1.8s var(--glide);
+  }
+  .guess-view[data-out] {
+    transform: none;
+  }
+
   /* ---- poll: two pictures, and the line between them moves ---- */
 
   .poll {
@@ -349,10 +395,10 @@
     opacity: 0.5;
   }
   .first .half-scrim {
-    background: linear-gradient(to bottom, rgb(3 3 3 / 0.62), rgb(3 3 3 / 0.36) 16%, transparent 32%);
+    background: linear-gradient(to bottom, rgb(3 3 3 / 0.8), rgb(3 3 3 / 0.66) 20%, transparent 40%);
   }
   .second .half-scrim {
-    background: linear-gradient(to top, rgb(3 3 3 / 0.88), rgb(3 3 3 / 0.5) 16%, transparent 32%);
+    background: linear-gradient(to top, rgb(3 3 3 / 0.9), rgb(3 3 3 / 0.7) 22%, transparent 42%);
   }
   .half-words {
     position: absolute;
@@ -369,13 +415,21 @@
   .second .half-words {
     bottom: var(--bottom);
   }
+  .ask {
+    margin-top: 0.25rem;
+    font-size: min(1.0625rem, 4.5cqw);
+    font-weight: 500;
+    text-wrap: balance;
+  }
   .half .picked {
     display: flex;
     align-items: center;
-    gap: 0.375rem;
+    gap: 0.3125rem;
     margin-top: 0.625rem;
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
     font-weight: 500;
+    color: #c9c4bd;
+    text-shadow: 0 0 0.5rem rgb(3 3 3 / 0.7);
     opacity: 0;
     transform: translateY(6px);
     transition:
@@ -388,7 +442,7 @@
     bottom: 100%;
     margin: 0;
   }
-  .half[aria-pressed="true"] .picked {
+  .poll[data-side] .picked {
     opacity: 1;
     transform: none;
     transition-delay: 0.2s;
@@ -417,31 +471,123 @@
     left: var(--edge);
     font-size: 0.8125rem;
     font-weight: 500;
-    transition: opacity 0.15s linear;
-  }
-  .poll[data-side] .seam span {
-    opacity: 0;
+    color: #c9c4bd;
+    text-shadow: 0 0 0.5rem rgb(3 3 3 / 0.9);
   }
 
   /* ---- your turn ---- */
 
-  .finder {
-    --c: rgb(246 241 234 / 0.8);
-    --l: 1.75rem;
-    --w: 1.5px;
+  .lake,
+  .lake canvas {
     position: absolute;
-    inset: calc(var(--top) + 4rem) var(--edge) 46%;
-    background:
-      linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--w),
-      linear-gradient(var(--c) 0 0) 0 0 / var(--w) var(--l),
-      linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--w),
-      linear-gradient(var(--c) 0 0) 100% 0 / var(--w) var(--l),
-      linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--w),
-      linear-gradient(var(--c) 0 0) 0 100% / var(--w) var(--l),
-      linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--w),
-      linear-gradient(var(--c) 0 0) 100% 100% / var(--w) var(--l);
-    background-repeat: no-repeat;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
+  }
+
+  /* ---- the fact: a sunset that comes back ---- */
+
+  .fact {
+    --horizon: 58cqh;
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    overflow: hidden;
+    background: #0a0504;
+    touch-action: pan-y pinch-zoom;
+  }
+  .fact-sky {
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--horizon) + 1px);
+    background: linear-gradient(to bottom, #0b0504, #2b0d08 34%, #7d2413 66%, #dd5b2f 88%, #ffb27a);
+  }
+  .fact-sun {
+    position: absolute;
+    top: var(--horizon);
+    left: 32%;
+    width: 13cqh;
+    height: 13cqh;
+    margin: -6.5cqh 0 0 -6.5cqh;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #fff0d8, #ff9d62);
+    box-shadow:
+      0 0 3cqh 0.6cqh rgb(255 160 100 / 0.6),
+      0 0 14cqh 5cqh rgb(255 110 60 / 0.32);
+  }
+  .fact-land {
+    position: absolute;
+    inset: var(--horizon) 0 0;
+    background: linear-gradient(to bottom, #0d0605, var(--black) 40%);
+  }
+  .fact-town {
+    position: absolute;
+    left: 0;
+    bottom: calc(100cqh - var(--horizon) - 1px);
+    width: 100%;
+    height: 4.5cqh;
+  }
+  .fact-tower {
+    position: absolute;
+    right: 9cqw;
+    bottom: calc(100cqh - var(--horizon) - 1px);
+    height: 45cqh;
+    aspect-ratio: 1 / 4;
+  }
+  .fact-tower svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .fact-lift {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin: 0 0 -1.25rem -2rem;
+    border-radius: 50%;
+    outline: none;
+    cursor: grab;
+    touch-action: none;
+  }
+  .fact-lift:active {
+    cursor: grabbing;
+  }
+  .fact-lift i {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--black);
+    box-shadow: 0 0 1.75rem rgb(255 214 170 / 0.55);
+  }
+  .fact-lift:focus-visible i {
+    outline: 2px solid var(--white);
+    outline-offset: 4px;
+  }
+  .fact-lift[data-call] i {
+    animation: call 1.5s var(--glide) infinite;
+  }
+  .fact .words {
+    top: calc(var(--horizon) + 4cqh);
+    bottom: auto;
+  }
+  .fact .skip {
+    position: absolute;
+    right: calc(var(--edge) - 0.75rem);
+    bottom: calc(max(1.125rem, env(safe-area-inset-bottom) + 0.125rem) - 0.75rem);
+    padding: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
   }
 
   /* ---- opening ---- */
@@ -550,8 +696,15 @@
     .half .pic,
     .seam,
     .picked,
+    .guess-view,
+    .after,
+    .after .pic,
     .button {
       transition-duration: 0.01s !important;
+    }
+    .words[data-fresh],
+    .fact-lift i {
+      animation: none !important;
     }
   }
 
@@ -575,4 +728,24 @@
 /* nothing to scroll when it fills the screen */
 .demo[data-full] .card {
   touch-action: pinch-zoom;
+}
+.demo[data-full] .fact {
+  touch-action: none;
+}
+
+@keyframes fresh {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes call {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-0.875rem);
+  }
 }

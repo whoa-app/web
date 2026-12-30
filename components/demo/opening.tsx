@@ -41,7 +41,7 @@ export function Opening({ theme, line, calm, onDone }: { theme: string; line: st
 
   return (
     <motion.div className="opening" exit={{ opacity: 0, transition: { duration: 0.35, delay: calm ? 0 : 0.35 } }}>
-      <button className="cover" onClick={onDone} aria-label={`Today: ${theme}. ${line} Skip to the first card`} />
+      <button className="cover" onClick={onDone} aria-label={`Today: ${theme}. ${line} Skip ahead`} />
       {ready && (
         <div className="opening-words" aria-hidden style={{ "--letters": letters.length } as React.CSSProperties}>
           <p className="opening-theme">

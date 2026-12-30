@@ -39,7 +39,7 @@ The page now needs a Node.js server or a host that runs Next.js, not a static ex
 | `components/experience.tsx` | Intro, hero and the eye behind the page |
 | `lib/intro-lock.ts` | Holds the page still while the intro plays |
 | `components/try-day.tsx` | The playable day: in a phone on large screens, full screen on small ones |
-| `components/demo/` | The day itself. Its cards are in `today.ts` and its media in `public/skyline/`. Nothing in it is saved or sent |
+| `components/demo/` | The day itself: an opening fact (`fact.tsx`), then its five cards. The cards are in `today.ts` and their media in `public/skyline/`. The poll’s percentages there are an example, labelled as one, until there are real votes. Nothing in it is saved or sent |
 | `components/play/big-button.tsx` | The big button. Its nine surprises are listed at the top, each in its own file beside it |
 | `components/play/` | Also the Moon, the sound, the dive and the line you add. `sketch.tsx` runs every canvas, only while it's on screen |
 | `lib/eye-engine.ts`, `lib/eye-shaders.ts` | The WebGL eye |
@@ -51,5 +51,5 @@ The page now needs a Node.js server or a host that runs Next.js, not a static ex
 
 ## Rights
 
-- Everything shown is public domain, CC0 or under the Pexels licence, none of which needs credit. Update `lib/credits.ts` when you change something, and check its licence allows the file in a public repository.
+- Almost everything shown is public domain, CC0 or under the Pexels licence, none of which needs credit. The exception is `public/skyline/shibam-*.webp`: CC BY-SA 3.0, so keep the credit on its card and on `/credits`, and share any edited version under the same licence. Update `lib/credits.ts` when you change something, and check its licence allows the file in a public repository.
 - Clash Display is under the ITF Free Font License (`app/fonts/ClashDisplay-FFL.txt`). You can self-host it on the site, but not modify it or share it through a repository. Git ignores font files for that reason, so don't force-add one.

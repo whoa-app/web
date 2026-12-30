@@ -1,4 +1,4 @@
-export type Licence = "CC0" | "Public domain" | "Pexels licence";
+export type Licence = "CC0" | "Public domain" | "Pexels licence" | "CC BY-SA 3.0";
 /** `by` is left out where the source didn't give a name. */
 export type Credit = { title: string; by?: string; url: string; licence: Licence; note: string };
 
@@ -7,10 +7,13 @@ export const CREDITS: Credit[] = [
   { title: "Eye Contact (Unsplash).jpg", by: "Jordan Whitfield", url: "https://commons.wikimedia.org/wiki/File:Eye_Contact_(Unsplash).jpg", licence: "CC0", note: "recoloured, with a reflection added in the pupil" },
   { title: "New York City, circa 1932.jpg", by: "Samuel H. Gottscho, Library of Congress", url: "https://commons.wikimedia.org/wiki/File:New_York_City,_circa_1932.jpg", licence: "Public domain", note: "" },
   { title: "Brooklyn Bridge at sunset", url: "https://www.pexels.com/video/19415217/", licence: "Pexels licence", note: "a still from the video, warmed" },
-  { title: "A skyscraper above the clouds", url: "https://www.pexels.com/video/7177281/", licence: "Pexels licence", note: "steadied and looped" },
-  { title: "Chicago at sunrise", url: "https://www.pexels.com/photo/15383991/", licence: "Pexels licence", note: "" },
   { title: "Manhattan at night", url: "https://www.pexels.com/photo/4338617/", licence: "Pexels licence", note: "" },
-  { title: "San Francisco at dusk", url: "https://www.pexels.com/photo/30865482/", licence: "Pexels licence", note: "blurred" },
+  { title: "Dubai skyscrapers in fog", by: "Lloyd Alozie", url: "https://www.pexels.com/photo/aerial-view-of-dubai-skyscrapers-in-fog-35035650/", licence: "Pexels licence", note: "cropped" },
+  { title: "Lightning over Chicago", url: "https://www.pexels.com/photo/photo-of-chicago-cityscape-at-night-while-lightning-strikes-high-rise-building-2314361/", licence: "Pexels licence", note: "cropped" },
+  { title: "Shibam Wadi Hadhramaut Yemen", by: "Jialiang Gao, www.peace-on-earth.org", url: "https://commons.wikimedia.org/wiki/File:Shibam_Wadi_Hadhramaut_Yemen.jpg", licence: "CC BY-SA 3.0", note: "cropped to the central towers and resized. The cropped version is shared under the same licence" },
+  { title: "A Trip Down Market Street, 1906", by: "the Miles Brothers, Library of Congress", url: "https://commons.wikimedia.org/wiki/File:A_Trip_Down_Market_Street_(Library_of_Congress_Print).webm", licence: "Public domain", note: "12 seconds of it, cropped, cleaned up a little and looped" },
+  { title: "San Francisco in ruins, 1906", by: "George R. Lawrence", url: "https://commons.wikimedia.org/wiki/File:San_Francisco_in_ruin_edit2.jpg", licence: "Public domain", note: "" },
+  { title: "San Francisco at dusk", url: "https://www.pexels.com/photo/30865482/", licence: "Pexels licence", note: "cropped" },
   { title: "The Blue Marble", by: "NASA, Apollo 17", url: "https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg", licence: "Public domain", note: "" },
   { title: "Moon, near side", by: "NASA/GSFC/Arizona State University", url: "https://commons.wikimedia.org/wiki/File:Moon_nearside_LRO.jpg", licence: "Public domain", note: "" },
   { title: "Snowflake, about 1905", by: "Wilson Bentley", url: "https://commons.wikimedia.org/wiki/File:Snowflake_-_By_Wilson_Bentley_ca._1905_-_MoPA.jpg", licence: "Public domain", note: "" },
@@ -42,4 +45,9 @@ export const SOURCES: { claim: string; from: { name: string; url: string }[] }[]
   { claim: "The deepest fish, 8,336 m", from: [{ name: "University of Western Australia", url: "https://www.uwa.edu.au/news/Article/2023/April/Scientists-break-new-record-after-finding-worlds-deepest-fish" }] },
   { claim: "The plastic bag, 10,898 m", from: [{ name: "Marine Policy, 2018", url: "https://www.sciencedirect.com/science/article/pii/S0308597X17305195" }] },
   { claim: "The ocean’s average depth, 3,682 m, and its deepest, 10,935 m", from: [{ name: "NOAA", url: "https://oceanexplorer.noaa.gov/facts/ocean-depth.html" }] },
+  { claim: "You can watch the sun set twice from the Burj Khalifa", from: [{ name: "ABC News Australia", url: "https://www.abc.net.au/news/2011-08-08/burj-khalifa-residents-told-to-fast-longer-during-ramadan/2828816" }, { name: "RNZ", url: "https://www.rnz.co.nz/news/world/81937/height-calculations-included-in-ramadan-rules" }, { name: "India Today", url: "https://www.indiatoday.in/information/story/burj-khalifa-sunset-why-sun-sets-later-on-upper-floors-2931761-2026-06-22" }] },
+  { claim: "Every building in New York, in over 720,000 tax photographs", from: [{ name: "NYC Municipal Archives", url: "https://a860-collectionguides.nyc.gov/repositories/2/resources/64/collection_organization" }] },
+  { claim: "Shibam’s towers are mud brick, up to seven storeys, from the 16th century", from: [{ name: "UNESCO", url: "https://whc.unesco.org/en/list/192" }] },
+  { claim: "Market Street was filmed four days before the 1906 earthquake", from: [{ name: "Library of Congress", url: "https://www.loc.gov/item//00694408" }] },
+  { claim: "San Francisco burned for three days", from: [{ name: "US National Archives", url: "https://www.archives.gov/legislative/features/sf" }] },
 ];
