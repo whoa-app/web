@@ -33,6 +33,7 @@ export const SOURCES: { claim: string; from: { name: string; url: string }[] }[]
   { claim: "The sound that never stops rising", from: [{ name: "Roger Shepard, 1964", url: "https://doi.org/10.1121/1.1919362" }] },
   { claim: "The yellow dots that disappear", from: [{ name: "Bonneh and others, Nature, 2001", url: "https://www.nature.com/articles/35079583" }, { name: "Michael Bach", url: "https://www.michaelbach.de/ot/mot-mib/" }] },
   { claim: "Each starling keeps track of six or seven others, on average", from: [{ name: "Ballerini and others, PNAS, 2008", url: "https://doi.org/10.1073/pnas.0711437105" }] },
+  { claim: "No one’s in charge of a starling flock: each turn starts with a few birds and passes from bird to bird", from: [{ name: "Cavagna and others, PNAS, 2010", url: "https://doi.org/10.1073/pnas.1005766107" }, { name: "Attanasi and others, Nature Physics, 2014", url: "https://doi.org/10.1038/nphys3035" }] },
   { claim: "Sharks go back 450 million years", from: [{ name: "Natural History Museum", url: "https://www.nhm.ac.uk/discover/shark-evolution-a-450-million-year-timeline.html" }] },
   { claim: "The oldest known forest is 390 million years old", from: [{ name: "University of Cambridge", url: "https://www.esc.cam.ac.uk/news/earths-earliest-forest-revealed-somerset-fossils" }] },
   { claim: "People go back about 300,000 years", from: [{ name: "Smithsonian", url: "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" }] },

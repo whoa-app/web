@@ -520,6 +520,27 @@
     color: var(--muted-foreground);
     text-wrap: balance;
   }
+  /* the payoff takes the place of the first line, and both keep their room so nothing jumps */
+  .flock-sub {
+    position: relative;
+    display: grid;
+  }
+  .flock-sub > :not(.sr-only) {
+    grid-area: 1 / 1;
+    text-wrap: balance;
+    transition: opacity 250ms ease;
+  }
+  .flock-sub > :nth-child(2) {
+    color: var(--foreground);
+    opacity: 0;
+  }
+  .flock-sub[data-healed] > :first-child {
+    opacity: 0;
+  }
+  .flock-sub[data-healed] > :nth-child(2) {
+    opacity: 1;
+    transition: opacity 600ms ease 200ms;
+  }
   .big {
     position: absolute;
     bottom: max(1.25rem, 3svh, env(safe-area-inset-bottom));

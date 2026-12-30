@@ -24,7 +24,7 @@ const SURPRISES: { id: string; View: React.ComponentType; say: string; moves?: t
   { id: "vanish", View: Vanish, say: "An illusion. Stare at the middle and the yellow dots disappear.", moves: true },
   { id: "sharks", View: Sharks, say: "Sharks are older than trees." },
   { id: "chaos", View: Chaos, say: "Two pendulums, let go a hair apart. They soon part ways." },
-  { id: "flock", View: Flock, say: "A flock of starlings. There can be thousands, and each keeps track of about seven others. Send a falcon through, and the flock closes up again." },
+  { id: "flock", View: Flock, say: "A flock of starlings. No one’s in charge, yet thousands turn as one. Each bird follows about seven neighbours. Send a falcon through, and the flock closes up again." },
 ];
 const COUNT = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 

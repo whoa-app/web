@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Say } from "./say";
 import { CREAM, RED, Sketch, type Make, type SketchHandle } from "./sketch";
@@ -12,7 +12,8 @@ const LOOK = 6;
 const STEP = 1 / 60;
 const SHADES = [0.34, 0.6, 0.95];
 
-const murmuration: Make = ({ still }) => {
+/** `healed` is called once the flock has been split and has closed up again. */
+const murmuration = (healed: () => void): Make => ({ still }) => {
   let n = 0;
   let w = 1;
   let h = 1;
@@ -39,6 +40,9 @@ const murmuration: Make = ({ still }) => {
   let at: [number, number] | null = null;
   let falcon: { x: number; y: number; vx: number; vy: number; until: number } | null = null;
   let dive: { x: number; y: number; vx: number; vy: number; through: boolean } | null = null;
+  /** Seconds since the flock was split, or -1, and how long it has been left alone since. */
+  let split = -1;
+  let peace = 0;
 
   const cellOf = (x: number, y: number) =>
     Math.min(rows - 1, Math.max(0, Math.floor(y / cell) + 2)) * cols + Math.min(cols - 1, Math.max(0, Math.floor(x / cell) + 2));
@@ -135,6 +139,7 @@ const murmuration: Make = ({ still }) => {
     const lean = Math.sin(t * 0.31) * 0.45;
     const lc = Math.cos(lean);
     const ls = Math.sin(lean);
+    let scared = 0;
     const swell = 1 + Math.sin(t * 0.6) * 0.14;
     const long = wide * swell;
     const slim = tall / swell;
@@ -196,6 +201,7 @@ const murmuration: Make = ({ still }) => {
         const dy = y - falcon.y;
         const d = Math.sqrt(dx * dx + dy * dy) + 0.01;
         if (d < fear) {
+          scared++;
           const s = (1 - d / fear) * pace * 26;
           ax += (dx / d) * s;
           ay += (dy / d) * s;
@@ -217,6 +223,15 @@ const murmuration: Make = ({ still }) => {
       p[a + 1] = y + vy * STEP;
       p[a + 2] = z + vz * STEP;
     }
+
+    if (split < 0 && scared > n * 0.05) split = peace = 0;
+    if (split < 0) return;
+    split += STEP;
+    peace = scared > n * 0.02 ? 0 : peace + STEP;
+    // a pointer left in the middle never lets it close, so that doesn't wait for ever
+    if (peace < 1.3 && split < 5) return;
+    split = -1;
+    healed();
   };
 
   const start = () => {
@@ -255,6 +270,7 @@ const murmuration: Make = ({ still }) => {
   const parted = (x: number, y: number) => {
     falcon = { x, y, vx: u, vy: -u * 0.2, until: t + 0.7 };
     for (let i = 0; i < 40; i++) go();
+    healed();
   };
 
   return {
@@ -263,6 +279,7 @@ const murmuration: Make = ({ still }) => {
       u = Math.min(h, w * 1.15);
       n = Math.round(Math.min(2800, Math.max(1700, (w * h) / 150)));
       dive = falcon = null;
+      split = -1;
       start();
     },
     move(x, y) {
@@ -355,17 +372,33 @@ const murmuration: Make = ({ still }) => {
 
 export function Flock() {
   const run = useRef<SketchHandle>(null);
+  const [healed, setHealed] = useState(false);
+  const [make] = useState(() => murmuration(() => setHealed(true)));
   return (
     <>
       <div className="surprise-stage">
-        <Sketch make={murmuration} handle={run} className="touch-pan-y cursor-pointer" />
+        <Sketch make={make} handle={run} className="touch-pan-y cursor-pointer" />
       </div>
       <Say
-        title="Thousands of starlings. Each tracks about seven."
-        sub={
+        title={
           <>
-            <span className="inline-block">Red shows one bird’s seven.</span> <span className="inline-block">Now be the falcon.</span>
+            <span className="inline-block">No one’s in charge.</span> <span className="inline-block">Yet thousands turn as one.</span>
           </>
+        }
+        sub={
+          <span className="flock-sub" data-healed={healed || undefined}>
+            <span aria-hidden={healed}>
+              <span className="inline-block">Each starling follows about seven neighbours.</span>{" "}
+              <span className="inline-block">In red, one bird and its seven.</span>
+            </span>
+            <span aria-hidden>
+              <span className="inline-block">No one gave the order.</span>{" "}
+              <span className="inline-block">In a real flock, each turn passes from bird to bird.</span>
+            </span>
+            <span className="sr-only" aria-live="polite">
+              {healed && "The flock closed up again. No one gave the order. In a real flock, each turn passes from bird to bird."}
+            </span>
+          </span>
         }
       >
         <Button variant="glass" size="xl" className="h-11" onClick={() => run.current?.poke()}>
