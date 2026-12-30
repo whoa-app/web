@@ -6,7 +6,7 @@ import { eyeBus } from "@/lib/eye-bus";
 import { useStill } from "@/lib/still";
 import { Cards } from "./cards";
 import { Chaos } from "./chaos";
-import { Dots } from "./dots";
+import { Flock } from "./flock";
 import { Grey } from "./grey";
 import { RisingSound } from "./rising";
 import { Sharks } from "./sharks";
@@ -24,7 +24,7 @@ const SURPRISES: { id: string; View: React.ComponentType; say: string; moves?: t
   { id: "vanish", View: Vanish, say: "An illusion. Stare at the middle and the yellow dots disappear.", moves: true },
   { id: "sharks", View: Sharks, say: "Sharks are older than trees." },
   { id: "chaos", View: Chaos, say: "Two pendulums, let go a hair apart. They soon part ways." },
-  { id: "dots", View: Dots, say: "The word whoa, made of dots. Poke it.", moves: true },
+  { id: "flock", View: Flock, say: "A flock of starlings. There can be thousands, and each keeps track of about seven others. Send a falcon through, and the flock closes up again." },
 ];
 const COUNT = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 
