@@ -241,16 +241,21 @@ function Poll({ card, vote, onVote }: { card: Of<"poll">; vote: string | null; o
         <span className="title">
           {option.lead} <b>{option.bold}</b>
         </span>
-        <span className="picked" aria-hidden>
-          {vote === option.id && (
-            <>
-              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="m3 8.6 3.2 3.2L13 4.8" />
-              </svg>
-              Your pick ·{" "}
-            </>
-          )}
-          {option.share}%
+        <span className="result" aria-hidden>
+          <span>
+            <span className="picked">
+              {vote === option.id && (
+                <>
+                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m3 8.6 3.2 3.2L13 4.8" />
+                  </svg>
+                  Your pick ·{" "}
+                </>
+              )}
+              {option.share}%
+            </span>
+            <span className="fact-line">{option.fact}</span>
+          </span>
         </span>
       </span>
     </button>
@@ -263,7 +268,7 @@ function Poll({ card, vote, onVote }: { card: Of<"poll">; vote: string | null; o
         <span>{side ? card.measure : "Tap one"}</span>
       </span>
       <span className="sr-only" aria-live="polite">
-        {side && `${card.options.map((o) => `${o.bold}, ${o.share}%`).join(". ")}. ${card.measure}`}
+        {side && `${card.options.map((o) => `${o.bold}, ${o.share}%. ${o.fact}`).join(" ")} ${card.measure}`}
       </span>
     </div>
   );

@@ -52,4 +52,6 @@ export const SOURCES: { claim: string; from: { name: string; url: string }[] }[]
   { claim: "Shibam’s towers are mud brick, up to seven storeys, from the 16th century", from: [{ name: "UNESCO", url: "https://whc.unesco.org/en/list/192" }] },
   { claim: "Market Street was filmed four days before the 1906 earthquake", from: [{ name: "Library of Congress", url: "https://www.loc.gov/item//00694408" }] },
   { claim: "San Francisco burned for three days", from: [{ name: "US National Archives", url: "https://www.archives.gov/legislative/features/sf" }] },
+  { claim: "The UAE gets up to 50 nights of fog a year", from: [{ name: "Khalifa University", url: "https://www.ku.ac.ae/ku-researchers-making-fog-forecasting-models-more-precise-in-the-uae" }] },
+  { claim: "Lightning hit Chicago’s Willis Tower 38 times in 2023", from: [{ name: "Vaisala", url: "https://www.vaisala.com/en/press-releases/2024-01/report-reveals-most-lightning-prone-us-metropolitan-areas-and-risk-wind-farms" }] },
 ];

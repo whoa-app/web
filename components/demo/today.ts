@@ -25,8 +25,8 @@ export type Card =
 /** What the words turn into. */
 type Done = { light: string; bold: string; detail?: string };
 
-/** `id` is what gets saved. `lead` and `bold` are the option's half of the question. `share` is an example percentage: nobody has voted yet, and `measure` has to say so. */
-export type Option = { id: string; lead?: string; bold: string; share: number; picture: Picture };
+/** `id` is what gets saved. `lead` and `bold` are the option's half of the question. `share` is an example percentage: nobody has voted yet, and `measure` has to say so. `fact` is real, about what the picture shows, and appears after a pick. */
+export type Option = { id: string; lead?: string; bold: string; share: number; fact: string; picture: Picture };
 
 const picture = {
   manhattan: {
@@ -133,8 +133,8 @@ export const today: { id: string; theme: string; line: string; cards: Card[] } =
       kind: "A poll",
       question: "An hour at the top. Which view?",
       options: [
-        { id: "clouds", lead: "Above", bold: "the clouds", share: 57, picture: picture.clouds },
-        { id: "storm", lead: "or inside", bold: "the storm", share: 43, picture: picture.storm },
+        { id: "clouds", lead: "Above", bold: "the clouds", share: 57, fact: "That’s desert fog. The UAE gets up to 50 nights of it a year.", picture: picture.clouds },
+        { id: "storm", lead: "or inside", bold: "the storm", share: 43, fact: "Lightning hit this Chicago tower 38 times in 2023.", picture: picture.storm },
       ],
       measure: "Example result, not real votes.",
     },
