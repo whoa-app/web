@@ -11,7 +11,7 @@ const clash = localFont({
 });
 
 const title = "Whoa - Five things a day that make you go whoa";
-const description = "One theme a day, the same five for everyone: a website, a question, a video, a poll, a picture. Then you add yours. Try one and join the waitlist.";
+const description = "One theme a day, the same five for everyone: multiple interactive exercises. Then you add yours. Try one and join the waitlist.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://whoa.social"),

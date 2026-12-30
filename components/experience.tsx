@@ -282,7 +282,7 @@ export function Experience() {
         </Button>
         <div className="hero-copy">
           <p className="hero-line">
-            Five things a day that make you go whoa. <span>A website, a question, a video, a poll, a picture. Then you add yours.</span>
+            Five things a day that make you go whoa. <span>Multiple interactive exercises. Then you add yours.</span>
           </p>
           <WaitlistForm />
         </div>
