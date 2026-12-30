@@ -80,7 +80,7 @@ export default function Home() {
           <h2 className="display-lg">
             <span className="font-light">Then it&rsquo;s your turn.</span> What last made you go whoa?
           </h2>
-          <p className="body mt-6">Every day ends with you adding something. A photo, a video, a sentence.</p>
+          <p className="body mt-6">Every day ends with you adding something. A photo, a video, or the start of a good conversation.</p>
         </Yours>
 
         <section id="join" className="join">

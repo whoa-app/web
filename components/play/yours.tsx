@@ -76,7 +76,7 @@ export function Yours({ children }: { children: React.ReactNode }) {
           maxLength={MOST}
           enterKeyHint="done"
           autoComplete="off"
-          placeholder="One line is plenty"
+          placeholder="Start with one line"
           className="yours-line display-md"
           value={text}
           aria-describedby={`${id}-note`}
