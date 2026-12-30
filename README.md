@@ -38,15 +38,18 @@ The page now needs a Node.js server or a host that runs Next.js, not a static ex
 | `app/page.tsx` | Section order and copy |
 | `components/experience.tsx` | Intro, hero and the eye behind the page |
 | `lib/intro-lock.ts` | Holds the page still while the intro plays |
-| `components/roll.tsx`, `components/film.tsx` | Roll of fame, then tonight's film. Both use the photos in `lib/fame.ts` |
+| `components/try-day.tsx` | The playable day: in a phone on large screens, full screen on small ones |
+| `components/demo/` | The day itself. Its cards are in `today.ts` and its media in `public/skyline/`. Nothing in it is saved or sent |
+| `components/play/big-button.tsx` | The big button. Its nine surprises are listed at the top, each in its own file beside it |
+| `components/play/` | Also the Moon, the sound, the dive and the line you add. `sketch.tsx` runs every canvas, only while it's on screen |
 | `lib/eye-engine.ts`, `lib/eye-shaders.ts` | The WebGL eye |
 | `app/globals.css` | Colours, type and section styles |
 | `lib/join-waitlist.ts` | Sends a signup to the sheet |
-| `lib/credits.ts` | Photo credits shown on `/credits` |
+| `lib/credits.ts` | Credits and fact sources shown on `/credits`. Add a source with every new claim |
 | `scripts/fetch-font.mjs` | Downloads Clash Display when it's missing |
-| `scripts/prepare-assets.py` | Rebuilds the images from the reel's photos |
+| `scripts/prepare-assets.py` | Rebuilds the eye's tiles and the media in `public/play/` |
 
 ## Rights
 
-- 17 of the 24 photos are CC BY 2.0 and need credit. Keep the "Photo credits" link, and update `lib/credits.ts` when you change a photo.
+- Everything shown is public domain, CC0 or under the Pexels licence, none of which needs credit. Update `lib/credits.ts` when you change something, and check its licence allows the file in a public repository.
 - Clash Display is under the ITF Free Font License (`app/fonts/ClashDisplay-FFL.txt`). You can self-host it on the site, but not modify it or share it through a repository. Git ignores font files for that reason, so don't force-add one.

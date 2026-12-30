@@ -1,0 +1,208 @@
+"use client";
+
+import { AnimatePresence, animate, motion, motionValue, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CardBody } from "@/components/demo/card-body";
+import { Finish } from "@/components/demo/finish";
+import { Opening } from "@/components/demo/opening";
+import { openPhoto } from "@/components/demo/photo";
+import { loadPicture } from "@/components/demo/pictures";
+import { Progress } from "@/components/demo/progress";
+import { SwipeCard, type Leave } from "@/components/demo/swipe-card";
+import { today, type Card, type Swipe } from "@/components/demo/today";
+import { eyeBus } from "@/lib/eye-bus";
+import "./demo.css";
+
+const { cards } = today;
+
+const picturesOf = (card: Card) => (card.type === "poll" ? card.options.map((o) => o.picture) : [card.picture]);
+const nameOf = (card: Card) => (card.type === "poll" ? card.question : `${card.light} ${card.bold}`);
+
+type Props = {
+  /** Whether anyone can see it. The day opens the first time this is true. */
+  active: boolean;
+  /** Set when it fills the screen. */
+  onClose?: () => void;
+};
+
+/** The skyline day, playable. Nothing here is saved or sent: closing the page forgets it. */
+export function Demo({ active, onClose }: Props) {
+  const calm = useReducedMotion() ?? false;
+  const [swipes, setSwipes] = useState<Swipe[]>([]);
+  const [vote, setVote] = useState<string | null>(null);
+  const [photo, setPhoto] = useState<string | null>(null);
+  const [opening, setOpening] = useState(true);
+  const [begun, setBegun] = useState(active);
+  const [hint, setHint] = useState(true);
+  /** Cards that have finished flying away. */
+  const [gone, setGone] = useState(0);
+  if (active && !begun) setBegun(true);
+
+  const index = swipes.length;
+  const finished = index >= cards.length;
+
+  const leave = useRef<Leave | null>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  /** How far each waiting card has come forward, from 0 to 1. */
+  const [lifts] = useState(() => cards.map((_, i) => motionValue(i === 0 ? 1 : 0)));
+  /** How far the card in hand is pulled to the right. */
+  const pull = useMotionValue(0);
+  const badge = useTransform(pull, [10, 45], [0, 1]);
+  const close = useTransform(badge, (b) => 1 - b);
+
+  // everything is fetched up front, in the order it will be seen
+  useEffect(() => {
+    let on = true;
+    (async () => {
+      for (const card of cards) {
+        await Promise.all(picturesOf(card).map(loadPicture));
+        if (!on) return;
+      }
+    })();
+    return () => {
+      on = false;
+    };
+  }, []);
+
+  const addPhoto = useCallback(async (file: File) => {
+    const blob = await openPhoto(file);
+    setPhoto((old) => {
+      if (old) URL.revokeObjectURL(old);
+      return URL.createObjectURL(blob);
+    });
+  }, []);
+
+  const swiped = useCallback(
+    (i: number, swipe: Swipe) => {
+      setSwipes((all) => (all.length === i ? [...all, swipe] : all));
+      setHint(false);
+      const next = lifts[i + 1];
+      if (next) animate(next, 1, calm ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 30 });
+      if (swipe === "whoa") {
+        navigator.vibrate?.(12);
+        pull.set(60);
+        animate(pull, 0, { delay: 0.5, duration: 0.3, ease: "easeOut" });
+      } else {
+        pull.set(0);
+      }
+    },
+    [calm, lifts, pull],
+  );
+
+  // the next card takes focus, so a keyboard or screen reader carries on from there
+  const last = useRef(index);
+  useEffect(() => {
+    const swiped = last.current !== index;
+    last.current = index;
+    // the opening ends by itself, which mustn't take focus from the rest of the page
+    if (opening || !(swiped || onClose || frame.current?.contains(document.activeElement))) return;
+    frame.current?.querySelector<HTMLElement>("[data-current]")?.focus({ preventScroll: true });
+  }, [index, opening, onClose]);
+
+  useEffect(() => {
+    if (opening || finished || !active) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      // the arrows are only the demo's while nothing else on the page is using them
+      const at = document.activeElement;
+      if (at && at !== document.body && !frame.current?.contains(at)) return;
+      e.preventDefault();
+      leave.current?.(e.key === "ArrowRight" ? "whoa" : "pass");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [opening, finished, active]);
+
+  // the big eye behind the page pauses while a card is moving
+  useEffect(() => pull.on("change", () => eyeBus.current?.rest(160)), [pull]);
+
+  const again = () => {
+    lifts.forEach((l, i) => l.set(i === 0 ? 1 : 0));
+    setGone(0);
+    setSwipes([]);
+  };
+
+  return (
+      <div className="demo" ref={frame} data-full={onClose ? "" : undefined}>
+        <Finish on={finished} swipes={swipes} vote={vote} photo={photo} calm={calm} onAgain={again} />
+
+        <motion.div
+          className="cards"
+          initial={false}
+          animate={opening ? (calm ? { opacity: 0 } : { y: "101%" }) : { y: 0, opacity: 1 }}
+          transition={opening ? { duration: 0 } : { duration: calm ? 0.3 : 0.75, ease: [0.22, 1, 0.3, 1] }}
+          inert={opening}
+        >
+          {cards.map((card, i) => {
+            const depth = i - index;
+            if (i < gone || depth > 2) return null;
+            return (
+              <SwipeCard
+                key={card.type}
+                depth={depth}
+                label={`${i + 1} of ${cards.length}. ${card.kind}: ${nameOf(card)}`}
+                lift={lifts[i]}
+                nextLift={lifts[i + 1]}
+                pull={pull}
+                calm={calm}
+                nudge={hint && depth === 0 && !opening && active}
+                leaveRef={leave}
+                onSwipe={(swipe) => swiped(i, swipe)}
+                onGone={() => setGone((g) => Math.max(g, i + 1))}
+              >
+                <CardBody
+                  card={card}
+                  depth={opening ? depth + 1 : depth}
+                  active={active}
+                  calm={calm}
+                  vote={vote}
+                  onVote={setVote}
+                  photo={photo}
+                  onPhoto={addPhoto}
+                />
+              </SwipeCard>
+            );
+          })}
+        </motion.div>
+
+        <AnimatePresence>
+          {opening && begun && <Opening key="opening" theme={today.theme} line={today.line} calm={calm} onDone={() => setOpening(false)} />}
+        </AnimatePresence>
+
+        <div className="chrome">
+          <span className="wordmark" aria-hidden>
+            whoa
+          </span>
+          <Progress count={cards.length} swipes={swipes} shown={!opening && !finished} />
+          {onClose && (
+            <motion.button className="close" style={{ opacity: close }} onClick={onClose} aria-label="Close the demo">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                <path d="m5.5 5.5 13 13m0-13-13 13" />
+              </svg>
+            </motion.button>
+          )}
+          <motion.span className="badge glass" style={{ opacity: badge }} aria-hidden>
+            whoa
+          </motion.span>
+        </div>
+
+        <AnimatePresence>
+          {hint && !opening && !finished && (
+            <motion.p
+              className="hint"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { delay: 1.1, duration: 0.5 } }}
+              exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            >
+              <span className="touch-only">Swipe right for whoa, left to pass</span>
+              <span className="mouse-only">Drag, or press → for whoa and ← to pass</span>
+            </motion.p>
+          )}
+        </AnimatePresence>
+      <p className="sr-only" aria-live="polite">
+        {finished ? "That’s your five." : index > 0 ? (swipes[index - 1] === "whoa" ? "Whoa." : "Passed.") : ""}
+      </p>
+      </div>
+  );
+}

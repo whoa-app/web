@@ -282,12 +282,12 @@ export function Experience() {
         </Button>
         <div className="hero-copy">
           <p className="hero-line">
-            A new era of personal social media. <span>One photo a day, through everyone&rsquo;s eyes.</span>
+            Five things a day that make you go whoa. <span>A website, a question, a video, a poll, a picture. Then you add yours.</span>
           </p>
           <WaitlistForm />
         </div>
-        <a href="#how" className="more glass">
-          How it works
+        <a href="#play" className="more glass">
+          Go on, play
         </a>
       </section>
     </>

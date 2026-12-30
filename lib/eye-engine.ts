@@ -145,6 +145,15 @@ export class EyeEngine {
     }
   }
 
+  /** Swaps some of the photos and cards for another picture, 320 by 480. */
+  setTiles(places: number[], source: HTMLCanvasElement) {
+    const { gl } = this;
+    gl.bindTexture(gl.TEXTURE_2D_ARRAY, this.tex.T);
+    for (const i of places) gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, source.width, source.height, 1, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    gl.generateMipmap(gl.TEXTURE_2D_ARRAY);
+    this.redraw();
+  }
+
   /** The "whoa?" lettering, drawn exactly where the page puts it, for the liquid entrance and the reflection. */
   setWord(source: HTMLCanvasElement) {
     const { gl } = this;

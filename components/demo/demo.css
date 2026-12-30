@@ -1,0 +1,578 @@
+/* The playable day. Everything sits under .demo, so its short names stay out of the page's way. */
+.demo {
+  --black: #030303;
+  --white: #f6f1ea;
+  --muted: rgb(246 241 234 / 0.72);
+  --glide: cubic-bezier(0.32, 0.72, 0, 1);
+  --edge: 1.375rem;
+  --top: max(1.125rem, calc(env(safe-area-inset-top) + 0.375rem));
+  --bottom: max(3.25rem, calc(env(safe-area-inset-bottom) + 2rem));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container: demo / size;
+  background: var(--black);
+  color: var(--white);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+
+  input {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .mouse-only {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .touch-only {
+      display: none !important;
+    }
+    .mouse-only {
+      display: inline;
+    }
+  }
+
+  .cards,
+  .card,
+  .finish,
+  .opening,
+  .poll,
+  .cover {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* once it is empty, the finish underneath has to be reachable */
+  .cards {
+    pointer-events: none;
+  }
+  .card {
+    overflow: hidden;
+    pointer-events: auto;
+    background: #0b0a0a;
+    outline: none;
+    touch-action: pan-y pinch-zoom;
+    cursor: grab;
+    transform-origin: 50% 100%;
+    will-change: transform;
+    transition: border-radius 0.2s linear;
+  }
+  .card[data-moving] {
+    border-radius: 2rem;
+  }
+  .card:active {
+    cursor: grabbing;
+  }
+  .card[inert] {
+    pointer-events: none;
+  }
+  .shade {
+    position: absolute;
+    inset: 0;
+    background: var(--black);
+    pointer-events: none;
+  }
+
+  /* ---- pictures ---- */
+
+  .pic {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+  }
+  .clip {
+    opacity: 0;
+  }
+  .clip[data-seen] {
+    opacity: 1;
+    transition: opacity 0.3s linear;
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgb(3 3 3 / 0.42), transparent 7rem),
+      linear-gradient(
+        to top,
+        rgb(3 3 3 / 0.9),
+        rgb(3 3 3 / 0.74) 18%,
+        rgb(3 3 3 / 0.42) 33%,
+        rgb(3 3 3 / 0.14) 46%,
+        transparent 58%
+      );
+  }
+
+  /* for a picture with a lot going on right behind the words */
+  .scrim.deep {
+    background:
+      linear-gradient(to bottom, rgb(3 3 3 / 0.5), transparent 7rem),
+      linear-gradient(to top, rgb(3 3 3 / 0.96), rgb(3 3 3 / 0.88) 28%, rgb(3 3 3 / 0.66) 42%, rgb(3 3 3 / 0.2) 56%, transparent 66%);
+  }
+
+  /* ---- words ---- */
+
+  .words {
+    position: absolute;
+    inset: auto var(--edge) var(--bottom);
+    pointer-events: none;
+  }
+  .words > * {
+    pointer-events: auto;
+  }
+  .kind {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .title {
+    margin-top: 0.375rem;
+    font-size: clamp(2.125rem, min(11.8cqw, 7cqh), 3.5rem);
+    font-weight: 300;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .title b {
+    display: block;
+    font-weight: 600;
+  }
+  .detail {
+    margin-top: 0.75rem;
+    max-width: 19rem;
+    font-size: 0.9375rem;
+    color: rgb(246 241 234 / 0.86);
+    text-wrap: pretty;
+  }
+  .note {
+    margin-top: 0.875rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    margin-top: 1.125rem;
+    padding: 0.5rem 1.25rem 0.625rem;
+    border-radius: 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.16s var(--ease-out);
+  }
+  .button svg {
+    translate: 0 1px;
+  }
+  .button:active {
+    transform: scale(0.97);
+  }
+  .button.solid {
+    border: 1px solid var(--white);
+    background: var(--white);
+    color: var(--black);
+  }
+  .button input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.625rem;
+  }
+
+  .half:focus-visible,
+  .cover:focus-visible {
+    outline: none;
+  }
+  .cover:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 2px solid var(--white);
+    border-radius: 1.75rem;
+  }
+
+  /* ---- always there: wordmark, progress, badge ---- */
+
+  .chrome {
+    position: absolute;
+    z-index: 30;
+    inset: var(--top) var(--edge) auto;
+    height: 2.25rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    pointer-events: none;
+  }
+  .wordmark {
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .progress {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 1.125rem;
+  }
+  .progress i {
+    width: 4px;
+    height: 100%;
+    background: var(--white);
+    transform-origin: 50% 100%;
+  }
+  .badge {
+    justify-self: end;
+    padding: 0.375rem 0.875rem 0.5rem;
+    border-radius: 2rem;
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+
+  .badge,
+  .close {
+    grid-area: 1 / 3;
+  }
+  .close {
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.625rem;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
+  .hint {
+    position: absolute;
+    z-index: 30;
+    inset: auto var(--edge) max(1.125rem, calc(env(safe-area-inset-bottom) + 0.125rem));
+    font-size: 0.8125rem;
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  /* ---- video ---- */
+
+  .cover {
+    width: 100%;
+    cursor: inherit;
+  }
+  .play {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin: -2rem 0 0 -2rem;
+    border-radius: 50%;
+  }
+
+  /* ---- poll: two pictures, and the line between them moves ---- */
+
+  .poll {
+    --line: 50%;
+    --first: -13%;
+    --second: 18%;
+  }
+  .poll[data-side="first"] {
+    --line: 66%;
+    --first: 0%;
+    --second: 44%;
+  }
+  .poll[data-side="second"] {
+    --line: 34%;
+    --first: -44%;
+    --second: 0%;
+  }
+  .half,
+  .cover {
+    text-align: left;
+  }
+  .half {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    cursor: inherit;
+    transition: clip-path 0.62s var(--glide);
+  }
+  .half.first {
+    clip-path: inset(0 0 calc(100% - var(--line)) 0);
+  }
+  .half.second {
+    clip-path: inset(var(--line) 0 0 0);
+  }
+  .half .pic {
+    height: 68%;
+    transition: transform 0.62s var(--glide);
+  }
+  .half.first .pic {
+    inset: 0 0 auto;
+    transform: translateY(var(--first));
+  }
+  .half.second .pic {
+    inset: auto 0 0;
+    transform: translateY(var(--second));
+  }
+  .half-shade,
+  .half-scrim {
+    position: absolute;
+    inset: 0;
+  }
+  .half-shade {
+    background: var(--black);
+    opacity: 0;
+    transition: opacity 0.45s linear;
+  }
+  .poll[data-side] .half[aria-pressed="false"] .half-shade {
+    opacity: 0.5;
+  }
+  .first .half-scrim {
+    background: linear-gradient(to bottom, rgb(3 3 3 / 0.62), rgb(3 3 3 / 0.36) 16%, transparent 32%);
+  }
+  .second .half-scrim {
+    background: linear-gradient(to top, rgb(3 3 3 / 0.88), rgb(3 3 3 / 0.5) 16%, transparent 32%);
+  }
+  .half-words {
+    position: absolute;
+    left: var(--edge);
+    right: var(--edge);
+    display: block;
+  }
+  .half-words > * {
+    display: block;
+  }
+  .first .half-words {
+    top: calc(var(--top) + 3.25rem);
+  }
+  .second .half-words {
+    bottom: var(--bottom);
+  }
+  .half .picked {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-top: 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.2s linear,
+      transform 0.4s var(--ease-out);
+  }
+  /* on the lower half it would push the words up, so it sits above them */
+  .second .picked {
+    position: absolute;
+    bottom: 100%;
+    margin: 0;
+  }
+  .half[aria-pressed="true"] .picked {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.2s;
+  }
+  .half:focus-visible .title {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.14em;
+  }
+  .seam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform: translateY(var(--line));
+    transition: transform 0.62s var(--glide);
+  }
+  .seam::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 2px;
+    background: var(--black);
+  }
+  .seam span {
+    position: absolute;
+    top: 0.75rem;
+    left: var(--edge);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: opacity 0.15s linear;
+  }
+  .poll[data-side] .seam span {
+    opacity: 0;
+  }
+
+  /* ---- your turn ---- */
+
+  .finder {
+    --c: rgb(246 241 234 / 0.8);
+    --l: 1.75rem;
+    --w: 1.5px;
+    position: absolute;
+    inset: calc(var(--top) + 4rem) var(--edge) 46%;
+    background:
+      linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--w),
+      linear-gradient(var(--c) 0 0) 0 0 / var(--w) var(--l),
+      linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--w),
+      linear-gradient(var(--c) 0 0) 100% 0 / var(--w) var(--l),
+      linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--w),
+      linear-gradient(var(--c) 0 0) 0 100% / var(--w) var(--l),
+      linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--w),
+      linear-gradient(var(--c) 0 0) 100% 100% / var(--w) var(--l);
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  /* ---- opening ---- */
+
+  .opening {
+    z-index: 0;
+    background: var(--black);
+  }
+  .opening-words {
+    position: absolute;
+    inset: auto var(--edge) 34%;
+    pointer-events: none;
+  }
+  .opening-today {
+    position: absolute;
+    top: calc(100% + 1.375rem);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .opening-theme {
+    display: flex;
+    justify-content: space-between;
+    font-size: calc((100cqw - 2 * var(--edge)) / var(--letters) * 1.58);
+    font-weight: 700;
+    line-height: 0.67;
+  }
+  .tower {
+    position: relative;
+  }
+  /* the box is exactly the capital's height, so its foot is the ground */
+  .stand {
+    display: block;
+    height: 0.67em;
+    line-height: 0.7;
+    transform-origin: 50% 100%;
+  }
+  /* a faint reflection, gone within a few lines */
+  .water {
+    position: absolute;
+    inset: 0;
+    color: rgb(246 241 234 / 0.13);
+  }
+  .opening-fade {
+    position: absolute;
+    inset: 100% -2rem auto;
+    height: 60cqh;
+    background: linear-gradient(transparent, var(--black) 8rem);
+  }
+  .opening-line {
+    position: absolute;
+    top: calc(100% + 2.75rem);
+    font-size: 1.375rem;
+    font-weight: 300;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  /* ---- finish ---- */
+
+  .finish {
+    outline: none;
+  }
+  .slabs {
+    position: absolute;
+    inset: calc(var(--top) + 4rem) var(--edge) 19.5rem;
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+  }
+  .slab {
+    flex: 1;
+    overflow: hidden;
+  }
+  .slab-face {
+    height: 100%;
+  }
+  .slab-face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .slab-face.empty {
+    border: 1.5px solid rgb(246 241 234 / 0.4);
+    border-bottom: 0;
+  }
+  .finish-words {
+    position: absolute;
+    inset: auto var(--edge) max(0.75rem, calc(env(safe-area-inset-bottom) + 0.25rem));
+  }
+
+  .again {
+    margin: -0.5rem;
+    padding: 0.5rem;
+    text-decoration: underline;
+    text-decoration-color: rgb(246 241 234 / 0.4);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .demo-join {
+    margin-top: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .half,
+    .half .pic,
+    .seam,
+    .picked,
+    .button {
+      transition-duration: 0.01s !important;
+    }
+  }
+
+  /* narrower than the form needs for one line */
+  @container demo (max-width: 22rem) {
+    .field {
+      flex-direction: column;
+      height: auto;
+      border-radius: 1.75rem;
+    }
+    .field > * {
+      flex: none;
+      width: 100%;
+      height: 2.75rem;
+    }
+    .field input {
+      text-align: center;
+    }
+  }
+}
+/* nothing to scroll when it fills the screen */
+.demo[data-full] .card {
+  touch-action: pinch-zoom;
+}
