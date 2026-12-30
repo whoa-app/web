@@ -1,7 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { animate, AnimatePresence, motion } from "motion/react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Card, Option, Picture } from "@/components/demo/today";
 import { Lake } from "@/components/demo/lake";
 import { SIZES, srcOf, srcSetOf } from "@/components/demo/pictures";
@@ -29,7 +29,7 @@ export function CardBody({ card, depth, active, calm, vote, onVote, photo, onPho
     case "video":
       return <Video card={card} depth={depth} active={active} calm={calm} />;
     case "poll":
-      return <Poll card={card} vote={vote} onVote={onVote} />;
+      return <Poll card={card} calm={calm} vote={vote} onVote={onVote} />;
     case "turn":
       return <Turn card={card} moving={active && !calm && depth === 0} photo={photo} onPhoto={onPhoto} />;
   }
@@ -218,9 +218,80 @@ function PlayMark({ shown }: { shown: boolean }) {
   );
 }
 
-function Poll({ card, vote, onVote }: { card: Of<"poll">; vote: string | null; onVote: (id: string) => void }) {
+/** The least room, in px, between the words and the line. */
+const GAP = 28;
+/** How much of the card the first picture gets: before a pick, and with either side picked. */
+const SHARE = { none: 0.5, first: 0.6, second: 0.38 };
+
+/** Puts the line where both halves' words clear it, whatever the screen and text size. */
+function placeLine(poll: HTMLElement) {
+  const [first, second] = [...poll.querySelectorAll<HTMLElement>(".half")];
+  const words = (half: HTMLElement) => half.querySelector<HTMLElement>(".half-words")!;
+  const label = poll.querySelector<HTMLElement>(".seam span")!;
+  const side = poll.dataset.side as "first" | "second" | undefined;
+  const all = poll.offsetHeight;
+  const beside = second.offsetLeft > 0;
+
+  // the words' height once the result is fully open, even while it's still opening
+  const tall = (half: HTMLElement) => {
+    const result = half.querySelector<HTMLElement>(".result")!;
+    const fact = half.querySelector<HTMLElement>(".fact-line")!;
+    const open = fact.offsetTop + fact.offsetHeight - half.querySelector<HTMLElement>(".picked")!.offsetTop;
+    return words(half).offsetHeight - result.offsetHeight + (side ? open : 0);
+  };
+
+  let said = 0;
+  let line = 0;
+  let under = 0;
+  // only when both halves can't fit otherwise: smaller titles first, then the rest
+  for (const [fit, small] of [[1, 1], [0.88, 1], [0.76, 1], [0.7, 0.85], [0.64, 0.7], [0.56, 0.6]]) {
+    poll.style.setProperty("--fit", `${fit}`);
+    poll.style.setProperty("--small", `${small}`);
+    said = words(first).offsetTop + tall(first);
+    under = tall(second) + parseFloat(getComputedStyle(words(second)).bottom);
+    const labelEnd = label.offsetTop + label.offsetHeight + 12;
+    const least = said + GAP;
+    const most = all - under - labelEnd;
+    line = Math.max(least, Math.min(all * SHARE[side ?? "none"], most));
+    if (beside ? said + 16 <= all && labelEnd + under <= all : least <= most) break;
+  }
+  poll.style.setProperty("--line", `${Math.round(line)}px`);
+  poll.style.setProperty("--said", `${Math.round(said)}px`);
+  poll.style.setProperty("--under", `${Math.round(under)}px`);
+}
+
+/** Counts up to `to` when `run` turns true. */
+function Percent({ to, run }: { to: number; run: boolean }) {
+  const el = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    if (!run) return;
+    const write = (n: number) => (el.current!.textContent = `${Math.round(n)}%`);
+    write(0);
+    const count = animate(0, to, { delay: 0.3, duration: 0.7, ease: [0.22, 1, 0.3, 1], onUpdate: write });
+    return () => {
+      count.stop();
+      write(to);
+    };
+  }, [run, to]);
+  return <span ref={el}>{to}%</span>;
+}
+
+function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; vote: string | null; onVote: (id: string) => void }) {
   const [first, second] = card.options;
   const side = vote === first.id ? "first" : vote === second.id ? "second" : undefined;
+  const poll = useRef<HTMLDivElement>(null);
+  // no counting on the way back to a poll that's already answered
+  const [fresh] = useState(vote === null);
+
+  useLayoutEffect(() => placeLine(poll.current!), [side]);
+  useEffect(() => {
+    const el = poll.current!;
+    const sizes = new ResizeObserver(() => placeLine(el));
+    // the words too: they change with the font and the text size
+    for (const part of [el, ...el.querySelectorAll(".kind, .ask, .title, .picked, .fact-line, .seam span")]) sizes.observe(part);
+    return () => sizes.disconnect();
+  }, []);
+
   const half = (option: Option, where: "first" | "second") => (
     <button
       className={`half ${where}`}
@@ -245,14 +316,14 @@ function Poll({ card, vote, onVote }: { card: Of<"poll">; vote: string | null; o
           <span>
             <span className="picked">
               {vote === option.id && (
-                <>
-                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="m3 8.6 3.2 3.2L13 4.8" />
-                  </svg>
-                  Your pick ·{" "}
-                </>
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m3 8.6 3.2 3.2L13 4.8" />
+                </svg>
               )}
-              {option.share}%
+              <span>
+                {vote === option.id && "Your pick · "}
+                <Percent to={option.share} run={fresh && !calm && side !== undefined} />
+              </span>
             </span>
             <span className="fact-line">{option.fact}</span>
           </span>
@@ -261,7 +332,7 @@ function Poll({ card, vote, onVote }: { card: Of<"poll">; vote: string | null; o
     </button>
   );
   return (
-    <div className="poll" data-side={side} role="group" aria-label={card.question}>
+    <div ref={poll} className="poll" data-side={side} role="group" aria-label={card.question}>
       {half(first, "first")}
       {half(second, "second")}
       <span className="seam" aria-hidden>
