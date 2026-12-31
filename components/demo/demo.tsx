@@ -18,7 +18,7 @@ import { eyeBus } from "@/lib/eye-bus";
 import { current, localDate } from "@/lib/today";
 import "./demo.css";
 
-/** What comes before the five. A new kind is a component here and a name in `day.ts`. */
+/** What comes before the cards. A new kind is a component here and a name in `day.ts`. */
 const OPENINGS = { lift: Fact, hello: Hello, squares: Squares };
 
 const picturesOf = (card: Card) => {
@@ -46,12 +46,11 @@ export function Demo({ day: id, active, onClose }: Props) {
     const now = current(Object.values(days), localDate());
     return now.day.id !== id ? "Another day" : now.today ? "Today" : "The latest";
   });
-  const five = label === "Today" ? "Today’s five" : "See the five";
   const calm = useReducedMotion() ?? false;
   const [swipes, setSwipes] = useState<Swipe[]>([]);
   const [vote, setVote] = useState<string | null>(null);
   const [photo, setPhoto] = useState<string | null>(null);
-  /** The theme, then a fact to begin with, then the five. */
+  /** The theme, then a fact to begin with, then the cards. */
   const [stage, setStage] = useState<"theme" | "fact" | "cards">("theme");
   const opening = stage !== "cards";
   const [begun, setBegun] = useState(active);
@@ -174,7 +173,7 @@ export function Demo({ day: id, active, onClose }: Props) {
               <SwipeCard
                 key={card.type}
                 depth={depth}
-                label={`${i + 1} of ${cards.length}. ${card.kind}: ${nameOf(card)}`}
+                label={`${card.kind}: ${nameOf(card)}`}
                 lift={lifts[i]}
                 nextLift={lifts[i + 1]}
                 pull={pull}
@@ -201,7 +200,7 @@ export function Demo({ day: id, active, onClose }: Props) {
 
         <AnimatePresence>
           {stage === "theme" && begun && <Opening key="theme" day={day} label={label} calm={calm} onDone={() => setStage(First ? "fact" : "cards")} />}
-          {stage === "fact" && First && <First key="fact" active={active} calm={calm} next={five} onDone={() => setStage("cards")} />}
+          {stage === "fact" && First && <First key="fact" active={active} calm={calm} next="Show me more" onDone={() => setStage("cards")} />}
         </AnimatePresence>
 
         <div className="chrome">
@@ -235,7 +234,7 @@ export function Demo({ day: id, active, onClose }: Props) {
           )}
         </AnimatePresence>
       <p className="sr-only" aria-live="polite">
-        {finished ? "That’s your five." : index > 0 ? (swipes[index - 1] === "whoa" ? "Whoa." : "Passed.") : ""}
+        {finished ? "That’s your daily whoa." : index > 0 ? (swipes[index - 1] === "whoa" ? "Whoa." : "Passed.") : ""}
       </p>
       </div>
   );

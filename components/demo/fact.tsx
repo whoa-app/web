@@ -22,7 +22,7 @@ const TRAVEL = 0.33;
 
 const clamp = (n: number) => Math.min(Math.max(n, 0), 1);
 
-/** Opens the day, before its five: the sun goes down, and the lift brings it back. */
+/** Opens the day, before its cards: the sun goes down, and the lift brings it back. */
 export function Fact({ calm, next, onDone }: { calm: boolean; next: string; onDone: () => void }) {
   const [step, setStep] = useState<Step>("setting");
   const [held, setHeld] = useState(false);

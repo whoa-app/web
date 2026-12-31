@@ -56,7 +56,7 @@ export const space: Day = {
   id: "space",
   date: "2026-12-31",
   theme: "Space",
-  line: "Five things that make you go whoa.",
+  line: "A few things that make you go whoa.",
   letters: "drift",
   opening: "hello",
   cover: "/space/eclipse-900.webp",

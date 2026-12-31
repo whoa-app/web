@@ -45,7 +45,7 @@ export type Day = {
   line: string;
   /** How the theme's letters arrive. */
   letters: "rise" | "drift";
-  /** Something to do before the five. Each is a component, listed in `demo.tsx`. */
+  /** Something to do before the cards. Each is a component, listed in `demo.tsx`. */
   opening?: "lift" | "hello" | "squares";
   /** Shown on the homepage before it's opened. */
   cover: string;

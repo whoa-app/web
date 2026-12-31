@@ -10,10 +10,10 @@ const SHORT = [20, 27, 17, 24, 21];
 
 type Props = { cards: Card[]; on: boolean; swipes: Swipe[]; vote: string | null; photo: string | null; calm: boolean; onAgain: () => void };
 
-/** The day's five, standing together as a skyline. A whoa is a tall one. */
+/** The day's cards, standing together as a skyline. A whoa is a tall one. */
 export function Finish({ cards, on, swipes, vote, photo, calm, onAgain }: Props) {
   return (
-    <section className="finish" inert={!on} data-current={on || undefined} tabIndex={-1} aria-label="That’s your five">
+    <section className="finish" inert={!on} data-current={on || undefined} tabIndex={-1} aria-label="That’s your daily whoa">
       <div className="slabs" aria-hidden>
         {cards.map((card, i) => {
           const whoa = swipes[i] === "whoa";
@@ -52,7 +52,7 @@ export function Finish({ cards, on, swipes, vote, photo, calm, onAgain }: Props)
         transition={on ? { duration: 0.7, delay: calm ? 0.1 : 0.75, ease: [0.22, 1, 0.3, 1] } : { duration: 0 }}
       >
         <h3 className="title">
-          That’s <b>your five.</b>
+          That’s your <b>daily whoa.</b>
         </h3>
         <p className="detail">
           This was a preview.{" "}

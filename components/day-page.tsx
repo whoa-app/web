@@ -34,7 +34,7 @@ export function DayPage({ day }: { day: string }) {
         <h1 className="display-lg mt-10">
           <DayTitle id={id} days={previews} /> {theme.toLowerCase()}.
         </h1>
-        <p className="body mt-6 text-balance">One theme, five things, the same for everyone. Go on, try it.</p>
+        <p className="body mt-6 text-balance">One theme a day, the same for everyone. Go on, try it.</p>
         <WaitlistForm className="mt-9" />
         <p className="mt-6 text-sm text-muted-foreground">
           This is a preview. whoa isn&rsquo;t out yet.{" "}

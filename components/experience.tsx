@@ -283,7 +283,7 @@ export function Experience({ children }: { children: React.ReactNode }) {
         </Button>
         <div className="hero-copy">
           <p className="hero-line">
-            Every day, five surprising things on one theme. <span>Explore them all, then add your own.</span>
+            Every day, one theme full of surprises. <span>Explore them all, then add your own.</span>
           </p>
           <WaitlistForm />
         </div>

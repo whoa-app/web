@@ -79,7 +79,7 @@ function clock(p: number) {
 
 type Props = { active: boolean; calm: boolean; next: string; onDone: () => void };
 
-/** Opens the day, before its five: a hello leaves for Voyager 1, at the speed of light. Nothing is really sent. */
+/** Opens the day, before its cards: a hello leaves for Voyager 1, at the speed of light. Nothing is really sent. */
 export function Hello({ active, calm, next, onDone }: Props) {
   const [step, setStep] = useState<Step>("ready");
   const [times, setTimes] = useState({ there: "", back: "" });

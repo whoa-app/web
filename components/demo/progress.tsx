@@ -3,14 +3,14 @@
 import { motion } from "motion/react";
 import type { Swipe } from "@/components/demo/day";
 
-/** Five small bars. Every whoa grows one, so the day draws its own little skyline. */
+/** One small bar for each card. Every whoa grows one, so the day draws its own little skyline. */
 export function Progress({ count, swipes, shown }: { count: number; swipes: Swipe[]; shown: boolean }) {
   const at = swipes.length;
   return (
     <motion.div
       className="progress"
       role="img"
-      aria-label={`${Math.min(at + 1, count)} of ${count}`}
+      aria-label={at + 1 < count ? `Item ${at + 1}` : "The last one"}
       initial={false}
       animate={{ opacity: shown ? 1 : 0 }}
       transition={{ duration: 0.3 }}

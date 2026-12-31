@@ -20,7 +20,7 @@ const SHOW_WITHOUT_JS = ".hero *{opacity:1!important;visibility:visible!importan
 function Comparison() {
   return (
     <p className="body mt-5">
-      <span>Remember StumbleUpon?</span> <span>That thrill of never knowing what&rsquo;s next.</span> <span>Five finds a day, then one of your own.</span>
+      <span>Remember StumbleUpon?</span> <span>That thrill of never knowing what&rsquo;s next.</span> <span>A handful of wonders a day.</span> <span>Then one of your own.</span>
     </p>
   );
 }
@@ -52,7 +52,7 @@ export default function Home() {
             <span className="font-light">Here&rsquo;s a day.</span> Go on, try it.
           </h2>
           <p className="body mt-6">
-            One theme, five things, the same for everyone. <TodayIs days={previews} />
+            One theme a day, the same for everyone. <TodayIs days={previews} />
           </p>
           <p className="body mt-5">
             Missed one?{" "}
@@ -87,7 +87,7 @@ export default function Home() {
         <Lit
           className="wrap display-lg line"
           parts={[
-            ["One theme a day. Five things.", 300],
+            ["One theme. A little wonder.", 300],
             ["Then you’re done.", 600],
           ]}
         />

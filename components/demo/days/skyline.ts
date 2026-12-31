@@ -56,7 +56,7 @@ export const skyline: Day = {
   id: "skyline",
   date: "2026-12-30",
   theme: "Skyline",
-  line: "Five things that make you go whoa.",
+  line: "A few things that make you go whoa.",
   letters: "rise",
   opening: "lift",
   cover: "/skyline/bridge-900.webp",

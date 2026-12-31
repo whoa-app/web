@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 
 const title = "Explore every day | whoa";
-const description = "One theme a day, five surprising things. Pick a day and try it.";
+const description = "One theme a day, the same for everyone. Pick a day and try it.";
 const images = [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "whoa" }];
 
 export const metadata: Metadata = {
