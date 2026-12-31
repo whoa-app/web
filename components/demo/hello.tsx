@@ -81,11 +81,12 @@ function clock(p: number) {
 
 const WHY: Why = {
   ask: "Why does a hello take a whole day?",
+  diagram: "voyager",
   lines: [
-    "Voyager 1 left Earth in 1977 and has been flying away ever since. It’s now about 26 billion kilometres (16 billion miles) away.",
-    "Your hello would travel at the speed of light, about 300,000 kilometres every second. Nothing can go faster.",
-    "At that speed, it would pass the Moon in just over a second, and go as far as the Sun in 8 minutes. Voyager 1 would still be a day away.",
-    "The fastest thing there is needs a whole day to get there. And another to come back.",
+    "Voyager 1 left Earth in 1977, and it’s still flying away. It’s now about 26 billion kilometres (16 billion miles) from us.",
+    "Your hello would go at the speed of light. Nothing is faster. It gets as far as the Sun in 8 minutes.",
+    "It’s like shouting across a valley, and hearing the echo two days later.",
+    "Even light needs a whole day to get there. And another to get back.",
   ],
 };
 

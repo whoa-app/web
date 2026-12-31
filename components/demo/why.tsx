@@ -100,7 +100,7 @@ export function Explained({ here, calm, onOpen, next, children }: Props) {
           >
             <div ref={words} className="why-words" data-more={more ? "" : undefined} data-past={past ? "" : undefined}>
               <h4 className="why-ask">{why.ask}</h4>
-              {why.diagram && <Diagram name={why.diagram} />}
+              <Diagram name={why.diagram} />
               {why.lines.map((line) => (
                 <p key={line}>{line}</p>
               ))}

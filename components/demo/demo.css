@@ -542,6 +542,18 @@
       transform: translateX(120px);
       animation: roll 5s infinite;
     }
+    .d-travel {
+      transform: translate(calc(var(--x) * 0.55), calc(var(--y) * 0.55));
+      animation: travel 5s linear infinite;
+    }
+    .d-bounce {
+      transform: translateX(100px);
+      animation: bounce 5s linear infinite;
+    }
+    .d-fall {
+      transform: translateY(44px);
+      animation: fall 3.2s infinite;
+    }
   }
   /* the smallest phones: a little less above and below, the same inside */
   @container demo (max-height: 600px) and (max-width: 539px) {
@@ -588,6 +600,10 @@
       grid-area: 1 / 1 / span 6;
       align-self: start;
       margin-top: 0;
+    }
+    /* Too tall to pin: it scrolls with the words so its lower edge can be seen. */
+    .why-words > .diagram[data-tall] {
+      position: static;
     }
     .why-ask {
       font-size: 1.5rem;
@@ -1627,6 +1643,72 @@
   }
   to {
     transform: translateX(-48px);
+  }
+}
+
+@keyframes travel {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+  80%,
+  90% {
+    opacity: 1;
+    transform: translate(var(--x), var(--y));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+/* off the Moon, and down to you */
+@keyframes bounce {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+  70% {
+    transform: translate(176px, 6px);
+  }
+  80%,
+  90% {
+    opacity: 1;
+    transform: translate(120px, 61px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(120px, 61px);
+  }
+}
+
+/* faster and faster, and both the same */
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  12% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+  }
+  55%,
+  90% {
+    opacity: 1;
+    transform: translateY(74px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(74px);
   }
 }
 

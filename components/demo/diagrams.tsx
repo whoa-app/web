@@ -316,7 +316,289 @@ function Moon() {
   );
 }
 
+/* ---- light, on its way: a bright spot that goes from one place to another ---- */
+
+const way = (x: number, y = 0) => ({ "--x": `${x}px`, "--y": `${y}px` }) as React.CSSProperties;
+
+function Light({ x, y, to }: { x: number; y: number; to: Point }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle className="d-hot-fill d-travel" r="3.5" style={way(to[0] - x, to[1] - y)} />
+    </g>
+  );
+}
+
+function Sun({ x, y, r = 15 }: { x: number; y: number; r?: number }) {
+  const rays = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+    const [c, s] = [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)];
+    return `M${(c * (r + 4)).toFixed(1)} ${(s * (r + 4)).toFixed(1)}L${(c * (r + 8)).toFixed(1)} ${(s * (r + 8)).toFixed(1)}`;
+  });
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle className="d-fill" r={r} />
+      <path className="d-line" d={rays.join("")} />
+    </g>
+  );
+}
+
+/* ---- Voyager 1: 256 across is 24 hours, so four hours is 43, and the Sun is one and a half from here ---- */
+
+function Voyager() {
+  return (
+    <>
+      <path className="d-line d-faint" d="M6 58H250M49 52V64" />
+      <circle className="d-fill" cx="6" cy="58" r="5" />
+      <g transform="translate(264 58)">
+        <path className="d-line" d="M-4-9Q-10 0-4 9ZM-7 0H-12M-3 0H8M1 0 9-9M1 0 9 9" />
+      </g>
+      <Light x={6} y={58} to={[250, 58]} />
+      <text x="0" y="16" className="d-start">
+        Earth, Moon and Sun
+      </text>
+      <text x="0" y="32" className="d-start">
+        all fit in this dot
+      </text>
+      <text x="280" y="32" className="d-end d-hot">
+        Voyager 1
+      </text>
+      <text x="49" y="84">
+        Neptune
+      </text>
+      <text x="49" y="100" className="d-small">
+        4 hours
+      </text>
+      <text x="280" y="84" className="d-end d-hot">
+        24 hours
+      </text>
+      <text x="280" y="100" className="d-end d-small">
+        To scale
+      </text>
+    </>
+  );
+}
+
+/* ---- one pixel: the Sun is 2.4 wide, and Earth is 107.5 Suns away ---- */
+
+function Pixel() {
+  return (
+    <>
+      <path className="d-dash" d="M14 34H254" />
+      <circle className="d-hot-fill" cx="8" cy="34" r="1.2" />
+      <circle className="d-line" cx="266" cy="34" r="8" />
+      <text x="0" y="14" className="d-start">
+        The Sun
+      </text>
+      <text x="280" y="14" className="d-end">
+        Earth
+      </text>
+      <text x="140" y="58" className="d-hot">
+        About 107 Suns apart
+      </text>
+      <text x="280" y="84" className="d-end">
+        Too small to see
+      </text>
+      <text x="0" y="84" className="d-start d-small">
+        To scale
+      </text>
+    </>
+  );
+}
+
+/* ---- Mars: which colour is spread out, and which gets through. The blue is the real one, so it's allowed here ---- */
+
+const BLUE = "#7ba7dc";
+const RED = "#f0694c";
+const TAN = "#d9a56c";
+
+function Sunset() {
+  const row = (y: number, where: string, spread: string, through: string, words: string, result: string) => (
+    <g transform={`translate(0 ${y})`}>
+      <text x="0" y="12" className="d-start d-strong">
+        {where}
+      </text>
+      <text x="280" y="12" className="d-end">
+        {words}
+      </text>
+      <rect className="d-soft" x="70" y="24" width="112" height="62" rx="6" />
+      <g fill="none" strokeWidth="2" strokeLinecap="round">
+        <path stroke={spread} d="M38 50H118M132 44 144 33M134 50H152M132 56 142 65M125 42V32M125 58V66M118 42 107 33M118 58 108 66" />
+        <path stroke={through} d="M38 76H238" />
+      </g>
+      <Sun x={14} y={63} r={9} />
+      <Eye x={258} y={76} turn={180} />
+      <text x="280" y="54" className="d-end">
+        {result}
+      </text>
+    </g>
+  );
+  return (
+    <>
+      {row(0, "Earth", BLUE, RED, "Air spreads the blue", "Red sunset")}
+      {row(106, "Mars", TAN, BLUE, "Dust spreads the rest", "Blue sunset")}
+    </>
+  );
+}
+
+/* ---- the hammer and the feather ---- */
+
+function Fall() {
+  const pull = (x: number, long: number, wide: number) => (
+    <path className="d-red" style={{ strokeWidth: wide }} d={`M${x} ${-long / 2}V${long / 2}m${-wide * 1.6} ${-wide * 1.6}l${wide * 1.6} ${wide * 1.6} ${wide * 1.6} ${-wide * 1.6}`} />
+  );
+  return (
+    <>
+      <path className="d-line d-faint" d="M0 122H126M154 122H280" />
+      <g transform="translate(58 26)">
+        <g className="d-fall">
+          <path className="d-fill" d="M-22-13h13v26h-13zM-9-3H26v6H-9z" />
+          {pull(46, 36, 4)}
+        </g>
+      </g>
+      <g transform="translate(212 26)">
+        <g className="d-fall">
+          <path className="d-fill" d="M-22 7C-20-6 4-14 24-9 18 4-2 12-22 7Z" />
+          <path className="d-line" d="M-31 11.5-21 7" />
+          {pull(42, 12, 2)}
+        </g>
+      </g>
+      <text x="142" y="12" className="d-small">
+        Not to scale
+      </text>
+      <text x="63" y="145">
+        Big pull,
+      </text>
+      <text x="63" y="161">
+        lots to move
+      </text>
+      <text x="217" y="145">
+        Small pull,
+      </text>
+      <text x="217" y="161">
+        little to move
+      </text>
+    </>
+  );
+}
+
+/* ---- the light in a photo of the sky ---- */
+
+function Daylight() {
+  return (
+    <>
+      <path className="d-dash" d="M52 44H238" />
+      <Sun x={23} y={44} />
+      <Eye x={262} y={44} turn={180} />
+      <Light x={52} y={44} to={[240, 44]} />
+      <text x="0" y="94" className="d-start">
+        Leaves at 12:00
+      </text>
+      <text x="280" y="94" className="d-end d-hot">
+        Reaches you at 12:08
+      </text>
+      <text x="280" y="14" className="d-end d-small">
+        Not to scale
+      </text>
+    </>
+  );
+}
+
+function Moonlight() {
+  return (
+    <>
+      <path className="d-dash" d="M52 40H226M234 58 172 101" />
+      <Sun x={23} y={40} />
+      <circle className="d-moon" cx="250" cy="40" r="20" />
+      <circle className="d-crater" cx="244" cy="33" r="4" />
+      <circle className="d-crater" cx="256" cy="46" r="5.5" />
+      <Eye x={158} y={111} turn={-34} />
+      <g transform="translate(52 40)">
+        <circle className="d-hot-fill d-bounce" r="3.5" />
+      </g>
+      <text x="139" y="28">
+        8 minutes
+      </text>
+      <text x="280" y="98" className="d-end d-hot">
+        1.3 seconds
+      </text>
+      <text x="0" y="84" className="d-start">
+        The Sun
+      </text>
+      <text x="0" y="122" className="d-start d-small">
+        Not to scale
+      </text>
+    </>
+  );
+}
+
+const STAR = "M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z";
+
+function Starlight() {
+  return (
+    <>
+      <path className="d-dash" d="M130 29 242 59M22 81 242 66" />
+      <path className="d-fill" transform="translate(120 26)" d={STAR} />
+      <path className="d-fill" transform="translate(10 82)" d={STAR} />
+      <Eye x={262} y={64} turn={180} />
+      <Light x={22} y={81} to={[242, 66]} />
+      <Light x={130} y={29} to={[242, 59]} />
+      <text x="0" y="22" className="d-start">
+        Left over
+      </text>
+      <text x="0" y="38" className="d-start">
+        4 years ago
+      </text>
+      <text x="0" y="112" className="d-start">
+        Left long before that
+      </text>
+      <text x="280" y="96" className="d-end d-hot">
+        Both here
+      </text>
+      <text x="280" y="112" className="d-end d-hot">
+        tonight
+      </text>
+      <text x="280" y="14" className="d-end d-small">
+        Not to scale
+      </text>
+    </>
+  );
+}
+
 const DRAWINGS = {
+  voyager: {
+    height: 104,
+    alt: "A line to scale, 24 light hours long. Earth, the Moon and the Sun all fit inside the dot at one end. Neptune is a sixth of the way along. Voyager 1 is at the other end.",
+    draw: Voyager,
+  },
+  pixel: {
+    height: 88,
+    alt: "The Sun and Earth, to scale. The Sun is a tiny speck. Earth is all the way across the drawing, too small to see.",
+    draw: Pixel,
+  },
+  sunset: {
+    height: 194,
+    alt: "Two sunsets. On Earth, air spreads the blue light out and red gets through to your eye. On Mars, dust spreads the other colours and blue gets through.",
+    draw: Sunset,
+  },
+  fall: {
+    height: 165,
+    alt: "A hammer and a feather side by side, falling at the same speed. The hammer has a big pull and lots to move. The feather has a small pull and little to move.",
+    draw: Fall,
+  },
+  daylight: {
+    height: 98,
+    alt: "Light leaves the Sun at 12:00 and reaches your eye at 12:08.",
+    draw: Daylight,
+  },
+  moonlight: {
+    height: 126,
+    alt: "Light goes from the Sun to the Moon in 8 minutes, bounces off, and reaches your eye 1.3 seconds later.",
+    draw: Moonlight,
+  },
+  starlight: {
+    height: 116,
+    alt: "Light from two stars reaches your eye on the same night. From the near one, it left over 4 years ago. From the far one, it left long before that.",
+    draw: Starlight,
+  },
   squares: {
     height: 110,
     alt: "Squares A and B on plain black, joined by a bar of the same grey. You can’t see where one ends and the next begins.",
@@ -369,7 +651,13 @@ export type DiagramName = keyof typeof DRAWINGS;
 export function Diagram({ name }: { name: DiagramName }) {
   const { height, alt, draw: Draw } = DRAWINGS[name];
   return (
-    <svg className="diagram" viewBox={`0 0 280 ${height}`} role="img" aria-label={alt}>
+    <svg
+      className="diagram"
+      data-tall={height > 150 || undefined}
+      viewBox={`0 0 280 ${height}`}
+      role="img"
+      aria-label={alt}
+    >
       <Draw />
     </svg>
   );

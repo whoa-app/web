@@ -22,7 +22,7 @@ export type Picture = {
 };
 
 /** Why it happens: what it seemed and what it is, then the cause, beside a drawing of the part that's hard to picture. The last line is set larger, so it's the one worth remembering. */
-export type Why = { ask: string; diagram?: DiagramName; lines: string[] };
+export type Why = { ask: string; diagram: DiagramName; lines: string[] };
 
 type Titled = { kind: string; light: string; bold: string; detail?: string; why?: Why };
 
