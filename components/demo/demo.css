@@ -366,6 +366,58 @@
     transform: none;
   }
 
+  /* ---- look: a step to the side ---- */
+
+  .before {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .before .pic {
+    transform-origin: 50% 25%;
+    transition: transform 1.6s var(--glide);
+  }
+  .before[data-on] .pic {
+    transform: translateX(-9%) scale(1.2);
+  }
+  .before ~ .after .pic {
+    transform: translateX(9%) scale(1.2);
+    transform-origin: 50% 25%;
+    transition-duration: 1.6s;
+  }
+  .before ~ .after[data-on] .pic {
+    transform: none;
+  }
+
+  /* ---- pair: the same photo, side by side ---- */
+
+  .pair {
+    position: absolute;
+    top: calc(var(--top) + 3rem);
+    left: var(--edge);
+    right: var(--edge);
+    display: flex;
+    height: calc(100cqh - var(--top) - var(--bottom) - 19.5rem);
+    max-height: calc((100cqw - 2 * var(--edge)) / 2 / 0.54);
+  }
+  .pair .pic {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 0.54;
+  }
+  .pair .pic + .pic {
+    transition:
+      transform 1.3s var(--glide),
+      opacity 0.4s linear;
+  }
+  .pair[data-on] .pic + .pic {
+    transform: translateX(-100%);
+    opacity: 0.5;
+  }
+
   /* ---- guess: close in on the towers, then back to see where they stand ---- */
 
   .guess-view {
@@ -379,7 +431,7 @@
     transform: none;
   }
   /* or in black and white, until the colour comes in */
-  .guess-view[data-reveal="colour"] {
+  .guess-view:is([data-reveal="colour"], [data-reveal="plain"]) {
     transform: none;
   }
   .guess-view[data-reveal="colour"] .pic {
@@ -989,6 +1041,13 @@
   }
 
   @container demo (max-height: 600px) and (max-width: 539px) {
+    /* the words reach higher up the picture here */
+    .scrim.deep {
+      background:
+        linear-gradient(to bottom, rgb(3 3 3 / 0.5), transparent 7rem),
+        linear-gradient(to top, rgb(3 3 3 / 0.96), rgb(3 3 3 / 0.88) 34%, rgb(3 3 3 / 0.7) 56%, rgb(3 3 3 / 0.44) 68%, transparent 82%);
+    }
+
     .pic[data-aside="high"] {
       top: -12cqh;
       height: 112cqh;
@@ -997,6 +1056,11 @@
   }
   /* a tall picture that has to be seen whole stands beside the words, on a phone on its side */
   @container demo (max-height: 496px) and (min-width: 540px) {
+    .pair {
+      top: 3.5rem;
+      left: auto;
+      height: calc(100cqh - 5rem);
+    }
     .pic[data-aside] {
       inset: -16cqh 0 auto auto;
       width: 100cqh;
@@ -1188,6 +1252,8 @@
     .hello-pill span,
     .after,
     .after .pic,
+    .before .pic,
+    .pair .pic + .pic,
     .button {
       transition-duration: 0.01s !important;
       transition-delay: 0s !important;

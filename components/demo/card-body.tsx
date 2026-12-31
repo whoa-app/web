@@ -37,6 +37,10 @@ export function CardBody({ card, depth, active, calm, vote, onVote, photo, onPho
       return <Guess card={card} {...keeps} />;
     case "video":
       return <Video card={card} depth={depth} active={active} calm={calm} {...keeps} />;
+    case "look":
+      return <Look card={card} {...keeps} />;
+    case "pair":
+      return <Pair card={card} {...keeps} />;
     case "poll":
       return <Poll card={card} calm={calm} vote={vote} onVote={onVote} />;
     case "turn":
@@ -202,12 +206,54 @@ function Video({ card, depth, active, calm, kept, onKeep }: { card: Of<"video">;
           <PlayMark shown={!playing && depth === 0} />
         </button>
       )}
+      <Turned card={card} after={after} before={before} onTurn={() => onKeep(!after)} />
+    </>
+  );
+}
+
+/** The words of a card with another side to it, and the button that turns it over. */
+function Turned({ card, after, before, onTurn }: { card: Of<"video" | "look" | "pair">; after: boolean; before: boolean; onTurn: () => void }) {
+  return (
+    <>
       <div aria-live="polite">
         <Words key={String(after)} fresh={after && !before} {...(after ? { ...card.after, kind: card.kind } : card)} />
       </div>
-      <button className="button glass film-switch" onClick={() => onKeep(!after)}>
+      <button className="button glass film-switch" onClick={onTurn}>
         {after ? card.after.hide : card.after.show}
       </button>
+    </>
+  );
+}
+
+/** One place from two spots. */
+function Look({ card, kept, onKeep }: { card: Of<"look"> } & Keeps) {
+  const after = kept === true;
+  const [before] = useState(after);
+  return (
+    <>
+      <div className="before" data-on={after || undefined} aria-hidden={after}>
+        <Pic picture={card.picture} />
+      </div>
+      <div className="after" data-on={after || undefined} aria-hidden={!after}>
+        <Pic picture={card.after.picture} />
+      </div>
+      <div className="scrim clear" />
+      <Turned card={card} after={after} before={before} onTurn={() => onKeep(!after)} />
+    </>
+  );
+}
+
+/** One photo, twice. The second slides over the first, to show they're the same. */
+function Pair({ card, kept, onKeep }: { card: Of<"pair"> } & Keeps) {
+  const after = kept === true;
+  const [before] = useState(after);
+  return (
+    <>
+      <div className="pair" data-on={after || undefined}>
+        <Pic picture={card.picture} />
+        <Pic picture={{ ...card.picture, alt: "The same photo again" }} />
+      </div>
+      <Turned card={card} after={after} before={before} onTurn={() => onKeep(!after)} />
     </>
   );
 }

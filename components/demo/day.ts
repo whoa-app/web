@@ -23,16 +23,22 @@ type Titled = { kind: string; light: string; bold: string; detail?: string };
 
 /**
  * `reveal` is how a guess is answered: `zoom` starts close in and pulls back, `colour` starts in black and white.
- * `dots` is drawn live, and the picture is only for the end. A guess with no `answer` has no right one.
+ * `dots` is drawn live, and the picture is only for the end. `plain` leaves the picture as it is. A guess with no `answer` has no right one.
+ * `look` is one place seen from two spots, and `pair` is one picture shown twice, side by side.
  * `drawing` is one picture across both sides of a poll.
  * `effect` is what happens to a photo someone adds. `choices` are asked about it afterwards, each with its own answer.
  */
 export type Card =
   | (Titled & { type: "site"; picture: Picture; url: string; action: string; note: string; /** keep the top of the picture bright */ clear?: boolean })
-  | (Titled & { type: "guess"; picture: Picture; reveal: "zoom" | "colour" | "dots"; choices: string[]; answer?: string; done: Done & { note?: string }; note: string })
-  | (Titled & { type: "video"; picture: Picture; video: { mp4: string; webm: string }; after: Done & { picture: Picture; show: string; hide: string } })
+  | (Titled & { type: "guess"; picture: Picture; reveal: "zoom" | "colour" | "dots" | "plain"; choices: string[]; answer?: string; done: Done & { note?: string }; note: string })
+  | (Titled & { type: "video"; picture: Picture; video: { mp4: string; webm: string }; after: Done & { picture: Picture } & Switch })
+  | (Titled & { type: "look"; picture: Picture; after: Done & { picture: Picture } & Switch })
+  | (Titled & { type: "pair"; picture: Picture; after: Done & Switch })
   | { type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string; drawing?: Picture }
   | (Titled & { type: "turn"; picture: Picture; effect: "lake" | "light" | "near"; done: Done; choices?: (Done & { label: string })[] });
+
+/** The button that turns a card over, and back. */
+type Switch = { show: string; hide: string };
 
 /** What the words turn into. */
 type Done = { light: string; bold: string; detail?: string };

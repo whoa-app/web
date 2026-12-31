@@ -1,4 +1,4 @@
-export type Licence = "CC0" | "Public domain" | "Pexels licence" | "CC BY-SA 3.0";
+export type Licence = "CC0" | "Public domain" | "Pexels licence" | "CC BY-SA 3.0" | "CC BY-SA 4.0";
 /** `by` is left out where the source didn't give a name. */
 export type Credit = { title: string; by?: string; url: string; licence: Licence; note: string };
 
@@ -32,6 +32,10 @@ export const CREDITS: Credit[] = [
   { title: "Neptune from Voyager 2", by: "NASA/JPL", url: "https://images.nasa.gov/details/PIA01492", licence: "Public domain", note: "cut out, with its colour made paler" },
   { title: "Bowl of strawberries", by: "Ylanite Koppens", url: "https://www.pexels.com/photo/2820144/", licence: "Pexels licence", note: "cropped, with more white table, then tinted until no part of it had more red than green or blue" },
   { title: "Rabbit and duck, Fliegende Blätter, 1892", url: "https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png", licence: "Public domain", note: "cleaned up, and placed on cream paper" },
+  { title: "Sant’Ignazio painted dome, accurate perspective", by: "Amchupa", url: "https://commons.wikimedia.org/wiki/File:Sant_Ignazio_painted_dome_accurate_perspective.jpg", licence: "CC BY-SA 4.0", note: "cropped, and faded to black at the bottom. The changed version is shared under the same licence" },
+  { title: "Sant’Ignazio painted dome, ‘wrong’ perspective", by: "Amchupa", url: "https://commons.wikimedia.org/wiki/File:Sant_Ignazio_painted_dome_'wrong'_perspective.jpg", licence: "CC BY-SA 4.0", note: "cropped, and faded to black at the bottom. The changed version is shared under the same licence" },
+  { title: "Leaning Tower of Pisa, 2023", by: "Julian Lupyan", url: "https://commons.wikimedia.org/wiki/File:Leaning_Tower_of_Pisa,_2023.jpg", licence: "CC0", note: "cropped, and shown twice" },
+  { title: "Srinagar-Leh Highway at Magnetic Hill, Ladakh", by: "Yuvraj Anand", url: "https://commons.wikimedia.org/wiki/File:Srinagar-Leh_Highway_at_Magnetic_Hill,_Ladakh.jpg", licence: "CC BY-SA 4.0", note: "cropped, and faded to black at the bottom. The changed version is shared under the same licence" },
   { title: "The Moon between two fingers", by: "Rafael Alexandrino de Mattos", url: "https://www.pexels.com/photo/13565996/", licence: "Pexels licence", note: "cropped" },
 ];
 
@@ -73,6 +77,9 @@ export const SOURCES: { claim: string; from: { name: string; url: string }[] }[]
   { claim: "Sunlight is about 8 minutes old, and light from the next nearest star over four years", from: [{ name: "NASA", url: "https://science.nasa.gov/sun/facts/" }, { name: "NASA", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" }] },
   { claim: "A square in the light and a square in the shadow can be exactly the same grey, because the brain allows for the shadow", from: [{ name: "Michael Bach, after Edward Adelson, 1995", url: "https://michaelbach.de/ot/lum-adelsonCheckShadow/" }] },
   { claim: "Strawberries can look red with no red in the picture", from: [{ name: "Michael Bach, after Akiyoshi Kitaoka", url: "https://michaelbach.de/ot/col-strawbsNotRed/" }] },
+  { claim: "The dome of Sant’Ignazio in Rome is a flat painting, designed by Andrea Pozzo in 1685", from: [{ name: "Turismo Roma", url: "https://www.turismoroma.it/en/places/church-st-ignatius-loyola" }, { name: "Chiesa di Sant’Ignazio", url: "https://chiesasantignazio.it/en/works-art-church/" }] },
+  { claim: "The same photo of the Leaning Tower, shown twice, seems to lean more on one side", from: [{ name: "Kingdom, Yoonessi and Gheorghiu, 2007", url: "https://mvr.mcgill.ca/Fred/Papers/KingdomYoonessiGheorghiu_2007.pdf" }] },
+  { claim: "The road at Magnetic Hill slopes down, and the land around it makes it look like it climbs", from: [{ name: "Incredible India", url: "https://www.incredibleindia.gov.in/en/ladakh/leh/magnetic-hill" }, { name: "Bressan, Garlaschelli and Barracano, Psychological Science, 2003", url: "https://europepmc.org/article/MED/12930474" }] },
   { claim: "Only a few of the 12 dots can be seen at once, and lines seem to fill the gaps", from: [{ name: "Ninio and Stevens, Perception, 2000", url: "https://europepmc.org/article/MED/11220212" }, { name: "Michael Bach", url: "https://michaelbach.de/ot/lum-NinioDots/" }] },
   { claim: "Dots that each move in a straight line can look like a rolling wheel", from: [{ name: "Arthur Shapiro and Alex Rose-Henig, 2013", url: "https://illusionoftheyear.com/2013/05/tusi-or-not-tusi/" }, { name: "Michael Bach", url: "https://michaelbach.de/ot/mot-Tusi/" }] },
   { claim: "At Easter the top answer was a bunny, and in October most people saw a bird", from: [{ name: "Brugger and Brugger, Perceptual and Motor Skills, 1993", url: "https://europepmc.org/abstract/MED/8483671" }] },

@@ -9,6 +9,7 @@ const LICENCES: { name: Licence; url: string }[] = [
   { name: "Public domain", url: "https://creativecommons.org/publicdomain/mark/1.0/" },
   { name: "Pexels licence", url: "https://www.pexels.com/license/" },
   { name: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/" },
+  { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
 ];
 
 export default function CreditsPage() {

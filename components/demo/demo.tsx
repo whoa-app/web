@@ -23,7 +23,7 @@ const OPENINGS = { lift: Fact, hello: Hello, squares: Squares };
 
 const picturesOf = (card: Card) => {
   if (card.type === "poll") return card.options.map((o) => o.picture);
-  return card.type === "video" ? [card.picture, card.after.picture] : [card.picture];
+  return card.type === "video" || card.type === "look" ? [card.picture, card.after.picture] : [card.picture];
 };
 const labelOf = (card?: Card) => (card ? `${card.kind}: ${card.type === "poll" ? card.question : `${card.light} ${card.bold}`}` : "");
 
@@ -213,7 +213,7 @@ export function Demo({ day: id, active, onClose }: Props) {
                 nextLift={lifts[i + 1]}
                 pull={pull}
                 calm={calm}
-                nudge={hint && depth === 0 && !opening && active}
+                nudge={hint && depth === 0 && !opening && active && kept[i] === undefined}
                 leaveRef={leave}
                 onSwipe={(swipe) => swiped(i, swipe)}
                 onGone={() => setGone((g) => Math.max(g, i + 1))}
