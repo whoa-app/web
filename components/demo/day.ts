@@ -1,3 +1,5 @@
+import type { DiagramName } from "@/components/demo/diagrams";
+
 /** What a day is made of. Each one is a file in `days/` with its own media in `public/`. */
 
 /** `next` is the arrow: it moves on without saying either. */
@@ -19,8 +21,8 @@ export type Picture = {
   aside?: boolean | "high";
 };
 
-/** Why it happens: what it seemed and what it is, then the cause. The last line is set larger, so it's the one worth remembering. */
-export type Why = { ask: string; lines: string[] };
+/** Why it happens: what it seemed and what it is, then the cause, beside a drawing of the part that's hard to picture. The last line is set larger, so it's the one worth remembering. */
+export type Why = { ask: string; diagram?: DiagramName; lines: string[] };
 
 type Titled = { kind: string; light: string; bold: string; detail?: string; why?: Why };
 

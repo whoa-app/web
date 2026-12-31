@@ -11,11 +11,12 @@ type Point = [number, number];
 
 const WHY: Why = {
   ask: "So why does B look lighter?",
+  diagram: "squares",
   lines: [
-    "A looks dark and B looks light. On your screen, they’re exactly the same grey.",
-    "First, the neighbours. A sits among lighter squares, so it looks dark beside them. B sits among darker ones, so it looks light.",
-    "Then, the shadow. You know shadows make things darker. So your brain decides B must really be a light square with a shadow on it, and that’s how it looks to you.",
-    "You’re seeing what the board would be in real life, not what’s on your screen.",
+    "A sits by light squares, so it looks dark. B sits by dark ones, so it looks light.",
+    "B is in the shadow, too. Your brain knows shadows make things darker, so it brightens B up.",
+    "It’s why a white shirt still looks white at dusk.",
+    "Take the board away, and they’re the same grey.",
   ],
 };
 

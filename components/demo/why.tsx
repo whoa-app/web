@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { Why } from "@/components/demo/day";
+import { Diagram } from "@/components/demo/diagrams";
 
 const Open = createContext<(why: Why) => void>(() => {});
 
@@ -32,6 +33,10 @@ export function Explained({ here, calm, onOpen, next, children }: Props) {
   const [why, setWhy] = useState<Why | null>(null);
   const body = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
+  const words = useRef<HTMLDivElement>(null);
+  /** There's text below the edge. `past` is text above it. */
+  const [more, setMore] = useState(false);
+  const [past, setPast] = useState(false);
   const opened = useRef(false);
   if (why && !here) setWhy(null);
 
@@ -44,6 +49,22 @@ export function Explained({ here, calm, onOpen, next, children }: Props) {
       if (here) body.current?.querySelector<HTMLElement>("[data-why]")?.focus({ preventScroll: true });
     }
   }, [why, here]);
+
+  useEffect(() => {
+    const el = words.current;
+    if (!why || !el) return;
+    const look = () => {
+      setMore(el.scrollTop + el.clientHeight < el.scrollHeight - 16);
+      setPast(el.scrollTop > 4);
+    };
+    const sizes = new ResizeObserver(look);
+    sizes.observe(el);
+    el.addEventListener("scroll", look, { passive: true });
+    return () => {
+      sizes.disconnect();
+      el.removeEventListener("scroll", look);
+    };
+  }, [why]);
 
   return (
     <>
@@ -77,17 +98,29 @@ export function Explained({ here, calm, onOpen, next, children }: Props) {
               setWhy(null);
             }}
           >
-            <div className="why-words">
+            <div ref={words} className="why-words" data-more={more ? "" : undefined} data-past={past ? "" : undefined}>
               <h4 className="why-ask">{why.ask}</h4>
+              {why.diagram && <Diagram name={why.diagram} />}
               {why.lines.map((line) => (
                 <p key={line}>{line}</p>
               ))}
-              <div className="actions">
-                {next}
-                <button className="button glass" onClick={() => setWhy(null)}>
-                  Close
+            </div>
+            <div className="actions why-actions">
+              {next}
+              <button className="button glass" onClick={() => setWhy(null)}>
+                Close
+              </button>
+              {more && (
+                <button
+                  className="why-more"
+                  onClick={() => words.current?.scrollBy({ top: words.current.clientHeight * 0.7, behavior: calm ? "auto" : "smooth" })}
+                >
+                  More
+                  <svg viewBox="0 0 12 12" aria-hidden>
+                    <path d="M2 4.5 6 8.5 10 4.5" />
+                  </svg>
                 </button>
-              </div>
+              )}
             </div>
           </motion.div>
         )}
