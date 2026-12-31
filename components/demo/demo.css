@@ -648,6 +648,19 @@
     .take ~ .note {
       margin-top: 0.5rem;
     }
+    .detail {
+      max-width: 27rem;
+    }
+    /* one line, so a photo's answer stays clear of the bar */
+    .detail:has(~ .actions + .button) {
+      max-width: 40rem;
+    }
+    /* the choices and their See why share a line */
+    .actions:has(+ .button) {
+      display: inline-flex;
+      margin-right: 0.625rem;
+      vertical-align: bottom;
+    }
   }
 
   /* ---- video ---- */
@@ -1097,6 +1110,15 @@
       top: calc(var(--top) + 3.5rem);
       left: calc(50% + var(--edge));
     }
+    .poll .poll-why {
+      top: calc(var(--top) + 5.25rem);
+      right: auto;
+      left: calc(50% + var(--edge));
+      transform: none;
+    }
+    .poll .poll-why:active {
+      transform: scale(0.97);
+    }
     /* the drawing goes between them */
     .poll[data-one] {
       --wide: min(100cqh, 44cqw);
@@ -1122,7 +1144,7 @@
     .poll[data-one] .seam {
       transform: none;
     }
-    .poll-why:nth-of-type(n) {
+    .poll[data-one] .poll-why {
       top: auto;
       right: 50%;
       bottom: calc(var(--bottom) + 2.25rem);
