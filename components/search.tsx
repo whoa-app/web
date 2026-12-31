@@ -7,7 +7,6 @@ import { useStill } from "@/lib/still";
 /** Every answer comes from somewhere else on this page, and is sourced in lib/credits.ts. */
 const ASKED = [
   { q: "are sharks older than trees", a: "Yes." },
-  { q: "who’s in charge of all those starlings", a: "Nobody." },
   { q: "how long is a day on venus", a: "Longer than its year." },
   { q: "are there more ways to shuffle a deck than atoms on earth", a: "Yes." },
 ];
@@ -133,7 +132,7 @@ export function Search() {
             <span className="sr-only"> odd question</span>
           </Button>
         </div>
-        <p className="sr-only">Are sharks older than trees? Yes. Who’s in charge of all those starlings? Nobody.</p>
+        <p className="sr-only">Are sharks older than trees? Yes. How long is a day on Venus? Longer than its year.</p>
         <p className="sr-only" role="status">
           {spoken}
         </p>
