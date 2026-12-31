@@ -2,6 +2,7 @@
 
 import { AnimatePresence, animate, motion, motionValue, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Ball } from "@/components/demo/ball";
 import { CardBody } from "@/components/demo/card-body";
 import { Fact } from "@/components/demo/fact";
 import { Finish } from "@/components/demo/finish";
@@ -19,7 +20,7 @@ import { current, localDate } from "@/lib/today";
 import "./demo.css";
 
 /** What comes before the cards. A new kind is a component here and a name in `day.ts`. */
-const OPENINGS = { lift: Fact, hello: Hello, squares: Squares };
+const OPENINGS = { lift: Fact, hello: Hello, squares: Squares, ball: Ball };
 
 const picturesOf = (card: Card) => {
   if (card.type === "poll") return card.options.map((o) => o.picture);

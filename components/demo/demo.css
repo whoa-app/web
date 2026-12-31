@@ -6,6 +6,9 @@
   --hot: #f0795c;
   --glide: cubic-bezier(0.32, 0.72, 0, 1);
   --edge: 1.375rem;
+  /* from the words to the first button, and between buttons, across and down */
+  --to-button: 1.125rem;
+  --between: 0.625rem;
   --top: max(1.125rem, calc(env(safe-area-inset-top) + 0.375rem));
   --bottom: max(3.25rem, calc(env(safe-area-inset-bottom) + 2rem));
   position: absolute;
@@ -175,7 +178,7 @@
     align-items: center;
     gap: 0.5rem;
     min-height: 2.875rem;
-    margin-top: 1.125rem;
+    margin-top: var(--to-button);
     padding: 0.5rem 1.25rem 0.625rem;
     border-radius: 2rem;
     font-size: 1rem;
@@ -232,7 +235,11 @@
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.625rem;
+    gap: var(--between);
+    margin-top: var(--to-button);
+  }
+  .actions > .button {
+    margin-top: 0;
   }
 
   .half:focus-visible,
@@ -403,6 +410,7 @@
   }
   .why-actions {
     flex: none;
+    margin-top: 0;
     align-items: center;
     padding-top: calc(var(--to-buttons) / 2);
   }
@@ -594,9 +602,6 @@
     .actions .button {
       padding-inline: 1rem;
     }
-    .actions {
-      column-gap: 0.375rem;
-    }
     .poll-why.poll-why {
       padding-inline: 0.75rem;
       font-size: 0.875rem;
@@ -642,7 +647,7 @@
       max-height: calc(2.8em + 1.625rem + 2px);
       margin-top: 0.75rem;
     }
-    .take ~ .actions .button {
+    .take ~ .actions {
       margin-top: 0.75rem;
     }
     .take ~ .note {
@@ -652,14 +657,8 @@
       max-width: 27rem;
     }
     /* one line, so a photo's answer stays clear of the bar */
-    .detail:has(~ .actions + .button) {
+    .detail:has(~ .actions > [aria-pressed]) {
       max-width: 40rem;
-    }
-    /* the choices and their See why share a line */
-    .actions:has(+ .button) {
-      display: inline-flex;
-      margin-right: 0.625rem;
-      vertical-align: bottom;
     }
   }
 
@@ -686,9 +685,6 @@
     position: absolute;
     left: var(--edge);
     bottom: var(--bottom);
-  }
-  .film-switch .button {
-    margin: 0;
   }
   .film-switch [data-why] {
     animation: fresh 0.6s var(--ease-out) 0.5s both;
@@ -1203,6 +1199,24 @@
   .near-photo[data-moving][data-on] {
     animation: come-near 2.2s cubic-bezier(0.6, 0, 0.2, 1) 0.3s both;
   }
+  .sunk-photo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .sunk-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 22%, rgb(3 3 3 / 0.62) 52%, rgb(3 3 3 / 0.88) 85%);
+  }
+  .sunk-photo img {
+    opacity: 0;
+    transition: opacity 1.4s cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  .sunk-photo img[data-on] {
+    opacity: 1;
+  }
   .actions[data-quiet] {
     margin-top: 1rem;
     font-size: 0.8125rem;
@@ -1520,6 +1534,71 @@
       height: calc(100% - var(--top) - 2rem);
     }
     .fact.squares .words {
+      right: 50%;
+    }
+  }
+
+  /* ---- another fact: all the water on Earth, in one ball ---- */
+
+  .ball {
+    background: var(--black);
+  }
+  .globe {
+    position: absolute;
+    inset: calc(var(--top) + 2.5rem) 0 20.25rem;
+    width: 100%;
+    height: calc(100% - var(--top) - 22.75rem);
+    overflow: visible;
+    cursor: grab;
+    touch-action: none;
+  }
+  .globe:active {
+    cursor: grabbing;
+  }
+  .globe[data-done] {
+    cursor: auto;
+  }
+  .ball-water {
+    outline: none;
+  }
+  .ball-grip {
+    transition: opacity 0.25s linear;
+  }
+  .ball-grip circle {
+    fill: var(--white);
+  }
+  .ball-grip path {
+    fill: none;
+    stroke: var(--black);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ball-water:focus-visible .ball-grip circle {
+    stroke: var(--hot);
+    stroke-width: 3;
+  }
+  .globe[data-done] .ball-grip {
+    opacity: 0;
+  }
+  .ball-guess {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 6;
+    stroke-linecap: round;
+  }
+  .fact.ball .words {
+    top: auto;
+    bottom: var(--bottom);
+  }
+  @container demo (max-height: 496px) and (min-width: 540px) {
+    .globe {
+      inset: calc(var(--top) + 1rem) 0 1.5rem auto;
+      width: 50%;
+      height: calc(100% - var(--top) - 2.5rem);
+    }
+    .fact.ball .words {
       right: 50%;
     }
   }

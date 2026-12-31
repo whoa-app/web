@@ -563,7 +563,344 @@ function Starlight() {
   );
 }
 
+/* ---- the sea: how thin it is, and all of it in a ball that's 1,385 km across beside the Earth's 12,742 ---- */
+
+function Water() {
+  return (
+    <>
+      <circle className="d-soft" cx="62" cy="52" r="50" />
+      <circle className="d-red" cx="62" cy="52" r="50" />
+      <circle className="d-soft" cx="218" cy="52" r="50" />
+      <circle className="d-line d-faint" cx="218" cy="52" r="50" />
+      <circle className="d-hot-fill" cx="218" cy="52" r="5.4" />
+      <text x="62" y="126" className="d-hot">
+        The sea, spread out
+      </text>
+      <text x="62" y="142" className="d-small">
+        Drawn too thick
+      </text>
+      <text x="218" y="126" className="d-hot">
+        All of it, in a ball
+      </text>
+      <text x="218" y="142" className="d-small">
+        To scale
+      </text>
+    </>
+  );
+}
+
+/* ---- the bay: a little higher at one end, a lot higher at the other ---- */
+
+function Bay() {
+  return (
+    <>
+      <path className="d-soft" d="M0 74C120 72 210 50 272 8V92C220 92 160 84 0 84Z" />
+      <path className="d-red" d="M0 74C120 72 210 50 272 8" />
+      <path className="d-line" d="M0 84C160 84 220 92 272 92" />
+      <path className="d-line" d="M0 122C110 122 190 100 272 97V8" />
+      <text x="0" y="60" className="d-start">
+        Open sea
+      </text>
+      <text x="206" y="26" className="d-end d-hot">
+        High tide
+      </text>
+      <text x="262" y="78" className="d-end">
+        Low tide
+      </text>
+      <text x="0" y="146" className="d-start d-small">
+        Not to scale
+      </text>
+      <text x="274" y="124" className="d-end">
+        End of the bay
+      </text>
+    </>
+  );
+}
+
+/* ---- the glow: a light that points out the thief ---- */
+
+const FISH = "M-20 0C-8-14 12-13 22 0 12 13-8 14-20 0ZM-20 0-33-10V10Z";
+
+function Glow() {
+  return (
+    <>
+      <circle className="d-beam" cx="40" cy="46" r="30" />
+      <circle className="d-hot-fill" cx="40" cy="46" r="3.5" />
+      <path className="d-red" d="M40 33V25M40 59v8M27 46H19M53 46h8M31 37l-6-6M49 37l6-6M31 55l-6 6M49 55l6 6" />
+      <g transform="translate(100 46) scale(-.62 .62)">
+        <path className="d-line" d={FISH} />
+        <circle className="d-fill" cx="12" cy="-3" r="2.5" />
+      </g>
+      <g transform="translate(222 46) scale(-1.6 1.6)">
+        <path className="d-line" d={FISH} />
+        <circle className="d-fill" cx="12" cy="-3" r="1.8" />
+      </g>
+      <path className="d-dash" d="M184 46H128" />
+      <text x="40" y="98" className="d-hot">
+        The flash
+      </text>
+      <text x="108" y="98">
+        The thief
+      </text>
+      <text x="222" y="98">
+        The thief’s hunter
+      </text>
+      <text x="280" y="122" className="d-end d-small">
+        Not to scale
+      </text>
+    </>
+  );
+}
+
+/* ---- the North Pacific: two loops that share the stream in the middle, which is where the ducks fell in ---- */
+
+function Drift() {
+  const head = (x: number, y: number, turn: number, hot = false) => (
+    <path className={hot ? "d-red" : "d-line"} transform={`translate(${x} ${y}) rotate(${turn})`} d="M-5-5 1 0-5 5" />
+  );
+  return (
+    <>
+      <path className="d-line" strokeOpacity="0.6" d="M58 78C58 118 90 136 140 136S222 118 222 78" />
+      <path className="d-line" strokeOpacity="0.6" d="M140 14C94 14 74 30 74 46S94 76 130 78" />
+      <path className="d-line" strokeOpacity="0.6" d="M58 78H130M150 78H222" />
+      <path className="d-red" d="M130 78C184 78 206 64 206 44S184 14 140 14" />
+      {head(180, 73, -16, true)}
+      {head(172, 17, 192, true)}
+      {head(140, 136, 180)}
+      {head(77, 38, 105)}
+      <g transform="translate(128 66)">
+        <path className="d-fill" d="M-11 0Q-10-5-4-3 0-3 1-6A5 5 0 1 1 9-5Q11 7 0 7-10 7-11 0Z" />
+        <path className="d-hot-fill" d="M10-8 15-6.5 10-5Z" />
+      </g>
+      <text x="0" y="82" className="d-start">
+        Asia
+      </text>
+      <text x="280" y="82" className="d-end">
+        America
+      </text>
+      <text x="280" y="22" className="d-end d-hot">
+        Alaska
+      </text>
+      <text x="140" y="112">
+        North Pacific
+      </text>
+      <text x="0" y="150" className="d-start d-small">
+        Not to scale
+      </text>
+    </>
+  );
+}
+
+/* ---- the same three points, in the sky and on a shark ---- */
+
+const THREE: Point[] = [
+  [-26, 18],
+  [4, -26],
+  [30, 10],
+];
+const REST: Point[] = [
+  [-44, -14],
+  [-20, -34],
+  [38, -28],
+  [2, 32],
+  [46, 34],
+  [-46, 36],
+];
+
+function Spots() {
+  const triangle = `${line(THREE)}Z`;
+  return (
+    <>
+      <g transform="translate(62 50)">
+        <path className="d-red" d={triangle} />
+        {[...THREE, ...REST].map(([x, y], i) => (
+          <path key={i} className="d-fill" transform={`translate(${x} ${y}) scale(${i < 3 ? 0.9 : 0.5})`} d={STAR} />
+        ))}
+      </g>
+      <g transform="translate(214 50)">
+        <rect className="d-soft" x="-66" y="-50" width="132" height="100" rx="26" />
+        <path className="d-red" d={triangle} />
+        {[...THREE, ...REST].map(([x, y], i) => (
+          <circle key={i} className="d-fill" cx={x} cy={y} r={i < 3 ? 5 : 3} />
+        ))}
+      </g>
+      <text x="62" y="126">
+        Stars
+      </text>
+      <text x="214" y="126">
+        A shark’s spots
+      </text>
+    </>
+  );
+}
+
+/* ---- how far down each colour gets. These colours are the real ones, so they're allowed here ---- */
+
+const SINKING: [string, number, string][] = [
+  ["Red", 34, RED],
+  ["Yellow", 62, "#e2c25a"],
+  ["Green", 92, "#6fae7a"],
+  ["Blue", 132, BLUE],
+];
+
+function Red() {
+  return (
+    <>
+      <path className="d-line" d={`M0 28${"q4.375-5 8.75 0t8.75 0".repeat(16)}`} />
+      {SINKING.map(([name, deep, colour], i) => (
+        <g key={name} transform={`translate(${41 + i * 66} 0)`}>
+          <path d={`M-11 38H11L0 ${38 + deep}Z`} fill={colour} />
+          <text y="12">{name}</text>
+        </g>
+      ))}
+      <text x="0" y="160" className="d-start">
+        Deeper water
+      </text>
+      <text x="0" y="176" className="d-start d-small">
+        Not to scale
+      </text>
+    </>
+  );
+}
+
+/* ---- one body, many jobs ---- */
+
+function Colony() {
+  return (
+    <>
+      <path className="d-line" d="M20 48H260" />
+      {[32, 60, 88].map((x) => (
+        <path key={x} className="d-line" d={`M${x} 48C${x - 14} 40 ${x - 14} 14 ${x} 14S${x + 14} 40 ${x} 48Z`} />
+      ))}
+      {[120, 142, 164].map((x) => (
+        <path key={x} className="d-red" d={`M${x} 48C${x - 10} 58 ${x - 9} 74 ${x - 5} 80H${x + 5}C${x + 9} 74 ${x + 10} 58 ${x} 48Z`} />
+      ))}
+      {[200, 218, 236, 254].map((x) => (
+        <path key={x} className="d-line" d={`M${x} 48c-8 10 8 18 0 28s8 16 0 26`} />
+      ))}
+      <text x="60" y="126">
+        Swimmers
+      </text>
+      <text x="142" y="126" className="d-hot">
+        Eaters
+      </text>
+      <text x="227" y="126">
+        Catchers
+      </text>
+    </>
+  );
+}
+
+/* ---- whales: one pattern of clicks, then two ways of changing it ---- */
+
+function Clicks() {
+  const row = (y: number, at: number[], extra?: number) => (
+    <>
+      <path className="d-line d-faint" d={`M128 ${y}H280`} />
+      {at.map((x) => (
+        <circle key={x} className="d-fill" cx={x} cy={y} r="4.5" />
+      ))}
+      {extra && <circle className="d-hot-fill" cx={extra} cy={y} r="4.5" />}
+    </>
+  );
+  return (
+    <>
+      {row(14, [134, 160, 186, 212, 238])}
+      {row(54, [134, 150, 166, 182, 198])}
+      {row(94, [134, 160, 186, 212, 238], 264)}
+      <text x="0" y="18" className="d-start">
+        One pattern
+      </text>
+      <text x="0" y="58" className="d-start">
+        Faster
+      </text>
+      <text x="0" y="98" className="d-start d-hot">
+        One more click
+      </text>
+    </>
+  );
+}
+
+/* ---- the loneliest spot: 2,688 km to land is 242 wide, so 400 km up is 36 ---- */
+
+function Alone() {
+  return (
+    <>
+      <path className="d-line d-faint" d="M0 92H280" />
+      <path className="d-dash" d="M22 84H250" />
+      <path className="d-red" d="M12 84V59" />
+      <circle className="d-fill" cx="12" cy="92" r="4" />
+      <path className="d-line" d="M0 52H8M16 52H24M8 48H16V56H8ZM2 47V57M22 47V57" />
+      <path className="d-soft" d="M254 92Q262 78 280 76V92Z" />
+      <path className="d-line" d="M254 92Q262 78 280 76" />
+      <text x="0" y="16" className="d-start">
+        Space station
+      </text>
+      <text x="0" y="32" className="d-start d-hot">
+        400 km up
+      </text>
+      <text x="280" y="46" className="d-end">
+        Nearest land
+      </text>
+      <text x="280" y="62" className="d-end d-hot">
+        2,688 km
+      </text>
+      <text x="0" y="114" className="d-start">
+        You
+      </text>
+      <text x="280" y="114" className="d-end d-small">
+        To scale
+      </text>
+    </>
+  );
+}
+
 const DRAWINGS = {
+  water: {
+    height: 146,
+    alt: "Two Earths. On one, the sea is a thin line round the edge, drawn too thick. On the other, all the water is a small ball in the middle, about a ninth as wide as the Earth.",
+    draw: Water,
+  },
+  bay: {
+    height: 150,
+    alt: "The sea from the side, flowing into a bay that gets shallower. In the open sea, high tide is only a little above low tide. At the end of the bay, it’s far above.",
+    draw: Bay,
+  },
+  glow: {
+    height: 126,
+    alt: "A tiny light flashes beside a small fish. A much bigger fish can see it.",
+    draw: Glow,
+  },
+  drift: {
+    height: 154,
+    alt: "The North Pacific, with a current running across the middle from Asia to America. One branch curls up past Alaska and round. The other curls down and round. A duck floats in the middle.",
+    draw: Drift,
+  },
+  spots: {
+    height: 130,
+    alt: "Three stars joined into a triangle, beside three spots on a shark joined into the very same triangle.",
+    draw: Spots,
+  },
+  red: {
+    height: 180,
+    alt: "Four colours going down into the sea. Red stops first, then yellow, then green. Blue goes deepest.",
+    draw: Red,
+  },
+  colony: {
+    height: 130,
+    alt: "One long stem with many small bodies joined to it. Some are swimmers, some are eaters and some are catchers.",
+    draw: Colony,
+  },
+  clicks: {
+    height: 104,
+    alt: "Clicks drawn as dots. The first row is one pattern. The second is the same pattern, faster. The third has one more click on the end.",
+    draw: Clicks,
+  },
+  alone: {
+    height: 118,
+    alt: "A line to scale. You’re at one end. The nearest land is 2,688 km away, at the other. The space station is only 400 km above you.",
+    draw: Alone,
+  },
   voyager: {
     height: 104,
     alt: "A line to scale, 24 light hours long. Earth, the Moon and the Sun all fit inside the dot at one end. Neptune is a sixth of the way along. Voyager 1 is at the other end.",

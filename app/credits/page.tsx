@@ -4,13 +4,15 @@ import { CREDITS, SOURCES, type Licence } from "@/lib/credits";
 
 export const metadata: Metadata = { title: "Credits | whoa" };
 
-const LICENCES: { name: Licence; url: string }[] = [
-  { name: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/" },
-  { name: "Public domain", url: "https://creativecommons.org/publicdomain/mark/1.0/" },
-  { name: "Pexels licence", url: "https://www.pexels.com/license/" },
-  { name: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/" },
-  { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
-];
+const LICENCES: Record<Licence, string> = {
+  CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
+  "Public domain": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "Pexels licence": "https://www.pexels.com/license/",
+  "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+  "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+};
 
 export default function CreditsPage() {
   return (
@@ -47,13 +49,13 @@ export default function CreditsPage() {
           ))}
         </ul>
       </section>
-      {LICENCES.map((l) => (
-        <section key={l.name} className="mt-14">
+      {Object.entries(LICENCES).map(([name, url]) => (
+        <section key={name} className="mt-14">
           <h2 className="mb-4 text-lg font-medium">
-            <a href={l.url}>{l.name}</a>
+            <a href={url}>{name}</a>
           </h2>
           <ul>
-            {CREDITS.filter((c) => c.licence === l.name).map((c) => (
+            {CREDITS.filter((c) => c.licence === name).map((c) => (
               <li key={c.url}>
                 <a href={c.url}>{c.title}</a>
                 {c.by && ` by ${c.by}`}

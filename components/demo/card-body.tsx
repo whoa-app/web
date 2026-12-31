@@ -7,6 +7,7 @@ import { Dots } from "@/components/demo/dots";
 import { Lake } from "@/components/demo/lake";
 import { Light } from "@/components/demo/light";
 import { Near } from "@/components/demo/near";
+import { Sink } from "@/components/demo/sink";
 import { Explained, WhyButton } from "@/components/demo/why";
 import { SIZES, srcOf, srcSetOf } from "@/components/demo/pictures";
 
@@ -59,6 +60,8 @@ function Body({ card, day, depth, active, calm, vote, onVote, photo, onPhoto, ke
       return <Poll card={card} calm={calm} vote={vote} onVote={onVote} />;
     case "talk":
       return <Talk card={card} day={day} {...keeps} />;
+    case "steps":
+      return <Steps card={card} {...keeps} />;
     case "turn":
       return <Turn card={card} here={depth === 0} moving={active && !calm && depth === 0} photo={photo} onPhoto={onPhoto} {...keeps} />;
   }
@@ -477,15 +480,43 @@ function Talk({ card, day, kept, onKeep }: { card: Of<"talk">; day: string } & K
           onPointerDown={(e) => document.activeElement === e.currentTarget && e.stopPropagation()}
         />
         <div className="actions">
-          <button className="button solid" onClick={ask}>
-            Ask a friend
+          <button className="button solid" aria-label="Ask someone this question" onClick={ask}>
+            Ask
           </button>
           <WhyButton why={card.why} className="button glass" />
         </div>
         <p className="note" role="status">
-          {sent === "copied" ? "Question copied. Paste it to a friend." : sent === "failed" ? "That couldn’t be copied. Try asking out loud." : "Only you see what you write. It goes when you leave."}
+          {sent === "copied" ? "Question copied. Paste it to someone." : sent === "failed" ? "That couldn’t be copied. Try asking out loud." : "Only you see what you write. It goes when you leave."}
         </p>
       </Words>
+    </>
+  );
+}
+
+/** One picture, changed a step at a time. */
+function Steps({ card, kept, onKeep }: { card: Of<"steps"> } & Keeps) {
+  const on = kept as number | null;
+  const said = on === null ? card : card.steps[on];
+  return (
+    <>
+      <Pic picture={card.picture} />
+      {card.effect === "sink" && <Sink picture={card.picture} depth={on} />}
+      <div className="scrim" />
+      <Words kind={card.kind} light={said.light} bold={said.bold} detail={said.detail}>
+        {/* See why is here from the start, or the steps would move from under a finger */}
+        <div className="actions">
+          {card.steps.map((step, i) => (
+            <button key={step.label} className="button glass" aria-pressed={on === i} onClick={() => onKeep(i)}>
+              {step.label}
+            </button>
+          ))}
+          <WhyButton why={card.why} />
+        </div>
+        <p className="note">{card.note}</p>
+      </Words>
+      <p className="sr-only" aria-live="polite">
+        {on !== null && `${said.light} ${said.bold} ${said.detail ?? ""}`}
+      </p>
     </>
   );
 }
@@ -547,9 +578,9 @@ function Turn({ card, here, moving, photo, onPhoto, kept, onKeep }: TurnProps) {
                 {c.label}
               </button>
             ))}
+            <WhyButton why={why} />
           </div>
         )}
-        {asking && <WhyButton why={why} />}
         <div className="actions" data-quiet={asking ? "" : undefined}>
           {!photo && (
             <label className="button solid touch-only">

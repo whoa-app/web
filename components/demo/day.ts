@@ -32,7 +32,8 @@ type Titled = { kind: string; light: string; bold: string; detail?: string; why?
  * `look` is one place seen from two spots, and `pair` is one picture shown twice, side by side.
  * `drawing` is one picture across both sides of a poll.
  * `talk` asks something with no right answer. `hint` is what the empty box says. Only the question is ever sent, and only by the visitor.
- * `effect` is what happens to a photo someone adds. `choices` are asked about it afterwards, each with its own answer.
+ * `steps` takes our own picture through a change, one tap at a time, and `effect` is the change. `note` says how true to life it is.
+ * On a `turn`, `effect` is what happens to a photo someone adds. `choices` are asked about it afterwards, each with its own answer.
  */
 export type Card =
   | (Titled & { type: "site"; picture: Picture; url: string; action: string; note: string })
@@ -41,6 +42,7 @@ export type Card =
   | (Titled & { type: "look"; picture: Picture; after: Done & { picture: Picture } & Switch })
   | (Titled & { type: "pair"; picture: Picture; after: Done & Switch })
   | (Titled & { type: "talk"; picture: Picture; hint: string })
+  | (Titled & { type: "steps"; picture: Picture; effect: "sink"; steps: (Done & { label: string })[]; note: string })
   | { type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string; drawing?: Picture; why?: Why }
   | (Titled & { type: "turn"; picture: Picture; effect: "lake" | "light" | "near"; done: Done; choices?: (Done & { label: string; why?: Why })[] });
 
@@ -63,7 +65,7 @@ export type Day = {
   /** How the theme's letters arrive. */
   letters: "rise" | "drift";
   /** Something to do before the cards. Each is a component, listed in `demo.tsx`. */
-  opening?: "lift" | "hello" | "squares";
+  opening?: "lift" | "hello" | "squares" | "ball";
   /** Shown on the homepage before it's opened. */
   cover: string;
   /** For search and shared links. `image` is 1200 by 630. */
