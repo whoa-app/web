@@ -14,6 +14,8 @@ type Of<T extends Card["type"]> = Extract<Card, { type: T }>;
 
 type Props = {
   card: Card;
+  /** The day it's in, for a link to it. */
+  day: string;
   depth: number;
   /** Whether anyone can see it. */
   active: boolean;
@@ -31,8 +33,8 @@ type Keeps = Pick<Props, "kept" | "onKeep">;
 
 export function CardBody(props: Props) {
   const { card, depth, calm, kept, onKeep } = props;
-  // these two keep nothing of their own, and this stops the card from leaning while someone reads
-  const keepsNothing = card.type === "site" || card.type === "poll";
+  // reading one of these before doing anything else is noted, so the card stops leaning
+  const keepsNothing = card.type === "site" || card.type === "poll" || card.type === "talk";
   return (
     <Explained here={depth === 0} calm={calm} onOpen={() => keepsNothing && kept === null && onKeep(true)}>
       <Body {...props} />
@@ -40,7 +42,7 @@ export function CardBody(props: Props) {
   );
 }
 
-function Body({ card, depth, active, calm, vote, onVote, photo, onPhoto, kept, onKeep }: Props) {
+function Body({ card, day, depth, active, calm, vote, onVote, photo, onPhoto, kept, onKeep }: Props) {
   const keeps = { kept, onKeep };
   switch (card.type) {
     case "site":
@@ -55,6 +57,8 @@ function Body({ card, depth, active, calm, vote, onVote, photo, onPhoto, kept, o
       return <Pair card={card} {...keeps} />;
     case "poll":
       return <Poll card={card} calm={calm} vote={vote} onVote={onVote} />;
+    case "talk":
+      return <Talk card={card} day={day} {...keeps} />;
     case "turn":
       return <Turn card={card} here={depth === 0} moving={active && !calm && depth === 0} photo={photo} onPhoto={onPhoto} {...keeps} />;
   }
@@ -428,6 +432,61 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
         {side && `${card.options.map((o) => `${o.bold}, ${o.share}%. ${o.fact}`).join(" ")} ${card.measure}`}
       </span>
     </div>
+  );
+}
+
+/** A question with no right answer: somewhere to think out loud, and someone to ask. */
+function Talk({ card, day, kept, onKeep }: { card: Of<"talk">; day: string } & Keeps) {
+  const [sent, setSent] = useState<"copied" | "failed" | null>(null);
+  const question = `${card.light} ${card.bold}`;
+
+  const ask = async () => {
+    const url = `${location.origin}/${day}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ text: question, url });
+        return;
+      } catch (e) {
+        // they closed the share sheet
+        if (e instanceof DOMException && e.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(`${question} ${url}`);
+      setSent("copied");
+    } catch {
+      setSent("failed");
+    }
+  };
+
+  return (
+    <>
+      <Pic picture={card.picture} />
+      <div className="scrim deep" />
+      <Words {...card}>
+        <textarea
+          className="take"
+          rows={2}
+          maxLength={280}
+          placeholder={card.hint}
+          aria-label="Your answer"
+          value={typeof kept === "string" ? kept : ""}
+          onFocus={() => kept === null && onKeep("")}
+          onChange={(e) => onKeep(e.target.value)}
+          // once someone is writing, a drag selects the words. Before that it still swipes the card
+          onPointerDown={(e) => document.activeElement === e.currentTarget && e.stopPropagation()}
+        />
+        <div className="actions">
+          <button className="button solid" onClick={ask}>
+            Ask a friend
+          </button>
+          <WhyButton why={card.why} className="button glass" />
+        </div>
+        <p className="note" role="status">
+          {sent === "copied" ? "Question copied. Paste it to a friend." : sent === "failed" ? "That couldn’t be copied. Try asking out loud." : "Only you see what you write. It goes when you leave."}
+        </p>
+      </Words>
+    </>
   );
 }
 

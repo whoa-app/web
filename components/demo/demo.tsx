@@ -151,6 +151,7 @@ export function Demo({ day: id, active, onClose }: Props) {
     if (opening || !active) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.target instanceof HTMLTextAreaElement) return;
       const isBack = e.key === "Backspace";
       if (!isBack && (finished || (e.key !== "ArrowRight" && e.key !== "ArrowLeft"))) return;
       // the arrows are only the demo's while nothing else on the page is using them
@@ -220,6 +221,7 @@ export function Demo({ day: id, active, onClose }: Props) {
               >
                 <CardBody
                   card={card}
+                  day={id}
                   depth={opening ? depth + 1 : depth}
                   active={active}
                   calm={calm}

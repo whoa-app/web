@@ -31,6 +31,7 @@ type Titled = { kind: string; light: string; bold: string; detail?: string; why?
  * `dots` is drawn live, and the picture is only for the end. `plain` leaves the picture as it is. A guess with no `answer` has no right one.
  * `look` is one place seen from two spots, and `pair` is one picture shown twice, side by side.
  * `drawing` is one picture across both sides of a poll.
+ * `talk` asks something with no right answer. `hint` is what the empty box says. Only the question is ever sent, and only by the visitor.
  * `effect` is what happens to a photo someone adds. `choices` are asked about it afterwards, each with its own answer.
  */
 export type Card =
@@ -39,6 +40,7 @@ export type Card =
   | (Titled & { type: "video"; picture: Picture; video: { mp4: string; webm: string }; after: Done & { picture: Picture } & Switch })
   | (Titled & { type: "look"; picture: Picture; after: Done & { picture: Picture } & Switch })
   | (Titled & { type: "pair"; picture: Picture; after: Done & Switch })
+  | (Titled & { type: "talk"; picture: Picture; hint: string })
   | { type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string; drawing?: Picture; why?: Why }
   | (Titled & { type: "turn"; picture: Picture; effect: "lake" | "light" | "near"; done: Done; choices?: (Done & { label: string; why?: Why })[] });
 

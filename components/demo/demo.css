@@ -21,7 +21,8 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 
-  input {
+  input,
+  textarea {
     user-select: text;
     -webkit-user-select: text;
   }
@@ -201,6 +202,32 @@
     inset: 0;
     opacity: 0;
     pointer-events: none;
+  }
+  /* 1rem at least, or an iPhone zooms in on it */
+  .take {
+    display: block;
+    width: 100%;
+    max-width: 24rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem 0.875rem;
+    border: 1px solid rgb(246 241 234 / 0.28);
+    border-radius: 1.25rem;
+    background: rgb(3 3 3 / 0.5);
+    font-size: 1rem;
+    line-height: 1.4;
+    resize: none;
+    field-sizing: content;
+    max-height: calc(4.2em + 1.625rem + 2px);
+    cursor: text;
+    transition: border-color 0.2s linear;
+  }
+  .take::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .take:focus-visible {
+    border-color: var(--white);
+    outline: none;
   }
   .actions {
     display: flex;
@@ -610,6 +637,16 @@
     }
     .why-actions {
       margin-left: calc(40% + 1.5rem);
+    }
+    .take {
+      max-height: calc(2.8em + 1.625rem + 2px);
+      margin-top: 0.75rem;
+    }
+    .take ~ .actions .button {
+      margin-top: 0.75rem;
+    }
+    .take ~ .note {
+      margin-top: 0.5rem;
     }
   }
 
