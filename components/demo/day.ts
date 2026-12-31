@@ -1,6 +1,10 @@
 /** What a day is made of. Each one is a file in `days/` with its own media in `public/`. */
 
-export type Swipe = "whoa" | "pass";
+/** `next` is the arrow: it moves on without saying either. */
+export type Swipe = "whoa" | "pass" | "next";
+
+/** What someone did on a card, so it's still there when they come back to it. */
+export type Kept = string | number | boolean | null;
 
 /** `src` has no ending: `-900.webp` and `-1440.webp` are added to it. */
 export type Picture = {

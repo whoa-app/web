@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
-import { useCallback, useEffect, useRef, type PointerEvent, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, type PointerEvent, type RefObject } from "react";
 import type { Swipe } from "@/components/demo/day";
 
 export type Leave = (swipe: Swipe) => void;
@@ -10,6 +10,8 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(Math.max(n, lo), h
 
 /** Moves this small could still be a tap. */
 const SLOP = 8;
+/** Coming back, without going past its place. */
+const RETURN = { type: "spring", stiffness: 240, damping: 31 } as const;
 const HOME = { type: "spring", stiffness: 320, damping: 28 } as const;
 
 type Drag = {
@@ -25,6 +27,8 @@ type Drag = {
 type Props = {
   /** 0 is the card in hand, 1 the one behind it, below 0 is on its way out. */
   depth: number;
+  /** The side it comes back from, when someone returns to it. */
+  from?: 1 | -1;
   label: string;
   lift: MotionValue<number>;
   nextLift?: MotionValue<number>;
@@ -37,11 +41,13 @@ type Props = {
   children: React.ReactNode;
 };
 
-export function SwipeCard({ depth, label, lift, nextLift, pull, calm, nudge, leaveRef, onSwipe, onGone, children }: Props) {
+export function SwipeCard({ depth, from, label, lift, nextLift, pull, calm, nudge, leaveRef, onSwipe, onGone, children }: Props) {
   const card = useRef<HTMLElement>(null);
   const drag = useRef<Drag | null>(null);
   const dragged = useRef(false);
   const left = useRef(false);
+  const returning = useRef(false);
+  const here = useRef(true);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -55,7 +61,7 @@ export function SwipeCard({ depth, label, lift, nextLift, pull, calm, nudge, lea
     () =>
       x.on("change", (now) => {
         if (left.current) return;
-        pull.set(now);
+        if (!returning.current) pull.set(now);
         const width = card.current?.offsetWidth || 390;
         nextLift?.set(clamp(Math.abs(now) / (width * 0.6), 0, 1));
       }),
@@ -64,11 +70,35 @@ export function SwipeCard({ depth, label, lift, nextLift, pull, calm, nudge, lea
 
   const round = (on: boolean) => card.current?.toggleAttribute("data-moving", on);
 
+  useLayoutEffect(() => {
+    here.current = true;
+    const el = card.current!;
+    if (from && depth === 0 && calm) {
+      nextLift?.set(0);
+      el.animate([{ opacity: 0 }, { opacity: 1 }], 200);
+    } else if (from && depth === 0) {
+      returning.current = true;
+      round(true);
+      x.set(from * el.offsetWidth * 1.15);
+      animate(x, 0, RETURN).then(() => {
+        if (!returning.current) return;
+        returning.current = false;
+        round(false);
+      });
+    }
+    return () => {
+      here.current = false;
+    };
+    // only as it arrives
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const go = useCallback(
     (swipe: Swipe, speed = 0) => {
       const el = card.current;
       if (left.current || !el) return;
       left.current = true;
+      returning.current = false;
       x.stop();
       y.stop();
       round(true);
@@ -90,12 +120,16 @@ export function SwipeCard({ depth, label, lift, nextLift, pull, calm, nudge, lea
           ? [{ opacity: 1 }, { opacity: 0 }]
           : [
               { transform: `translate3d(${from.x}px, ${from.y}px, 0) rotate(${rotate.get()}deg)` },
-              { transform: `translate3d(${to}px, ${from.y * 2.2}px, 0) rotate(${way * 13}deg)` },
+              { transform: `translate3d(${to}px, ${swipe === "next" ? 0 : from.y * 2.2}px, 0) rotate(${swipe === "next" ? 0 : way * 13}deg)` },
             ],
         { duration, easing: calm ? "linear" : `cubic-bezier(.3, ${0.3 * pace}, .7, .95)`, fill: "forwards" },
       );
       onSwipe(swipe);
-      flight.finished.then(onGone, onGone);
+      const gone = () => {
+        // it may have been called back on the way out
+        if (here.current) onGone();
+      };
+      flight.finished.then(gone, gone);
     },
     [calm, onGone, onSwipe, rotate, x, y],
   );
@@ -130,6 +164,7 @@ export function SwipeCard({ depth, label, lift, nextLift, pull, calm, nudge, lea
   const down = (e: PointerEvent) => {
     dragged.current = false;
     if (!current || left.current || drag.current || !e.isPrimary || e.button !== 0) return;
+    returning.current = false;
     x.stop();
     y.stop();
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, fromX: x.get(), fromY: y.get(), way: "unsure", trail: [{ x: e.clientX, t: e.timeStamp }] };

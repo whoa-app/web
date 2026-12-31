@@ -12,7 +12,7 @@ import { loadPicture } from "@/components/demo/pictures";
 import { Progress } from "@/components/demo/progress";
 import { Squares } from "@/components/demo/squares";
 import { SwipeCard, type Leave } from "@/components/demo/swipe-card";
-import type { Card, Swipe } from "@/components/demo/day";
+import type { Card, Kept, Swipe } from "@/components/demo/day";
 import { days } from "@/components/demo/days";
 import { eyeBus } from "@/lib/eye-bus";
 import { current, localDate } from "@/lib/today";
@@ -25,7 +25,7 @@ const picturesOf = (card: Card) => {
   if (card.type === "poll") return card.options.map((o) => o.picture);
   return card.type === "video" ? [card.picture, card.after.picture] : [card.picture];
 };
-const nameOf = (card: Card) => (card.type === "poll" ? card.question : `${card.light} ${card.bold}`);
+const labelOf = (card?: Card) => (card ? `${card.kind}: ${card.type === "poll" ? card.question : `${card.light} ${card.bold}`}` : "");
 
 type Props = {
   /** A day in `days/`. It has to stay the same while this is on screen. */
@@ -57,6 +57,11 @@ export function Demo({ day: id, active, onClose }: Props) {
   const [hint, setHint] = useState(true);
   /** Cards that have finished flying away. */
   const [gone, setGone] = useState(0);
+  /** What's been done on each card, by its place. The vote and the photo have their own. */
+  const [kept, setKept] = useState<Record<number, Kept>>({});
+  /** Cards brought back: how many times, and the side each came from. */
+  const [returned, setReturned] = useState<Record<number, { times: number; from: 1 | -1 }>>({});
+  const [said, setSaid] = useState("");
   if (active && !begun) setBegun(true);
 
   const index = swipes.length;
@@ -96,7 +101,8 @@ export function Demo({ day: id, active, onClose }: Props) {
   const swiped = useCallback(
     (i: number, swipe: Swipe) => {
       setSwipes((all) => (all.length === i ? [...all, swipe] : all));
-      setHint(false);
+      if (swipe !== "next") setHint(false);
+      setSaid(swipe === "next" ? labelOf(cards[i + 1]) : swipe === "whoa" ? "Whoa." : "Passed.");
       const next = lifts[i + 1];
       if (next) animate(next, 1, calm ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 30 });
       if (swipe === "whoa") {
@@ -107,8 +113,27 @@ export function Demo({ day: id, active, onClose }: Props) {
         pull.set(0);
       }
     },
-    [calm, lifts, pull],
+    [calm, cards, lifts, pull],
   );
+
+  const back = useCallback(() => {
+    const to = index - 1;
+    setSaid(to < 0 ? "" : labelOf(cards[to]));
+    if (to < 0) {
+      setStage(First ? "fact" : "theme");
+      return;
+    }
+    // the card in hand steps back again, as the one before it comes in
+    lifts.slice(index).forEach((lift, i) => {
+      lift.stop();
+      if (i) lift.set(0);
+    });
+    pull.stop();
+    pull.set(0);
+    setReturned((all) => ({ ...all, [to]: { times: (all[to]?.times ?? 0) + 1, from: swipes[to] === "whoa" ? 1 : -1 } }));
+    setGone((g) => Math.min(g, to));
+    setSwipes((all) => all.slice(0, to));
+  }, [First, cards, index, lifts, pull, swipes]);
 
   // the next card takes focus, so a keyboard or screen reader carries on from there
   const last = useRef(index);
@@ -117,23 +142,29 @@ export function Demo({ day: id, active, onClose }: Props) {
     last.current = index;
     // the opening moves on by itself, which mustn't take focus from the rest of the page
     if (stage === "theme" || !(swiped || onClose || frame.current?.contains(document.activeElement))) return;
+    // someone stepping through with the arrows can keep going
+    if (stage === "cards" && document.activeElement?.closest(".steps")) return;
     frame.current?.querySelector<HTMLElement>(stage === "fact" ? "[data-start]" : "[data-current]")?.focus({ preventScroll: true });
   }, [index, stage, onClose]);
 
   useEffect(() => {
-    if (opening || finished || !active) return;
+    if (opening || !active) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const isBack = e.key === "Backspace";
+      if (!isBack && (finished || (e.key !== "ArrowRight" && e.key !== "ArrowLeft"))) return;
       // the arrows are only the demo's while nothing else on the page is using them
       const at = document.activeElement;
       if (at && at !== document.body && !frame.current?.contains(at)) return;
+      // it still deletes, in the email field
+      if (isBack && at instanceof HTMLInputElement && at.type !== "file") return;
       e.preventDefault();
-      leave.current?.(e.key === "ArrowRight" ? "whoa" : "pass");
+      if (isBack) back();
+      else leave.current?.(e.key === "ArrowRight" ? "whoa" : "pass");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [opening, finished, active]);
+  }, [opening, finished, active, back]);
 
   // on a touch screen, focus moves unseen until a key is pressed
   useEffect(() => {
@@ -153,6 +184,9 @@ export function Demo({ day: id, active, onClose }: Props) {
     setGone(0);
     setSwipes([]);
     setVote(null);
+    setKept({});
+    setReturned({});
+    setSaid("");
   };
 
   return (
@@ -163,7 +197,7 @@ export function Demo({ day: id, active, onClose }: Props) {
           className="cards"
           initial={false}
           animate={opening ? (calm ? { opacity: 0 } : { y: "101%" }) : { y: 0, opacity: 1 }}
-          transition={opening ? { duration: 0 } : { duration: calm ? 0.3 : 0.75, ease: [0.22, 1, 0.3, 1] }}
+          transition={{ duration: calm ? 0.3 : 0.75, ease: [0.22, 1, 0.3, 1] }}
           inert={opening}
         >
           {cards.map((card, i) => {
@@ -171,9 +205,10 @@ export function Demo({ day: id, active, onClose }: Props) {
             if (i < gone || depth > 2) return null;
             return (
               <SwipeCard
-                key={card.type}
+                key={`${i} ${returned[i]?.times ?? 0}`}
+                from={returned[i]?.from}
                 depth={depth}
-                label={`${card.kind}: ${nameOf(card)}`}
+                label={labelOf(card)}
                 lift={lifts[i]}
                 nextLift={lifts[i + 1]}
                 pull={pull}
@@ -192,6 +227,8 @@ export function Demo({ day: id, active, onClose }: Props) {
                   onVote={setVote}
                   photo={photo}
                   onPhoto={addPhoto}
+                  kept={kept[i] ?? null}
+                  onKeep={(it) => setKept((all) => ({ ...all, [i]: it }))}
                 />
               </SwipeCard>
             );
@@ -221,6 +258,26 @@ export function Demo({ day: id, active, onClose }: Props) {
         </div>
 
         <AnimatePresence>
+          {!opening && (
+            <motion.div
+              className="steps"
+              initial={{ opacity: 0, visibility: "hidden" }}
+              animate={{ opacity: 1, visibility: "visible", transition: { delay: 0.6, duration: 0.4 } }}
+              exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            >
+              <button aria-label="Previous" aria-keyshortcuts="Backspace" onClick={back}>
+                <Chevron d="m14.5 5.5-6.5 6.5 6.5 6.5" />
+              </button>
+              {!finished && (
+                <button aria-label="Next" onClick={() => leave.current?.("next")}>
+                  <Chevron d="m9.5 5.5 6.5 6.5-6.5 6.5" />
+                </button>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
           {hint && !opening && !finished && (
             <motion.p
               className="hint"
@@ -228,14 +285,22 @@ export function Demo({ day: id, active, onClose }: Props) {
               animate={{ opacity: 1, transition: { delay: 1.1, duration: 0.5 } }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
             >
-              <span className="touch-only">Swipe right for whoa, left to pass</span>
-              <span className="mouse-only">Drag, or press → for whoa and ← to pass</span>
+              <span className="touch-only">Swipe right for whoa<i>, left to pass</i></span>
+              <span className="mouse-only">Drag right for whoa<i>, left to pass</i></span>
             </motion.p>
           )}
         </AnimatePresence>
       <p className="sr-only" aria-live="polite">
-        {finished ? "That’s your daily whoa." : index > 0 ? (swipes[index - 1] === "whoa" ? "Whoa." : "Passed.") : ""}
+        {finished ? "That’s your daily whoa." : said}
       </p>
       </div>
+  );
+}
+
+function Chevron({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d={d} />
+    </svg>
   );
 }

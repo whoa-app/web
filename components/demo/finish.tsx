@@ -21,7 +21,7 @@ export function Finish({ cards, on, swipes, vote, photo, calm, onAgain }: Props)
             card.type === "poll" ? (card.options.find((o) => o.id === vote) ?? card.options[0]).picture : card.type === "turn" ? null : card.picture;
           const empty = card.type === "turn" && !photo;
           return (
-            <div key={card.type} className="slab" style={{ height: `${(whoa ? TALL : SHORT)[i % 5]}%` }}>
+            <div key={i} className="slab" style={{ height: `${(whoa ? TALL : SHORT)[i % 5]}%` }}>
               {on && (
                 <motion.div
                   className={empty ? "slab-face empty" : "slab-face"}

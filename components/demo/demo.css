@@ -275,13 +275,47 @@
     pointer-events: auto;
   }
 
+  /* on the same line as the hint, and out of the way of the words */
+  .steps {
+    position: absolute;
+    z-index: 30;
+    left: calc(var(--edge) - 1rem);
+    bottom: calc(max(1.125rem, env(safe-area-inset-bottom) + 0.125rem) - 0.8rem);
+    display: flex;
+  }
+  .steps button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: rgb(246 241 234 / 0.72);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: color 0.2s linear;
+  }
+  .steps button:active,
+  .steps button:focus-visible {
+    color: var(--white);
+  }
+  @media (hover: hover) {
+    .steps button:hover {
+      color: var(--white);
+    }
+  }
+
   .hint {
+    padding-left: 5rem;
     position: absolute;
     z-index: 30;
     inset: auto var(--edge) max(1.125rem, calc(env(safe-area-inset-bottom) + 0.125rem));
     font-size: 0.8125rem;
     font-weight: 500;
+    white-space: nowrap;
     pointer-events: none;
+  }
+  .hint i {
+    font-style: normal;
   }
 
   /* ---- video ---- */
@@ -1099,7 +1133,7 @@
   }
   .slabs {
     position: absolute;
-    inset: calc(var(--top) + 4rem) var(--edge) 19.5rem;
+    inset: calc(var(--top) + 3.5rem) var(--edge) 22rem;
     display: flex;
     align-items: flex-end;
     gap: 5px;
@@ -1123,7 +1157,7 @@
   }
   .finish-words {
     position: absolute;
-    inset: auto var(--edge) max(0.75rem, calc(env(safe-area-inset-bottom) + 0.25rem));
+    inset: auto var(--edge) var(--bottom);
   }
 
   .again {
@@ -1166,6 +1200,9 @@
 
   /* narrower than the form needs for one line */
   @container demo (max-width: 22rem) {
+    .hint i {
+      display: none;
+    }
     .field {
       flex-direction: column;
       height: auto;

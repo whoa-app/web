@@ -2,7 +2,7 @@
 
 import { animate, AnimatePresence, motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { Card, Option, Picture } from "@/components/demo/day";
+import type { Card, Kept, Option, Picture } from "@/components/demo/day";
 import { Dots } from "@/components/demo/dots";
 import { Lake } from "@/components/demo/lake";
 import { Light } from "@/components/demo/light";
@@ -21,20 +21,26 @@ type Props = {
   onVote: (id: string) => void;
   photo: string | null;
   onPhoto: (file: File) => Promise<void>;
+  /** What was done on this card, and how to change it. It outlives the card. */
+  kept: Kept;
+  onKeep: (it: Kept) => void;
 };
 
-export function CardBody({ card, depth, active, calm, vote, onVote, photo, onPhoto }: Props) {
+type Keeps = Pick<Props, "kept" | "onKeep">;
+
+export function CardBody({ card, depth, active, calm, vote, onVote, photo, onPhoto, kept, onKeep }: Props) {
+  const keeps = { kept, onKeep };
   switch (card.type) {
     case "site":
       return <Site card={card} />;
     case "guess":
-      return <Guess card={card} />;
+      return <Guess card={card} {...keeps} />;
     case "video":
-      return <Video card={card} depth={depth} active={active} calm={calm} />;
+      return <Video card={card} depth={depth} active={active} calm={calm} {...keeps} />;
     case "poll":
       return <Poll card={card} calm={calm} vote={vote} onVote={onVote} />;
     case "turn":
-      return <Turn card={card} moving={active && !calm && depth === 0} photo={photo} onPhoto={onPhoto} />;
+      return <Turn card={card} here={depth === 0} moving={active && !calm && depth === 0} photo={photo} onPhoto={onPhoto} {...keeps} />;
   }
 }
 
@@ -92,10 +98,12 @@ function Site({ card }: { card: Of<"site"> }) {
   );
 }
 
-function Guess({ card }: { card: Of<"guess"> }) {
-  const [guess, setGuess] = useState<string | null>(null);
+function Guess({ card, kept, onKeep }: { card: Of<"guess"> } & Keeps) {
+  const guess = kept as string | null;
+  // already answered when they came back to it, so the words are just there
+  const [before] = useState(guess);
   const pick = (choice: string, button: HTMLElement) => {
-    setGuess(choice);
+    onKeep(choice);
     // the buttons go away, so the card takes the focus back
     button.closest<HTMLElement>("[data-current]")?.focus({ preventScroll: true });
   };
@@ -107,7 +115,7 @@ function Guess({ card }: { card: Of<"guess"> }) {
       <div className="scrim deep" />
       <div aria-live="polite">
         {guess ? (
-          <Words key="done" fresh kind={!card.answer ? `You saw ${guess.toLowerCase()}` : guess === card.answer ? "You got it" : `Not ${guess.toLowerCase()}`} {...card.done}>
+          <Words key="done" fresh={!before} kind={!card.answer ? `You saw ${guess.toLowerCase()}` : guess === card.answer ? "You got it" : `Not ${guess.toLowerCase()}`} {...card.done}>
             <p className="note">{card.done.note ?? card.note}</p>
           </Words>
         ) : (
@@ -127,12 +135,13 @@ function Guess({ card }: { card: Of<"guess"> }) {
   );
 }
 
-function Video({ card, depth, active, calm }: { card: Of<"video">; depth: number; active: boolean; calm: boolean }) {
+function Video({ card, depth, active, calm, kept, onKeep }: { card: Of<"video">; depth: number; active: boolean; calm: boolean } & Keeps) {
   const video = useRef<HTMLVideoElement>(null);
   const [wanted, setWanted] = useState(!calm);
   const [playing, setPlaying] = useState(false);
   const [seen, setSeen] = useState(false);
-  const [after, setAfter] = useState(false);
+  const after = kept === true;
+  const [before] = useState(after);
   // it starts one card early, so it is already moving when it comes into view
   const near = active && !after && (depth === 0 || depth === 1);
 
@@ -194,9 +203,9 @@ function Video({ card, depth, active, calm }: { card: Of<"video">; depth: number
         </button>
       )}
       <div aria-live="polite">
-        <Words key={String(after)} fresh={after} {...(after ? { ...card.after, kind: card.kind } : card)} />
+        <Words key={String(after)} fresh={after && !before} {...(after ? { ...card.after, kind: card.kind } : card)} />
       </div>
-      <button className="button glass film-switch" onClick={() => setAfter(!after)}>
+      <button className="button glass film-switch" onClick={() => onKeep(!after)}>
         {after ? card.after.hide : card.after.show}
       </button>
     </>
@@ -356,9 +365,14 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
   );
 }
 
-function Turn({ card, moving, photo, onPhoto }: { card: Of<"turn">; moving: boolean; photo: string | null; onPhoto: (file: File) => Promise<void> }) {
+type TurnProps = { card: Of<"turn">; here: boolean; moving: boolean } & Pick<Props, "photo" | "onPhoto"> & Keeps;
+
+function Turn({ card, here, moving, photo, onPhoto, kept, onKeep }: TurnProps) {
   const [state, setState] = useState<"idle" | "opening" | "failed">("idle");
-  const [chosen, setChosen] = useState<number | null>(null);
+  const chosen = kept as number | null;
+  /** Whether the photo makes its entrance: only when it's new, not on the way back to it. */
+  const [fresh, setFresh] = useState(false);
+  if (fresh && !here) setFresh(false);
   const said = !photo ? card : chosen === null ? card.done : card.choices![chosen];
   const asking = photo && card.choices;
 
@@ -369,7 +383,8 @@ function Turn({ card, moving, photo, onPhoto }: { card: Of<"turn">; moving: bool
     setState("opening");
     try {
       await onPhoto(file);
-      setChosen(null);
+      onKeep(null);
+      setFresh(true);
       setState("idle");
     } catch {
       setState("failed");
@@ -379,7 +394,7 @@ function Turn({ card, moving, photo, onPhoto }: { card: Of<"turn">; moving: bool
   return (
     <>
       <Pic picture={card.picture} />
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {photo && (
           <motion.div
             key={photo}
@@ -389,8 +404,8 @@ function Turn({ card, moving, photo, onPhoto }: { card: Of<"turn">; moving: bool
             transition={{ duration: 0.7, ease: [0.22, 1, 0.3, 1] }}
           >
             {card.effect === "lake" && <Lake src={photo} moving={moving} />}
-            {card.effect === "light" && <Light key={chosen} src={photo} moving={moving} />}
-            {card.effect === "near" && <Near src={photo} moving={moving} />}
+            {card.effect === "light" && <Light key={chosen} src={photo} moving={moving && fresh} />}
+            {card.effect === "near" && <Near src={photo} moving={moving && fresh} />}
           </motion.div>
         )}
       </AnimatePresence>
@@ -399,7 +414,10 @@ function Turn({ card, moving, photo, onPhoto }: { card: Of<"turn">; moving: bool
         {asking && (
           <div className="actions">
             {asking.map((c, i) => (
-              <button key={c.label} className="button glass" aria-pressed={chosen === i} onClick={() => setChosen(i)}>
+              <button key={c.label} className="button glass" aria-pressed={chosen === i} onClick={() => {
+                  setFresh(true);
+                  onKeep(i);
+                }}>
                 {c.label}
               </button>
             ))}
