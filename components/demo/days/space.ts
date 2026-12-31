@@ -54,6 +54,7 @@ const picture = {
 
 export const space: Day = {
   id: "space",
+  date: "2026-12-31",
   theme: "Space",
   line: "Five things that make you go whoa.",
   letters: "drift",

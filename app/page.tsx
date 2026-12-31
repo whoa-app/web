@@ -1,6 +1,6 @@
 import { Heart } from "lucide-react";
 import Link from "next/link";
-import { days, TODAY } from "@/components/demo/days";
+import { previews } from "@/components/demo/days";
 import { Experience } from "@/components/experience";
 import { Lit } from "@/components/lit";
 import { BigButton } from "@/components/play/big-button";
@@ -10,6 +10,7 @@ import { Moon } from "@/components/play/moon";
 import { Yours } from "@/components/play/yours";
 import { Search } from "@/components/search";
 import { SiteHeader } from "@/components/site-header";
+import { TodayIs, TodayLink } from "@/components/today-link";
 import { TryDay } from "@/components/try-day";
 import { WaitlistForm, WaitlistProvider } from "@/components/waitlist";
 
@@ -25,8 +26,6 @@ function Comparison() {
 }
 
 export default function Home() {
-  const { id, theme, cover } = days[TODAY];
-  const others = Object.values(days).filter((d) => d.id !== TODAY);
   return (
     <WaitlistProvider>
       <noscript>
@@ -34,7 +33,12 @@ export default function Home() {
       </noscript>
       <SiteHeader />
       <main>
-        <Experience today={{ href: `/${id}`, theme }} />
+        <Experience>
+          <TodayLink days={previews} className="glass" />
+          <Link href="/explore" className="glass">
+            Explore
+          </Link>
+        </Experience>
 
         <BigButton>
           <h2 className="display-lg">Press it.</h2>
@@ -43,18 +47,18 @@ export default function Home() {
 
         <Search />
 
-        <TryDay day={{ id, theme, cover }}>
+        <TryDay days={previews}>
           <h2 className="display-lg">
             <span className="font-light">Here&rsquo;s a day.</span> Go on, try it.
           </h2>
-          <p className="body mt-6">One theme, five things, the same for everyone. <span className="inline-block">Today it&rsquo;s {theme.toLowerCase()}.</span></p>
+          <p className="body mt-6">
+            One theme, five things, the same for everyone. <TodayIs days={previews} />
+          </p>
           <p className="body mt-5">
-            Or try{" "}
-            {others.map((d) => (
-              <Link key={d.id} href={`/${d.id}`} className="underline decoration-foreground/40 underline-offset-[0.2em]">
-                {d.theme}
-              </Link>
-            ))}
+            Missed one?{" "}
+            <Link href="/explore" className="underline decoration-foreground/40 underline-offset-[0.2em]">
+              Explore every day
+            </Link>
             .
           </p>
           <p className="mt-6 text-sm text-muted-foreground">This is a preview. whoa isn&rsquo;t out yet.</p>

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { EyeEngine, type EyeEvent, type EyeFrame } from "@/lib/eye-engine";
 import { eyeBus, markEyeLoaded } from "@/lib/eye-bus";
@@ -60,8 +59,8 @@ function measurePage(root: HTMLElement, canvas: HTMLCanvasElement) {
 }
 
 /** The live eye behind the whole page, and the hero it lands in. */
-/** `today` is the day to try, on its own page. */
-export function Experience({ today }: { today: { href: string; theme: string } }) {
+/** `children` are the ways on from here, at the foot of the hero. */
+export function Experience({ children }: { children: React.ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const hero = useRef<HTMLElement>(null);
   const [on, setOn] = useState<EyeEvent[]>([]);
@@ -288,9 +287,7 @@ export function Experience({ today }: { today: { href: string; theme: string } }
           </p>
           <WaitlistForm />
         </div>
-        <Link href={today.href} className="more glass">
-          Try today&rsquo;s whoa: {today.theme.toLowerCase()}
-        </Link>
+        <div className="more">{children}</div>
       </section>
     </>
   );

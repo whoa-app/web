@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DayStage } from "@/components/day-stage";
-import { days, TODAY } from "@/components/demo/days";
+import { days, previews } from "@/components/demo/days";
+import { DayTitle } from "@/components/today-link";
 import { WaitlistForm, WaitlistProvider } from "@/components/waitlist";
 
 /** What a day's own page tells search engines and shared links. */
@@ -20,18 +21,18 @@ export function dayMetadata(day: string): Metadata {
 
 /** One day at its own address. Each has a small file in app/. */
 export function DayPage({ day }: { day: string }) {
-  const { id, theme, cover } = days[day];
+  const { id, date, theme, cover } = days[day];
   return (
     <WaitlistProvider>
       <noscript>
-        <style>{".day-words{all:revert!important}.day-full{display:none!important}"}</style>
+        <style>{".day-words{all:revert!important;opacity:1!important}.day-full{display:none!important}"}</style>
       </noscript>
-      <DayStage day={{ id, theme, cover }}>
+      <DayStage day={{ id, date, theme, cover }} days={previews}>
         <Link href="/" className="-m-3 inline-block p-3 text-xl leading-none font-semibold">
           whoa
         </Link>
         <h1 className="display-lg mt-10">
-          <span className="font-light">{id === TODAY ? "Today’s whoa:" : "A day of whoa:"}</span> {theme.toLowerCase()}.
+          <DayTitle id={id} days={previews} /> {theme.toLowerCase()}.
         </h1>
         <p className="body mt-6 text-balance">One theme, five things, the same for everyone. Go on, try it.</p>
         <WaitlistForm className="mt-9" />

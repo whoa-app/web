@@ -3,8 +3,10 @@
 import { animate, AnimatePresence, motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Card, Option, Picture } from "@/components/demo/day";
+import { Dots } from "@/components/demo/dots";
 import { Lake } from "@/components/demo/lake";
 import { Light } from "@/components/demo/light";
+import { Near } from "@/components/demo/near";
 import { SIZES, srcOf, srcSetOf } from "@/components/demo/pictures";
 
 type Of<T extends Card["type"]> = Extract<Card, { type: T }>;
@@ -50,6 +52,7 @@ export function Pic({ picture, className = "", style }: { picture: Picture; clas
       height={picture.ratio[1]}
       alt={picture.alt}
       draggable={false}
+      data-aside={picture.aside}
       style={{ ...style, backgroundImage: `url(${picture.tiny})` }}
       onError={() => setTimeout(() => setTries((n) => n + 1), Math.min(500 * 2 ** tries, 8000))}
     />
@@ -99,12 +102,12 @@ function Guess({ card }: { card: Of<"guess"> }) {
   return (
     <>
       <div className="guess-view" data-reveal={card.reveal} data-out={guess ? "" : undefined}>
-        <Pic picture={card.picture} />
+        {card.reveal === "dots" ? <Dots out={guess !== null} /> : <Pic picture={card.picture} />}
       </div>
       <div className="scrim deep" />
       <div aria-live="polite">
         {guess ? (
-          <Words key="done" fresh kind={guess === card.answer ? "You got it" : `Not ${guess.toLowerCase()}`} {...card.done}>
+          <Words key="done" fresh kind={!card.answer ? `You saw ${guess.toLowerCase()}` : guess === card.answer ? "You got it" : `Not ${guess.toLowerCase()}`} {...card.done}>
             <p className="note">{card.done.note ?? card.note}</p>
           </Words>
         ) : (
@@ -164,6 +167,7 @@ function Video({ card, depth, active, calm }: { card: Of<"video">; depth: number
       <video
         ref={video}
         className="pic clip"
+        data-aside={card.picture.aside}
         data-seen={seen || undefined}
         muted
         loop
@@ -224,6 +228,8 @@ const GAP = 28;
 /** How much of the card the first picture gets: before a pick, and with either side picked. */
 const SHARE = { none: 0.5, first: 0.6, second: 0.38 };
 
+const labelEnd = (label: HTMLElement) => label.offsetTop + label.offsetHeight + 12;
+
 /** Puts the line where both halves' words clear it, whatever the screen and text size. */
 function placeLine(poll: HTMLElement) {
   const [first, second] = [...poll.querySelectorAll<HTMLElement>(".half")];
@@ -250,15 +256,17 @@ function placeLine(poll: HTMLElement) {
     poll.style.setProperty("--small", `${small}`);
     said = words(first).offsetTop + tall(first);
     under = tall(second) + parseFloat(getComputedStyle(words(second)).bottom);
-    const labelEnd = label.offsetTop + label.offsetHeight + 12;
     const least = said + GAP;
-    const most = all - under - labelEnd;
+    const most = all - under - labelEnd(label);
     line = Math.max(least, Math.min(all * SHARE[side ?? "none"], most));
-    if (beside ? said + 16 <= all && labelEnd + under <= all : least <= most) break;
+    if (beside ? said + 16 <= all && (poll.dataset.one != null ? under + 60 : labelEnd(label) + under) <= all : least <= most) break;
   }
   poll.style.setProperty("--line", `${Math.round(line)}px`);
   poll.style.setProperty("--said", `${Math.round(said)}px`);
   poll.style.setProperty("--under", `${Math.round(under)}px`);
+  // one drawing for both gets smaller when there's little room between the words
+  const room = all - under - labelEnd(label) - said;
+  poll.style.setProperty("--draw", `${Math.min(1, Math.max(0.5, room / (0.4 * poll.offsetWidth)))}`);
 }
 
 /** Counts up to `to` when `run` turns true. */
@@ -301,7 +309,7 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
       aria-label={option.bold}
       onClick={() => onVote(option.id)}
     >
-      <Pic picture={option.picture} />
+      {!card.drawing && <Pic picture={option.picture} />}
       <span className="half-shade" />
       <span className="half-scrim" />
       <span className="half-words">
@@ -334,7 +342,8 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
     </button>
   );
   return (
-    <div ref={poll} className="poll" data-side={side} role="group" aria-label={card.question}>
+    <div ref={poll} className="poll" data-side={side} data-one={card.drawing && ""} role="group" aria-label={card.question}>
+      {card.drawing && <Pic picture={card.drawing} />}
       {half(first, "first")}
       {half(second, "second")}
       <span className="seam" aria-hidden>
@@ -379,7 +388,9 @@ function Turn({ card, moving, photo, onPhoto }: { card: Of<"turn">; moving: bool
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.3, 1] }}
           >
-            {card.effect === "lake" ? <Lake src={photo} moving={moving} /> : <Light key={chosen} src={photo} moving={moving} />}
+            {card.effect === "lake" && <Lake src={photo} moving={moving} />}
+            {card.effect === "light" && <Light key={chosen} src={photo} moving={moving} />}
+            {card.effect === "near" && <Near src={photo} moving={moving} />}
           </motion.div>
         )}
       </AnimatePresence>

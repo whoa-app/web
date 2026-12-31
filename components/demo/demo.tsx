@@ -10,14 +10,16 @@ import { Opening } from "@/components/demo/opening";
 import { openPhoto } from "@/components/demo/photo";
 import { loadPicture } from "@/components/demo/pictures";
 import { Progress } from "@/components/demo/progress";
+import { Squares } from "@/components/demo/squares";
 import { SwipeCard, type Leave } from "@/components/demo/swipe-card";
 import type { Card, Swipe } from "@/components/demo/day";
-import { days, TODAY } from "@/components/demo/days";
+import { days } from "@/components/demo/days";
 import { eyeBus } from "@/lib/eye-bus";
+import { current, localDate } from "@/lib/today";
 import "./demo.css";
 
 /** What comes before the five. A new kind is a component here and a name in `day.ts`. */
-const OPENINGS = { lift: Fact, hello: Hello };
+const OPENINGS = { lift: Fact, hello: Hello, squares: Squares };
 
 const picturesOf = (card: Card) => {
   if (card.type === "poll") return card.options.map((o) => o.picture);
@@ -39,7 +41,12 @@ export function Demo({ day: id, active, onClose }: Props) {
   const day = days[id];
   const { cards } = day;
   const First = day.opening && OPENINGS[day.opening];
-  const five = id === TODAY ? "Today’s five" : "See the five";
+  // decided once, so midnight doesn't change the words while someone is in here
+  const [label] = useState(() => {
+    const now = current(Object.values(days), localDate());
+    return now.day.id !== id ? "Another day" : now.today ? "Today" : "The latest";
+  });
+  const five = label === "Today" ? "Today’s five" : "See the five";
   const calm = useReducedMotion() ?? false;
   const [swipes, setSwipes] = useState<Swipe[]>([]);
   const [vote, setVote] = useState<string | null>(null);
@@ -193,7 +200,7 @@ export function Demo({ day: id, active, onClose }: Props) {
         </motion.div>
 
         <AnimatePresence>
-          {stage === "theme" && begun && <Opening key="theme" day={day} label={id === TODAY ? "Today" : "Another day"} calm={calm} onDone={() => setStage(First ? "fact" : "cards")} />}
+          {stage === "theme" && begun && <Opening key="theme" day={day} label={label} calm={calm} onDone={() => setStage(First ? "fact" : "cards")} />}
           {stage === "fact" && First && <First key="fact" active={active} calm={calm} next={five} onDone={() => setStage("cards")} />}
         </AnimatePresence>
 

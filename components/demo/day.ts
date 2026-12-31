@@ -11,20 +11,24 @@ export type Picture = {
   focus: string;
   /** A tiny version, shown until the real one arrives. */
   tiny: string;
+  /** Has to be seen whole, so on a phone on its side it stands beside the words. "high" also moves it up on a short phone. */
+  aside?: boolean | "high";
 };
 
 type Titled = { kind: string; light: string; bold: string; detail?: string };
 
 /**
  * `reveal` is how a guess is answered: `zoom` starts close in and pulls back, `colour` starts in black and white.
+ * `dots` is drawn live, and the picture is only for the end. A guess with no `answer` has no right one.
+ * `drawing` is one picture across both sides of a poll.
  * `effect` is what happens to a photo someone adds. `choices` are asked about it afterwards, each with its own answer.
  */
 export type Card =
   | (Titled & { type: "site"; picture: Picture; url: string; action: string; note: string })
-  | (Titled & { type: "guess"; picture: Picture; reveal: "zoom" | "colour"; choices: string[]; answer: string; done: Done & { note?: string }; note: string })
+  | (Titled & { type: "guess"; picture: Picture; reveal: "zoom" | "colour" | "dots"; choices: string[]; answer?: string; done: Done & { note?: string }; note: string })
   | (Titled & { type: "video"; picture: Picture; video: { mp4: string; webm: string }; after: Done & { picture: Picture; show: string; hide: string } })
-  | { type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string }
-  | (Titled & { type: "turn"; picture: Picture; effect: "lake" | "light"; done: Done; choices?: (Done & { label: string })[] });
+  | { type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string; drawing?: Picture }
+  | (Titled & { type: "turn"; picture: Picture; effect: "lake" | "light" | "near"; done: Done; choices?: (Done & { label: string })[] });
 
 /** What the words turn into. */
 type Done = { light: string; bold: string; detail?: string };
@@ -35,12 +39,14 @@ export type Option = { id: string; lead?: string; bold: string; share: number; f
 export type Day = {
   /** Also its address: whoa.social/<id>. */
   id: string;
+  /** When it opens, at midnight wherever the visitor is: "2027-01-01". */
+  date: string;
   theme: string;
   line: string;
   /** How the theme's letters arrive. */
   letters: "rise" | "drift";
   /** Something to do before the five. Each is a component, listed in `demo.tsx`. */
-  opening?: "lift" | "hello";
+  opening?: "lift" | "hello" | "squares";
   /** Shown on the homepage before it's opened. */
   cover: string;
   /** For search and shared links. `image` is 1200 by 630. */

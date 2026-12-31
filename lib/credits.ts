@@ -30,6 +30,9 @@ export const CREDITS: Credit[] = [
   { title: "Buzz Aldrin on the Moon, Apollo 11", by: "NASA, Neil Armstrong", url: "https://images.nasa.gov/details/AS11-40-5903", licence: "Public domain", note: "cropped, with more black sky" },
   { title: "Moonrise over New Orleans", by: "NASA/Michael DeMocker", url: "https://images.nasa.gov/details/MAF_20210525_NOLAMoonrise1", licence: "Public domain", note: "cropped" },
   { title: "Neptune from Voyager 2", by: "NASA/JPL", url: "https://images.nasa.gov/details/PIA01492", licence: "Public domain", note: "cut out, with its colour made paler" },
+  { title: "Fresh strawberries", by: "Efrem Efre", url: "https://www.pexels.com/photo/32417530/", licence: "Pexels licence", note: "cropped, then tinted until no part of it had more red than green or blue" },
+  { title: "Rabbit and duck, Fliegende Blätter, 1892", url: "https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png", licence: "Public domain", note: "cleaned up, and placed on cream paper" },
+  { title: "The Moon between two fingers", by: "Rafael Alexandrino de Mattos", url: "https://www.pexels.com/photo/13565996/", licence: "Pexels licence", note: "cropped" },
 ];
 
 /** Where each claim on the page was checked. */
@@ -68,4 +71,10 @@ export const SOURCES: { claim: string; from: { name: string; url: string }[] }[]
   { claim: "In orbit, the Sun rises 16 times a day", from: [{ name: "NASA", url: "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" }] },
   { claim: "The first footpaths on the Moon can be seen from orbit", from: [{ name: "NASA", url: "https://science.nasa.gov/resource/apollo-11-landing-site/" }] },
   { claim: "Sunlight is about 8 minutes old, and light from the next nearest star over four years", from: [{ name: "NASA", url: "https://science.nasa.gov/sun/facts/" }, { name: "NASA", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" }] },
+  { claim: "A square in the light and a square in the shadow can be exactly the same grey, because the brain allows for the shadow", from: [{ name: "Michael Bach, after Edward Adelson, 1995", url: "https://michaelbach.de/ot/lum-adelsonCheckShadow/" }] },
+  { claim: "Strawberries can look red with no red in the picture", from: [{ name: "Michael Bach, after Akiyoshi Kitaoka", url: "https://michaelbach.de/ot/col-strawbsNotRed/" }] },
+  { claim: "Only a few of the 12 dots can be seen at once, and lines seem to fill the gaps", from: [{ name: "Ninio and Stevens, Perception, 2000", url: "https://europepmc.org/article/MED/11220212" }, { name: "Michael Bach", url: "https://michaelbach.de/ot/lum-NinioDots/" }] },
+  { claim: "Dots that each move in a straight line can look like a rolling wheel", from: [{ name: "Arthur Shapiro and Alex Rose-Henig, 2013", url: "https://illusionoftheyear.com/2013/05/tusi-or-not-tusi/" }, { name: "Michael Bach", url: "https://michaelbach.de/ot/mot-Tusi/" }] },
+  { claim: "At Easter the top answer was a bunny, and in October most people saw a bird", from: [{ name: "Brugger and Brugger, Perceptual and Motor Skills, 1993", url: "https://europepmc.org/abstract/MED/8483671" }] },
+  { claim: "The brain judges size from distance", from: [{ name: "Michael Bach", url: "https://michaelbach.de/ot/sze-sizeConstancy/" }] },
 ];

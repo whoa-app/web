@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "cn";
 
 /** Shows between the two forms, when neither is on screen. */
 export function SiteHeader() {
@@ -32,9 +34,14 @@ export function SiteHeader() {
       <a href="#top" className="-m-3 p-3 text-xl leading-none font-semibold">
         whoa
       </a>
-      <Button variant="glass" size="xl" className="h-11" onClick={join}>
-        Join the waitlist
-      </Button>
+      <div className="site-nav">
+        <Link href="/explore" className={cn(buttonVariants({ variant: "glass", size: "xl", className: "h-11" }))}>
+          Explore
+        </Link>
+        <Button variant="cream" size="xl" className="h-11" onClick={join}>
+          Join the waitlist
+        </Button>
+      </div>
     </header>
   );
 }
