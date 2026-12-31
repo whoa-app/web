@@ -1,4 +1,4 @@
-export type Licence = "CC0" | "Public domain" | "Pexels licence" | "CC BY-SA 3.0" | "CC BY-SA 4.0";
+export type Licence = "CC0" | "Public domain" | "Pexels licence" | "CC BY-SA 2.0" | "CC BY-SA 3.0" | "CC BY-SA 4.0";
 /** `by` is left out where the source didn't give a name. */
 export type Credit = { title: string; by?: string; url: string; licence: Licence; note: string };
 
@@ -34,7 +34,7 @@ export const CREDITS: Credit[] = [
   { title: "Sant’Ignazio painted dome, accurate perspective", by: "Amchupa", url: "https://commons.wikimedia.org/wiki/File:Sant_Ignazio_painted_dome_accurate_perspective.jpg", licence: "CC BY-SA 4.0", note: "cropped, and faded to black at the bottom. The changed version is shared under the same licence" },
   { title: "Sant’Ignazio painted dome, ‘wrong’ perspective", by: "Amchupa", url: "https://commons.wikimedia.org/wiki/File:Sant_Ignazio_painted_dome_'wrong'_perspective.jpg", licence: "CC BY-SA 4.0", note: "cropped, and faded to black at the bottom. The changed version is shared under the same licence" },
   { title: "Leaning Tower of Pisa, 2023", by: "Julian Lupyan", url: "https://commons.wikimedia.org/wiki/File:Leaning_Tower_of_Pisa,_2023.jpg", licence: "CC0", note: "cropped, and shown twice" },
-  { title: "Srinagar-Leh Highway at Magnetic Hill, Ladakh", by: "Yuvraj Anand", url: "https://commons.wikimedia.org/wiki/File:Srinagar-Leh_Highway_at_Magnetic_Hill,_Ladakh.jpg", licence: "CC BY-SA 4.0", note: "cropped, and faded to black at the bottom. The changed version is shared under the same licence" },
+  { title: "Magnetic Hill", by: "Ashwin Kumar", url: "https://www.flickr.com/photos/ashwinkumar/28527481601/", licence: "CC BY-SA 2.0", note: "cropped, darkened and warmed a little, faded to black at the bottom, and the number plate blurred. The changed version is shared under the same licence" },
   { title: "The Moon between two fingers", by: "Rafael Alexandrino de Mattos", url: "https://www.pexels.com/photo/13565996/", licence: "Pexels licence", note: "cropped" },
 ];
 
