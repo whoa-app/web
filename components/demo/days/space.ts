@@ -75,6 +75,15 @@ export const space: Day = {
       url: "https://www.joshworth.com/dev/pixelspace/pixelspace_solarsystem.html",
       action: "Open the map",
       note: "Map by Josh Worth. Photo: Earthset, NASA, Artemis II",
+      why: {
+        ask: "Why is it so empty?",
+        lines: [
+          "On this map, the Moon is one dot on your screen. Everything else is sized to match: Earth is about four dots wide, and the Sun about 400.",
+          "The gaps are to scale too. Earth is about 43,000 dots from the Sun. That’s why you scroll and scroll, and almost nothing goes by.",
+          "It isn’t a slow page. That’s what’s really out there.",
+          "Nearly all of the solar system is nothing at all. The planets are the rare bit.",
+        ],
+      },
       picture: picture.earthset,
     },
     {
@@ -88,10 +97,19 @@ export const space: Day = {
       done: {
         light: "On Mars, it’s",
         bold: "blue.",
-        detail: "Our sky is blue and our sunsets are red. Mars is the other way round. Its fine dust lets blue light through best.",
+        detail: "On Earth it’s the other way round: a blue sky and a red sunset.",
         note: "NASA’s Spirit rover, 2005. Approximate true colour",
       },
       note: "A real photo from Mars, in black and white for now",
+      why: {
+        ask: "Why blue, on Mars?",
+        lines: [
+          "Sunlight looks white, but it’s all the colours mixed together. What you see depends on what the light meets on its way.",
+          "On Earth, air scatters blue light all over the sky. At sunset the light crosses so much air that most of the blue is gone, and the reds are left.",
+          "Mars has very little air, but lots of fine dust. It’s just the right size to keep blue light heading almost straight on, while the other colours spread out across the sky.",
+          "So the colours swap: a butterscotch sky, with blue gathered round the setting Sun.",
+        ],
+      },
       picture: picture.mars,
     },
     {
@@ -100,13 +118,22 @@ export const space: Day = {
       light: "A hammer and a feather.",
       bold: "Which lands first?",
       detail: "Dropped on the Moon, 2 August 1971. At full speed, then slowed down.",
+      why: {
+        ask: "Shouldn’t the hammer win?",
+        lines: [
+          "On Earth, a feather drifts down because air pushes back on it, not because it’s light. The Moon has next to no air to get in the way.",
+          "Gravity does pull harder on the hammer. But the hammer is also harder to get moving, just as a full shopping trolley is harder to push than an empty one.",
+          "Those two cancel out exactly. So everything speeds up at the same rate.",
+          "With no air, a beach ball would fall as fast as an airliner.",
+        ],
+      },
       picture: picture.drop,
       video: { mp4: "/space/drop.mp4", webm: "/space/drop.webm" },
       after: {
         light: "They land",
         bold: "together.",
-        detail: "The Moon has no air to slow a feather down. So it falls as fast as a hammer.",
-        show: "See why",
+        detail: "With no air in the way, heavy and light fall at the same speed.",
+        show: "See the answer",
         hide: "Watch it again",
         picture: picture.apollo15,
       },
@@ -116,8 +143,8 @@ export const space: Day = {
       kind: "A poll",
       question: "One day in space. Which one?",
       options: [
-        { id: "float", lead: "Float", bold: "above Earth", share: 54, fact: "Up here, the Sun rises 16 times a day.", picture: picture.float, dark: true },
-        { id: "walk", lead: "or walk", bold: "on the Moon", share: 46, fact: "The first footpaths are still there. You can see them from orbit.", picture: picture.walk },
+        { id: "float", lead: "Float", bold: "above Earth", share: 54, fact: "You’d see the Sun rise 16 times a day. The space station goes right round the Earth about every 90 minutes.", picture: picture.float, dark: true },
+        { id: "walk", lead: "or walk", bold: "on the Moon", share: 46, fact: "The first footpaths are still there, and you can see them from orbit. There’s no wind or rain to wipe them away.", picture: picture.walk },
       ],
       measure: "Example result, not real votes.",
     },
@@ -130,9 +157,32 @@ export const space: Day = {
       detail: "Day or night. Clouds count.",
       done: { light: "You photographed", bold: "the past.", detail: "All light takes time to get here. What’s in your sky?" },
       choices: [
-        { label: "Daylight", light: "That light is", bold: "8 minutes old.", detail: "It left the Sun about 8 minutes before you took the photo." },
-        { label: "The Moon", light: "That light is", bold: "a second old.", detail: "It took 1.3 seconds to reach you. Before that, 8 minutes from the Sun to the Moon." },
-        { label: "A star", light: "That light is", bold: "years old.", detail: "Over four years, from the nearest star after the Sun. From most, far longer." },
+        { label: "Daylight", light: "That light is", bold: "8 minutes old.", detail: "It left the Sun about 8 minutes before you took the photo.", why: {
+            ask: "How can you photograph the past?",
+            lines: [
+              "Light is fast, but it isn’t instant. The Sun is 150 million kilometres away, so its light takes about 8 minutes to get here.",
+              "You only see a thing when its light reaches you. So you never see the Sun as it is now, only as it was 8 minutes ago.",
+              "If the Sun went out this second, we’d still have 8 more minutes of daylight.",
+            ],
+          } },
+        { label: "The Moon", light: "That light is", bold: "a second old.", detail: "It took 1.3 seconds to reach you. Before that, 8 minutes from the Sun to the Moon.", why: {
+            ask: "How old is moonlight?",
+            lines: [
+              "The Moon makes no light of its own. What you see is sunlight bouncing off it.",
+              "That light took about 8 minutes to get from the Sun to the Moon, then 1.3 seconds more to reach you.",
+              "So you see the Moon as it was just over a second ago.",
+              "If someone up there waved, you’d see it 1.3 seconds late.",
+            ],
+          } },
+        { label: "A star", light: "That light is", bold: "years old.", detail: "Over four years, from the nearest star after the Sun. From most, far longer.", why: {
+            ask: "How can starlight be that old?",
+            lines: [
+              "Stars are suns, but much further away. Light from even the nearest one after our Sun takes over four years to get here.",
+              "The other stars you can see are further still. For some, it takes thousands of years.",
+              "You see each one as it was when its light set out.",
+              "Every star is showing you a different year.",
+            ],
+          } },
       ],
       picture: picture.moonrise,
     },

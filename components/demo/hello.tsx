@@ -3,6 +3,8 @@
 import { animate, motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Words } from "@/components/demo/card-body";
+import type { Why } from "@/components/demo/day";
+import { Explained, WhyButton } from "@/components/demo/why";
 
 /** Minutes for light to reach Voyager 1, from JPL Horizons. It wavers as the Earth goes round the Sun. */
 const LIGHT_MINUTES: [string, number][] = [
@@ -77,6 +79,16 @@ function clock(p: number) {
   return `${hours} ${hours === 1 ? "hour" : "hours"}`;
 }
 
+const WHY: Why = {
+  ask: "Why does a hello take a whole day?",
+  lines: [
+    "Voyager 1 left Earth in 1977 and has been flying away ever since. It’s now about 26 billion kilometres (16 billion miles) away.",
+    "Your hello would travel at the speed of light, about 300,000 kilometres every second. Nothing can go faster.",
+    "At that speed, it would pass the Moon in just over a second, and go as far as the Sun in 8 minutes. Voyager 1 would still be a day away.",
+    "The fastest thing there is needs a whole day to get there. And another to come back.",
+  ],
+};
+
 type Props = { active: boolean; calm: boolean; next: string; onDone: () => void };
 
 /** Opens the day, before its cards: a hello leaves for Voyager 1, at the speed of light. Nothing is really sent. */
@@ -133,51 +145,56 @@ export function Hello({ active, calm, next, onDone }: Props) {
       animate={{ opacity: 1, transition: { duration: calm ? 0.2 : 0.5 } }}
       exit={{ opacity: 0, transition: { duration: 0.35, delay: calm ? 0 : 0.35 } }}
     >
-      <Stars p={p} moving={active && !calm} flying={flying} />
-      <Passing p={p} at={0} speed={52} className="hello-earth" src="/play/earth.webp" />
-      <Passing p={p} at={beside(PASS.moon)} speed={62} className="hello-moon" src="/play/moon.webp" />
-      <Passing p={p} at={beside(PASS.sun)} speed={62} className="hello-sun" />
-      <Passing p={p} at={beside(PASS.neptune)} speed={62} className="hello-neptune" src="/space/neptune.webp" />
-      <Voyager p={p} />
-      <div className="hello-scrim" />
-      <div className="hello-pill" aria-hidden>
-        <motion.i initial={false} animate={step === "ready" ? { opacity: 0, scale: calm ? 1 : 0.6 } : { opacity: 1, scale: 1 }} transition={calm ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 20 }}>
-          hello
-        </motion.i>
-        <span ref={time} style={{ opacity: flying ? 1 : 0 }}>
-          0.0 seconds
-        </span>
-      </div>
-      <div aria-live="polite">
-        {step === "done" ? (
-          <Words
-            key="done"
-            fresh
-            kind="First, a whoa fact"
-            light="It gets there"
-            bold={`${times.there}.`}
-            detail={`Voyager 1 is more than a light-day away. Even an instant reply couldn’t reach you before ${times.back}.`}
-          >
-            <button ref={start} className="button solid" onClick={onDone}>
-              {next}
-            </button>
-            <p className="note">Just imagined. Nothing was really sent.</p>
-          </Words>
-        ) : (
-          <Words key={step} fresh={step !== "ready"} kind="First, a whoa fact" {...WORDS[step]}>
-            {step === "ready" && (
-              <button className="button solid" data-start onClick={send}>
-                Say hello
-              </button>
-            )}
-          </Words>
+      <Explained here={active} calm={calm}>
+        <Stars p={p} moving={active && !calm} flying={flying} />
+        <Passing p={p} at={0} speed={52} className="hello-earth" src="/play/earth.webp" />
+        <Passing p={p} at={beside(PASS.moon)} speed={62} className="hello-moon" src="/play/moon.webp" />
+        <Passing p={p} at={beside(PASS.sun)} speed={62} className="hello-sun" />
+        <Passing p={p} at={beside(PASS.neptune)} speed={62} className="hello-neptune" src="/space/neptune.webp" />
+        <Voyager p={p} />
+        <div className="hello-scrim" />
+        <div className="hello-pill" aria-hidden>
+          <motion.i initial={false} animate={step === "ready" ? { opacity: 0, scale: calm ? 1 : 0.6 } : { opacity: 1, scale: 1 }} transition={calm ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 20 }}>
+            hello
+          </motion.i>
+          <span ref={time} style={{ opacity: flying ? 1 : 0 }}>
+            0.0 seconds
+          </span>
+        </div>
+        <div aria-live="polite">
+          {step === "done" ? (
+            <Words
+              key="done"
+              fresh
+              kind="First, a whoa fact"
+              light="It gets there"
+              bold={`${times.there}.`}
+              detail={`Voyager 1 is more than a light-day away. Even an instant reply couldn’t reach you before ${times.back}.`}
+            >
+              <div className="actions">
+                <button ref={start} className="button solid" onClick={onDone}>
+                  {next}
+                </button>
+                <WhyButton why={WHY} className="button glass" />
+              </div>
+              <p className="note">Just imagined. Nothing was really sent.</p>
+            </Words>
+          ) : (
+            <Words key={step} fresh={step !== "ready"} kind="First, a whoa fact" {...WORDS[step]}>
+              {step === "ready" && (
+                <button className="button solid" data-start onClick={send}>
+                  Say hello
+                </button>
+              )}
+            </Words>
+          )}
+        </div>
+        {step !== "done" && (
+          <button className="skip" onClick={onDone}>
+            Skip
+          </button>
         )}
-      </div>
-      {step !== "done" && (
-        <button className="skip" onClick={onDone}>
-          Skip
-        </button>
-      )}
+      </Explained>
     </motion.div>
   );
 }
