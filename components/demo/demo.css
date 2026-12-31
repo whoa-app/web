@@ -318,6 +318,131 @@
     font-style: normal;
   }
 
+  /* ---- why it happens: the whole card, for reading ---- */
+
+  .explained {
+    position: absolute;
+    inset: 0;
+  }
+  .explained :is(.words, .film-switch, .half-words, .seam, .poll-why, .hello-pill, .skip) {
+    transition: opacity 0.2s linear;
+  }
+  .explained[data-open] :is(.words, .film-switch, .half-words, .seam, .poll-why, .hello-pill, .skip) {
+    opacity: 0;
+  }
+  .why {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    overflow-y: auto;
+    padding: calc(var(--top) + 2.75rem) var(--edge) var(--bottom);
+    background: rgb(5 4 4 / 0.93);
+    outline: none;
+    touch-action: pan-y pinch-zoom;
+  }
+  .why-words {
+    width: 100%;
+    max-width: 25rem;
+    margin-top: auto;
+  }
+  .why-words > * {
+    animation: fresh 0.55s var(--ease-out) both;
+  }
+  .why-words > :nth-child(n + 3) {
+    animation-delay: 0.07s;
+  }
+  .why-words > :nth-child(n + 4) {
+    animation-delay: 0.14s;
+  }
+  .why-ask {
+    font-size: clamp(1.625rem, 7.6cqw, 2.125rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .why-words p {
+    margin-top: 0.8125rem;
+    font-size: 1.0625rem;
+    line-height: 1.42;
+    color: rgb(246 241 234 / 0.88);
+    text-wrap: pretty;
+  }
+  .why-words p:last-of-type {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.28;
+    color: var(--white);
+    text-wrap: balance;
+  }
+  /* the smallest phones: less air, the same text */
+  @container demo (max-height: 600px) and (max-width: 539px) {
+    .why {
+      padding-top: calc(var(--top) + 2.25rem);
+    }
+    .why-ask {
+      font-size: 1.4375rem;
+    }
+    .why-words p {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      line-height: 1.33;
+    }
+    .why-words p:last-of-type {
+      font-size: 1.0625rem;
+    }
+    .why-words .button {
+      min-height: 2.75rem;
+      margin-top: 0.625rem;
+      padding-block: 0.5rem 0.625rem;
+    }
+  }
+  /* the narrowest phones: two buttons still share a line */
+  @container demo (max-width: 350px) {
+    .actions .button {
+      padding-inline: 1rem;
+    }
+    .actions {
+      column-gap: 0.375rem;
+    }
+    .poll-why.poll-why {
+      padding-inline: 0.75rem;
+      font-size: 0.875rem;
+    }
+  }
+  /* on its side: the question on the left, the answer on the right */
+  @container demo (max-height: 496px) and (min-width: 540px) {
+    .why {
+      padding-top: calc(var(--top) + 3rem);
+    }
+    .why-words {
+      display: grid;
+      grid-template-columns: 1fr 1.9fr;
+      column-gap: 2.5rem;
+      max-width: none;
+      margin-block: auto 0;
+    }
+    .why-words > * {
+      grid-column: 2;
+    }
+    .why-words > .why-ask {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+    }
+    .why-words > .actions {
+      grid-column: 1;
+      grid-row: 3 / span 3;
+      align-self: start;
+    }
+    .why-words p {
+      margin-top: 0.625rem;
+    }
+    .why-words p:first-of-type {
+      margin-top: 0;
+    }
+  }
+
   /* ---- video ---- */
 
   .cover {
@@ -341,7 +466,12 @@
     position: absolute;
     left: var(--edge);
     bottom: var(--bottom);
+  }
+  .film-switch .button {
     margin: 0;
+  }
+  .film-switch [data-why] {
+    animation: fresh 0.6s var(--ease-out) 0.5s both;
   }
   .words:has(~ .film-switch),
   div:has(~ .film-switch) > .words {
@@ -659,6 +789,26 @@
     text-shadow: 0 0 0.5rem rgb(3 3 3 / 0.9);
   }
 
+  .poll-why {
+    position: absolute;
+    top: 0;
+    right: var(--edge);
+    min-height: 2.25rem;
+    margin: 0.125rem 0 0;
+    padding: 0.25rem 1rem 0.375rem;
+    font-size: 0.9375rem;
+    transform: translateY(calc(100cqh - var(--under) - 2.4rem));
+    animation: fresh-in 0.4s linear 0.6s both;
+  }
+  .poll-why:active {
+    transform: translateY(calc(100cqh - var(--under) - 2.4rem)) scale(0.97);
+  }
+  .poll-why::after {
+    content: "";
+    position: absolute;
+    inset: -0.3125rem;
+  }
+
   /* one drawing for both, in the room between the words */
   .poll[data-one] > .pic {
     --middle: calc((var(--said) + 100cqh - var(--under) - 2.4rem) / 2);
@@ -760,6 +910,12 @@
     }
     .poll[data-one] .seam {
       transform: none;
+    }
+    .poll-why:nth-of-type(n) {
+      top: auto;
+      right: 50%;
+      bottom: calc(var(--bottom) + 2.25rem);
+      transform: translateX(50%);
     }
     .poll[data-one] .seam span {
       top: auto;
@@ -1259,6 +1415,9 @@
       transition-delay: 0s !important;
     }
     .words[data-fresh],
+    .why-words > *,
+    .film-switch [data-why],
+    .poll-why,
     .fact-lift i {
       animation: none !important;
     }
@@ -1296,6 +1455,12 @@
   from {
     opacity: 0;
     transform: translateY(10px);
+  }
+}
+
+@keyframes fresh-in {
+  from {
+    opacity: 0;
   }
 }
 

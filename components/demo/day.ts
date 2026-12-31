@@ -19,7 +19,10 @@ export type Picture = {
   aside?: boolean | "high";
 };
 
-type Titled = { kind: string; light: string; bold: string; detail?: string };
+/** Why it happens: what it seemed and what it is, then the cause. The last line is set larger, so it's the one worth remembering. */
+export type Why = { ask: string; lines: string[] };
+
+type Titled = { kind: string; light: string; bold: string; detail?: string; why?: Why };
 
 /**
  * `reveal` is how a guess is answered: `zoom` starts close in and pulls back, `colour` starts in black and white.
@@ -29,13 +32,13 @@ type Titled = { kind: string; light: string; bold: string; detail?: string };
  * `effect` is what happens to a photo someone adds. `choices` are asked about it afterwards, each with its own answer.
  */
 export type Card =
-  | (Titled & { type: "site"; picture: Picture; url: string; action: string; note: string; /** keep the top of the picture bright */ clear?: boolean })
+  | (Titled & { type: "site"; picture: Picture; url: string; action: string; note: string })
   | (Titled & { type: "guess"; picture: Picture; reveal: "zoom" | "colour" | "dots" | "plain"; choices: string[]; answer?: string; done: Done & { note?: string }; note: string })
   | (Titled & { type: "video"; picture: Picture; video: { mp4: string; webm: string }; after: Done & { picture: Picture } & Switch })
   | (Titled & { type: "look"; picture: Picture; after: Done & { picture: Picture } & Switch })
   | (Titled & { type: "pair"; picture: Picture; after: Done & Switch })
-  | { type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string; drawing?: Picture }
-  | (Titled & { type: "turn"; picture: Picture; effect: "lake" | "light" | "near"; done: Done; choices?: (Done & { label: string })[] });
+  | { type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string; drawing?: Picture; why?: Why }
+  | (Titled & { type: "turn"; picture: Picture; effect: "lake" | "light" | "near"; done: Done; choices?: (Done & { label: string; why?: Why })[] });
 
 /** The button that turns a card over, and back. */
 type Switch = { show: string; hide: string };

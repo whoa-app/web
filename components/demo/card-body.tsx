@@ -7,6 +7,7 @@ import { Dots } from "@/components/demo/dots";
 import { Lake } from "@/components/demo/lake";
 import { Light } from "@/components/demo/light";
 import { Near } from "@/components/demo/near";
+import { Explained, WhyButton } from "@/components/demo/why";
 import { SIZES, srcOf, srcSetOf } from "@/components/demo/pictures";
 
 type Of<T extends Card["type"]> = Extract<Card, { type: T }>;
@@ -28,7 +29,18 @@ type Props = {
 
 type Keeps = Pick<Props, "kept" | "onKeep">;
 
-export function CardBody({ card, depth, active, calm, vote, onVote, photo, onPhoto, kept, onKeep }: Props) {
+export function CardBody(props: Props) {
+  const { card, depth, calm, kept, onKeep } = props;
+  // these two keep nothing of their own, and this stops the card from leaning while someone reads
+  const keepsNothing = card.type === "site" || card.type === "poll";
+  return (
+    <Explained here={depth === 0} calm={calm} onOpen={() => keepsNothing && kept === null && onKeep(true)}>
+      <Body {...props} />
+    </Explained>
+  );
+}
+
+function Body({ card, depth, active, calm, vote, onVote, photo, onPhoto, kept, onKeep }: Props) {
   const keeps = { kept, onKeep };
   switch (card.type) {
     case "site":
@@ -89,13 +101,16 @@ function Site({ card }: { card: Of<"site"> }) {
   return (
     <>
       <Pic picture={card.picture} />
-      <div className={card.clear ? "scrim clear" : "scrim deep"} />
+      <div className="scrim deep" />
       <Words {...card}>
-        <a className="button glass" href={card.url} target="_blank" rel="noopener noreferrer" draggable={false}>
-          {card.action}
-          <Arrow />
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+        <div className="actions">
+          <a className="button glass" href={card.url} target="_blank" rel="noopener noreferrer" draggable={false}>
+            {card.action}
+            <Arrow />
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <WhyButton why={card.why} />
+        </div>
         <p className="note">{card.note}</p>
       </Words>
     </>
@@ -120,6 +135,7 @@ function Guess({ card, kept, onKeep }: { card: Of<"guess"> } & Keeps) {
       <div aria-live="polite">
         {guess ? (
           <Words key="done" fresh={!before} kind={!card.answer ? `You saw ${guess.toLowerCase()}` : guess === card.answer ? "You got it" : `Not ${guess.toLowerCase()}`} {...card.done}>
+            <WhyButton why={card.why} />
             <p className="note">{card.done.note ?? card.note}</p>
           </Words>
         ) : (
@@ -218,9 +234,12 @@ function Turned({ card, after, before, onTurn }: { card: Of<"video" | "look" | "
       <div aria-live="polite">
         <Words key={String(after)} fresh={after && !before} {...(after ? { ...card.after, kind: card.kind } : card)} />
       </div>
-      <button className="button glass film-switch" onClick={onTurn}>
-        {after ? card.after.hide : card.after.show}
-      </button>
+      <div className="actions film-switch">
+        <button className="button glass" onClick={onTurn}>
+          {after ? card.after.hide : card.after.show}
+        </button>
+        {after && <WhyButton why={card.why} />}
+      </div>
     </>
   );
 }
@@ -404,6 +423,7 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
       <span className="seam" aria-hidden>
         <span>{side ? card.measure : "Tap one"}</span>
       </span>
+      {side && <WhyButton why={card.why} className="button solid poll-why" />}
       <span className="sr-only" aria-live="polite">
         {side && `${card.options.map((o) => `${o.bold}, ${o.share}%. ${o.fact}`).join(" ")} ${card.measure}`}
       </span>
@@ -421,6 +441,7 @@ function Turn({ card, here, moving, photo, onPhoto, kept, onKeep }: TurnProps) {
   if (fresh && !here) setFresh(false);
   const said = !photo ? card : chosen === null ? card.done : card.choices![chosen];
   const asking = photo && card.choices;
+  const why = !photo ? undefined : chosen === null ? card.why : card.choices?.[chosen].why;
 
   const choose = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -469,6 +490,7 @@ function Turn({ card, here, moving, photo, onPhoto, kept, onKeep }: TurnProps) {
             ))}
           </div>
         )}
+        {asking && <WhyButton why={why} />}
         <div className="actions" data-quiet={asking ? "" : undefined}>
           {!photo && (
             <label className="button solid touch-only">
@@ -480,6 +502,7 @@ function Turn({ card, here, moving, photo, onPhoto, kept, onKeep }: TurnProps) {
             {photo ? "Choose another" : "Choose a photo"}
             <input type="file" accept="image/*" onChange={choose} />
           </label>
+          {!asking && <WhyButton why={why} />}
         </div>
         <p className="note" role="status">
           {state === "opening"

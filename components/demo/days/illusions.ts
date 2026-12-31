@@ -1,13 +1,13 @@
 import type { Day, Picture } from "@/components/demo/day";
 
 const picture = {
-  strawberries: {
-    src: "/illusions/strawberries",
+  tube: {
+    src: "/illusions/tube",
     ratio: [900, 1600],
-    alt: "A white bowl of strawberries, tinted a strong blue-green",
-    focus: "50% 22%",
+    alt: "A round orange tube in front of a mirror. In the mirror, it’s square",
+    focus: "50% 24%",
     aside: true,
-    tiny: "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACwBQCdASogADkAPu1orE+ppaQtsBgIAbAdiWQAzIf/AtDW/P7ZjtWU6IwTDYZeq2UZ+OQg3AAA/u00XB7DQiAWuCAgL6S2gYh3W0MLazwPHf+LehWH7FiVfXgjPQeaTyOvFxIX6gE4FHhD8d30JNgA8KPt6VtwRb1estPF/Wz7xqqSnRWjGfeC48yEADiRfRAlya4WIq6+9cynwmbn3+C9/7pcfGNZyKCD8PdBAfkLjw4X+OUawl4/SY9LdLuttNxKZC654QlZJu/haMi7MAAA",
+    tiny: "data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAACwBgCdASogADkAPsFYoUsnpaMhsBv4APAYCWIA0KmgNsBdnIDhoyYl3vNTfK+iMQhwsOHDy4ua7JA2xoJQAAD+94JpLsIbNqfJXpafuQO8aP8GyJmDKPR2trQtPRkUZeBOZhiZCJ9vxH6IRpXyoJpEavrRs0v55Loz0dQdHfEpZhsY8g16Mul5FoDwiOANWLaz5aafYvacAs7pK9zZQKr9AxnWOEWIhVfsJGNfl7Ii/BR0BZ+G+mAvIifrDmCTOe9YGrPAVl5ILEi177CYf5LvRODOO7LnVMbfAkGAeYFR0+Uc+IAAAA==",
   },
   dots: {
     src: "/illusions/dots",
@@ -97,14 +97,22 @@ export const illusions: Day = {
     {
       type: "site",
       kind: "A website",
-      light: "There’s no red",
-      bold: "in these strawberries.",
-      detail: "Your brain takes out the blue light and puts the red back. It’s how a white shirt still looks white through tinted glasses.",
-      url: "https://michaelbach.de/ot/col-strawbsNotRed/",
-      action: "Check it yourself",
-      note: "On Michael Bach’s site. We tinted this photo",
-      picture: picture.strawberries,
-      clear: true,
+      light: "It’s a round tube.",
+      bold: "Or is it?",
+      detail: "In the mirror, it’s square. The mirror is fine. The trick is in the tube.",
+      url: "https://illusionoftheyear.com/2016/06/ambiguous-cylinder-illusion/",
+      action: "See it turn",
+      note: "Kokichi Sugihara’s idea, our drawing",
+      picture: picture.tube,
+      why: {
+        ask: "How can round be square?",
+        lines: [
+          "It looks like a plain round tube with a flat top. Really, it isn’t quite round, and the top isn’t flat.",
+          "The rim rises and dips like a wave. From the front, those ups and downs line up to look like a circle. From the back, the same ups and downs line up to look like a square.",
+          "You don’t notice the wave, because the tubes you know are cut straight across. So your brain takes the rim as flat, and sees a simple shape.",
+          "The mirror isn’t changing the tube. It’s showing you the back.",
+        ],
+      },
     },
     {
       type: "look",
@@ -112,11 +120,20 @@ export const illusions: Day = {
       light: "Look up.",
       bold: "What a dome.",
       detail: "Sant’Ignazio church, in Rome.",
+      why: {
+        ask: "How can a flat ceiling look deep?",
+        lines: [
+          "It looks like a tall dome rising above you. It’s really just paint on a flat surface.",
+          "In a real dome, the columns seem to shrink and lean in towards the middle as they go up. The painter chose one spot on the floor and painted exactly what you’d see from there, shadows and all.",
+          "Stand there and the paint matches a real dome, so your brain sees depth.",
+          "Step away and a real dome would change with you. The paint can’t, so the dome falls apart.",
+        ],
+      },
       picture: picture.dome,
       after: {
         light: "There is",
         bold: "no dome.",
-        detail: "It’s a flat painting, made to be seen from one spot. Like 3D chalk art, it falls apart when you step to the side.",
+        detail: "It’s a flat painting. It only looks right from one spot.",
         show: "Take a few steps",
         hide: "Step back",
         picture: picture.domeSide,
@@ -132,10 +149,19 @@ export const illusions: Day = {
       done: {
         light: "All 12 were",
         bold: "always there.",
-        detail: "You only see sharply where you look. Your brain fills in the rest with more lines, like carpet carrying on under a sofa.",
+        detail: "You can only see the ones close to where you’re looking.",
         note: "Nothing moved. They only got bigger",
       },
       note: "They’re all there. Nothing is moving",
+      why: {
+        ask: "Where did the dots go?",
+        lines: [
+          "Dots seem to come and go as you look around. All 12 are there the whole time.",
+          "Your eyes only see fine detail right where you’re looking, in a spot about the size of your thumbnail at arm’s length. Everything around it is blurry.",
+          "In the blur, a small dot is too faint to pick out, but the long grey lines still show. So your brain seems to join up the lines, straight over the dot.",
+          "Look right at an empty crossing, and its dot comes back.",
+        ],
+      },
       picture: picture.dots,
     },
     {
@@ -144,10 +170,19 @@ export const illusions: Day = {
       light: "Which tower",
       bold: "leans more?",
       picture: picture.tower,
+      why: {
+        ask: "So why does one lean more?",
+        lines: [
+          "The tower on the right seems to lean further. It can’t, because it’s the same photo.",
+          "Look up at two real towers side by side, and they seem to draw closer together at the top, the way railway tracks seem to meet far away.",
+          "These two don’t draw closer. They’re copies, so the gap between them never shrinks. But your brain sees the two photos as one place, with two towers in it.",
+          "Two towers that don’t draw together must be leaning apart. So your brain tips one over.",
+        ],
+      },
       after: {
         light: "It’s the same",
         bold: "photo twice.",
-        detail: "Seen from below, two straight towers seem to lean in, like railway tracks meeting. These don’t, so your brain tips one over.",
+        detail: "They lean by exactly the same amount.",
         show: "Slide one over",
         hide: "Pull them apart",
       },
@@ -158,13 +193,22 @@ export const illusions: Day = {
       light: "It looks like",
       bold: "a rolling wheel.",
       detail: "Now follow only the red dot.",
+      why: {
+        ask: "So what makes it roll?",
+        lines: [
+          "It looks like a wheel rolling around inside the circle. There’s no wheel, only eight dots.",
+          "Each dot slides back and forth on its own straight line, through the middle of the circle. Each one sets off a moment after the last.",
+          "Because of that timing, the eight dots always sit in a ring, and the ring keeps moving round. Your brain follows the ring, not the dots, so you see a wheel.",
+          "Not one dot ever goes in a circle.",
+        ],
+      },
       picture: picture.wheel,
       video: { mp4: "/illusions/wheel.mp4", webm: "/illusions/wheel.webm" },
       after: {
         light: "Every dot goes",
         bold: "dead straight.",
-        detail: "Your brain groups things that move together, the way birds become one flock. So it sees a wheel.",
-        show: "See why",
+        detail: "Each one just slides back and forth on its own line.",
+        show: "Show the lines",
         hide: "Watch it again",
         picture: picture.lines,
       },
@@ -180,10 +224,19 @@ export const illusions: Day = {
       done: {
         light: "This road",
         bold: "goes down.",
-        detail: "The land around it hides the real horizon, so your brain has nothing level to go by. Like hanging a picture in a crooked room.",
+        detail: "The cars are just rolling downhill.",
         note: "Magnetic Hill has no magnetic pull",
       },
       note: "Magnetic Hill, near Leh in Ladakh",
+      why: {
+        ask: "How can down look like up?",
+        lines: [
+          "The road seems to climb, so a car rolling along it looks like magic. The road really slopes gently down.",
+          "To judge a slope, you need something level to compare it with, like the horizon at sea. Here, the hills hide it.",
+          "So you compare the road with the land around it. But that land slopes too, and next to it, a gentle slope down can look like a slope up.",
+          "Nothing is pulling the car. It’s rolling down a hill you can’t see.",
+        ],
+      },
       picture: picture.hill,
     },
     {
@@ -191,6 +244,15 @@ export const illusions: Day = {
       kind: "A poll",
       question: "Which did you see first?",
       drawing: picture.duck,
+      why: {
+        ask: "How can it be both?",
+        lines: [
+          "It’s one drawing, and nothing in it moves. The duck’s bill and the rabbit’s ears are the very same lines.",
+          "See them as a bill, and the head faces left. See them as ears, and it faces right.",
+          "The same lines can’t be a bill and ears at once. So your brain picks one animal, and you have to swap to see the other.",
+          "The drawing never changes. You do.",
+        ],
+      },
       options: [
         { id: "duck", lead: "A", bold: "duck", share: 58, fact: "In October, most people in one study saw a bird.", picture: picture.duck, dark: true },
         { id: "rabbit", lead: "or a", bold: "rabbit", share: 42, fact: "At Easter, the top answer was a bunny. We see what we expect to see.", picture: picture.duck, dark: true },
@@ -207,7 +269,16 @@ export const illusions: Day = {
       done: {
         light: "You just shrank",
         bold: "the world.",
-        detail: "A photo has no distance in it, like a map with no scale. So your brain guesses the size, and gets it wrong.",
+        detail: "It didn’t get smaller. It’s just far away.",
+      },
+      why: {
+        ask: "How did it fit in your fingers?",
+        lines: [
+          "Something huge looks small enough to pinch. It’s still huge. It’s just a long way away.",
+          "The further away a thing is, the less of your view it fills. So a tiny thing up close and a giant far away can look the same size.",
+          "In real life, you can tell which is nearer. Your two eyes see it from slightly different places, and near things shift more when you move your head. A photo is flat and still, so those clues are gone.",
+          "Without them, your fingers and the Moon could be side by side.",
+        ],
       },
       picture: picture.moon,
     },

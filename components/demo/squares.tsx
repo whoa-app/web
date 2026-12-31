@@ -3,9 +3,21 @@
 import { animate, motion, useMotionValue, useMotionValueEvent } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Words } from "@/components/demo/card-body";
+import type { Why } from "@/components/demo/day";
+import { Explained, WhyButton } from "@/components/demo/why";
 
 type Props = { active: boolean; calm: boolean; next: string; onDone: () => void };
 type Point = [number, number];
+
+const WHY: Why = {
+  ask: "So why does B look lighter?",
+  lines: [
+    "A looks dark and B looks light. On your screen, they’re exactly the same grey.",
+    "First, the neighbours. A sits among lighter squares, so it looks dark beside them. B sits among darker ones, so it looks light.",
+    "Then, the shadow. You know shadows make things darker. So your brain decides B must really be a light square with a shadow on it, and that’s how it looks to you.",
+    "You’re seeing what the board would be in real life, not what’s on your screen.",
+  ],
+};
 
 /** The board, seen at an angle: `P` turns a column and row into a place in the drawing. */
 const ACROSS: Point = [56, 15];
@@ -76,70 +88,73 @@ export function Squares({ active, calm, next, onDone }: Props) {
       animate={{ opacity: 1, transition: { duration: calm ? 0.2 : 0.5 } }}
       exit={{ opacity: 0, transition: { duration: 0.35, delay: calm ? 0 : 0.35 } }}
     >
-      <svg className="board" viewBox="0 0 440 372" role="group" aria-label="A checkerboard. A cylinder throws a shadow across it. Square A is in the light, and square B is in the shadow.">
-        <defs>
-          <linearGradient id="squares-side">
-            <stop offset="0" stopColor="#6b2415" />
-            <stop offset=".55" stopColor="#c94b30" />
-            <stop offset=".85" stopColor="#f0795c" />
-            <stop offset="1" stopColor="#d9583c" />
-          </linearGradient>
-          <filter id="squares-soft" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3.5" />
-          </filter>
-          <clipPath id="squares-edge">
-            <polygon points={poly([P(0, 0), P(5, 0), P(5, 5), P(0, 5)])} />
-          </clipPath>
-        </defs>
-        <g className="board-rest">
-          <polygon fill="#3a3937" points={poly([P(0, 5), P(5, 5), down(P(5, 5)), down(P(0, 5))])} />
-          <polygon fill="#55534f" points={poly([P(5, 5), P(5, 0), down(P(5, 0)), down(P(5, 5))])} />
-          {TILES.map(([c, r]) => (
-            <polygon key={`${c}${r}`} fill={(c + r) % 2 ? GREY : "#bdbdbd"} points={tile(c, r)} />
-          ))}
-          <g clipPath="url(#squares-edge)">
-            <polygon filter="url(#squares-soft)" fillOpacity=".434" points={SHADOW} />
+      <Explained here={active} calm={calm}>
+        <svg className="board" viewBox="0 0 440 372" role="group" aria-label="A checkerboard. A cylinder throws a shadow across it. Square A is in the light, and square B is in the shadow.">
+          <defs>
+            <linearGradient id="squares-side">
+              <stop offset="0" stopColor="#6b2415" />
+              <stop offset=".55" stopColor="#c94b30" />
+              <stop offset=".85" stopColor="#f0795c" />
+              <stop offset="1" stopColor="#d9583c" />
+            </linearGradient>
+            <filter id="squares-soft" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3.5" />
+            </filter>
+            <clipPath id="squares-edge">
+              <polygon points={poly([P(0, 0), P(5, 0), P(5, 5), P(0, 5)])} />
+            </clipPath>
+          </defs>
+          <g className="board-rest">
+            <polygon fill="#3a3937" points={poly([P(0, 5), P(5, 5), down(P(5, 5)), down(P(0, 5))])} />
+            <polygon fill="#55534f" points={poly([P(5, 5), P(5, 0), down(P(5, 0)), down(P(5, 5))])} />
+            {TILES.map(([c, r]) => (
+              <polygon key={`${c}${r}`} fill={(c + r) % 2 ? GREY : "#bdbdbd"} points={tile(c, r)} />
+            ))}
+            <g clipPath="url(#squares-edge)">
+              <polygon filter="url(#squares-soft)" fillOpacity=".434" points={SHADOW} />
+            </g>
+            <path fill="url(#squares-side)" d={`M${CX - 48} ${CY - 112}V${CY}a48 21 0 0 0 96 0V${CY - 112}z`} />
+            <ellipse cx={CX} cy={CY - 112} rx="48" ry="21" fill="#f3937b" />
           </g>
-          <path fill="url(#squares-side)" d={`M${CX - 48} ${CY - 112}V${CY}a48 21 0 0 0 96 0V${CY - 112}z`} />
-          <ellipse cx={CX} cy={CY - 112} rx="48" ry="21" fill="#f3937b" />
-        </g>
-        <Square name="A" at={A} />
-        <Square name="B" at={B} />
-        <Piece name="B" at={B} to={[-APART[0], -APART[1]]} {...piece} />
-        <Piece name="A" at={A} to={APART} x={x} y={y} {...piece} />
-      </svg>
-      <div aria-live="polite">
-        {done ? (
-          <Words
-            key="done"
-            fresh
-            kind="First, a whoa fact"
-            light="Same grey."
-            bold="All along."
-            detail="Your brain saw a shadow and corrected for it, the way a white shirt still looks white at night."
-          >
-            <div className="actions">
-              <button ref={start} className="button solid" onClick={onDone}>
-                {next}
+          <Square name="A" at={A} />
+          <Square name="B" at={B} />
+          <Piece name="B" at={B} to={[-APART[0], -APART[1]]} {...piece} />
+          <Piece name="A" at={A} to={APART} x={x} y={y} {...piece} />
+        </svg>
+        <div aria-live="polite">
+          {done ? (
+            <Words
+              key="done"
+              fresh
+              kind="First, a whoa fact"
+              light="Same grey."
+              bold="All along."
+              detail="The shadow and the squares around them fooled you."
+            >
+              <div className="actions">
+                <button ref={start} className="button solid" onClick={onDone}>
+                  {next}
+                </button>
+                <WhyButton why={WHY} className="button glass" />
+                <button className="button glass" onClick={() => setBare(!bare)}>
+                  {bare ? "Show board" : "Hide board"}
+                </button>
+              </div>
+            </Words>
+          ) : (
+            <Words key="ask" kind="First, a whoa fact" light="These two squares are" bold="the same grey." detail="Don’t believe it? Drag one onto the other.">
+              <button className="button solid" data-start onClick={send}>
+                Move it for me
               </button>
-              <button className="button glass" onClick={() => setBare(!bare)}>
-                {bare ? "Show board" : "Hide board"}
-              </button>
-            </div>
-          </Words>
-        ) : (
-          <Words key="ask" kind="First, a whoa fact" light="These two squares are" bold="the same grey." detail="Don’t believe it? Drag one onto the other.">
-            <button className="button solid" data-start onClick={send}>
-              Move it for me
-            </button>
-          </Words>
+            </Words>
+          )}
+        </div>
+        {!done && (
+          <button className="skip" onClick={onDone}>
+            Skip
+          </button>
         )}
-      </div>
-      {!done && (
-        <button className="skip" onClick={onDone}>
-          Skip
-        </button>
-      )}
+      </Explained>
     </motion.div>
   );
 }
