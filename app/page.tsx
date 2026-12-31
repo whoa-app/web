@@ -1,5 +1,6 @@
 import { Heart } from "lucide-react";
 import Link from "next/link";
+import { days, TODAY } from "@/components/demo/days";
 import { Experience } from "@/components/experience";
 import { Lit } from "@/components/lit";
 import { BigButton } from "@/components/play/big-button";
@@ -24,6 +25,8 @@ function Comparison() {
 }
 
 export default function Home() {
+  const { id, theme, cover } = days[TODAY];
+  const others = Object.values(days).filter((d) => d.id !== TODAY);
   return (
     <WaitlistProvider>
       <noscript>
@@ -31,7 +34,7 @@ export default function Home() {
       </noscript>
       <SiteHeader />
       <main>
-        <Experience />
+        <Experience today={{ href: `/${id}`, theme }} />
 
         <BigButton>
           <h2 className="display-lg">Press it.</h2>
@@ -40,17 +43,26 @@ export default function Home() {
 
         <Search />
 
-        <TryDay>
+        <TryDay day={{ id, theme, cover }}>
           <h2 className="display-lg">
             <span className="font-light">Here&rsquo;s a day.</span> Go on, try it.
           </h2>
-          <p className="body mt-6">One theme, five things, the same for everyone. Today it&rsquo;s skylines.</p>
+          <p className="body mt-6">One theme, five things, the same for everyone. <span className="inline-block">Today it&rsquo;s {theme.toLowerCase()}.</span></p>
+          <p className="body mt-5">
+            Or try{" "}
+            {others.map((d) => (
+              <Link key={d.id} href={`/${d.id}`} className="underline decoration-foreground/40 underline-offset-[0.2em]">
+                {d.theme}
+              </Link>
+            ))}
+            .
+          </p>
           <p className="mt-6 text-sm text-muted-foreground">This is a preview. whoa isn&rsquo;t out yet.</p>
         </TryDay>
 
         <Moon>
           <h2 className="display-lg">
-            <span className="font-light">Another day,</span> space.
+            <span className="font-light">Another day,</span> the Moon.
           </h2>
         </Moon>
 

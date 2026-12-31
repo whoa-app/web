@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import type { Swipe } from "@/components/demo/today";
+import type { Swipe } from "@/components/demo/day";
 
 /** Five small bars. Every whoa grows one, so the day draws its own little skyline. */
 export function Progress({ count, swipes, shown }: { count: number; swipes: Swipe[]; shown: boolean }) {

@@ -23,7 +23,7 @@ const TRAVEL = 0.33;
 const clamp = (n: number) => Math.min(Math.max(n, 0), 1);
 
 /** Opens the day, before its five: the sun goes down, and the lift brings it back. */
-export function Fact({ calm, onDone }: { calm: boolean; onDone: () => void }) {
+export function Fact({ calm, next, onDone }: { calm: boolean; next: string; onDone: () => void }) {
   const [step, setStep] = useState<Step>("setting");
   const [held, setHeld] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
@@ -150,6 +150,7 @@ export function Fact({ calm, onDone }: { calm: boolean; onDone: () => void }) {
           className="fact-lift"
           data-call={(step === "down" && floor < 4 && !held) || undefined}
           style={{ y: liftY }}
+          data-start
           role="slider"
           tabIndex={0}
           aria-label="Lift. Take it to the top"
@@ -173,7 +174,7 @@ export function Fact({ calm, onDone }: { calm: boolean; onDone: () => void }) {
         <Words key={step} fresh kind="First, a whoa fact" {...WORDS[step]}>
           {step === "twice" && (
             <button ref={start} className="button glass" onClick={onDone}>
-              Today’s five
+              {next}
             </button>
           )}
         </Words>

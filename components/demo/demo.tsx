@@ -5,16 +5,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CardBody } from "@/components/demo/card-body";
 import { Fact } from "@/components/demo/fact";
 import { Finish } from "@/components/demo/finish";
+import { Hello } from "@/components/demo/hello";
 import { Opening } from "@/components/demo/opening";
 import { openPhoto } from "@/components/demo/photo";
 import { loadPicture } from "@/components/demo/pictures";
 import { Progress } from "@/components/demo/progress";
 import { SwipeCard, type Leave } from "@/components/demo/swipe-card";
-import { today, type Card, type Swipe } from "@/components/demo/today";
+import type { Card, Swipe } from "@/components/demo/day";
+import { days, TODAY } from "@/components/demo/days";
 import { eyeBus } from "@/lib/eye-bus";
 import "./demo.css";
 
-const { cards } = today;
+/** What comes before the five. A new kind is a component here and a name in `day.ts`. */
+const OPENINGS = { lift: Fact, hello: Hello };
 
 const picturesOf = (card: Card) => {
   if (card.type === "poll") return card.options.map((o) => o.picture);
@@ -23,14 +26,20 @@ const picturesOf = (card: Card) => {
 const nameOf = (card: Card) => (card.type === "poll" ? card.question : `${card.light} ${card.bold}`);
 
 type Props = {
+  /** A day in `days/`. It has to stay the same while this is on screen. */
+  day: string;
   /** Whether anyone can see it. The day opens the first time this is true. */
   active: boolean;
   /** Set when it fills the screen. */
   onClose?: () => void;
 };
 
-/** The skyline day, playable. Nothing here is saved or sent: closing the page forgets it. */
-export function Demo({ active, onClose }: Props) {
+/** A day, playable. Nothing here is saved or sent: closing the page forgets it. */
+export function Demo({ day: id, active, onClose }: Props) {
+  const day = days[id];
+  const { cards } = day;
+  const First = day.opening && OPENINGS[day.opening];
+  const five = id === TODAY ? "Today’s five" : "See the five";
   const calm = useReducedMotion() ?? false;
   const [swipes, setSwipes] = useState<Swipe[]>([]);
   const [vote, setVote] = useState<string | null>(null);
@@ -68,7 +77,7 @@ export function Demo({ active, onClose }: Props) {
     return () => {
       on = false;
     };
-  }, []);
+  }, [cards]);
 
   const addPhoto = useCallback(async (file: File) => {
     const blob = await openPhoto(file);
@@ -102,7 +111,7 @@ export function Demo({ active, onClose }: Props) {
     last.current = index;
     // the opening moves on by itself, which mustn't take focus from the rest of the page
     if (stage === "theme" || !(swiped || onClose || frame.current?.contains(document.activeElement))) return;
-    frame.current?.querySelector<HTMLElement>(stage === "fact" ? "[role=slider]" : "[data-current]")?.focus({ preventScroll: true });
+    frame.current?.querySelector<HTMLElement>(stage === "fact" ? "[data-start]" : "[data-current]")?.focus({ preventScroll: true });
   }, [index, stage, onClose]);
 
   useEffect(() => {
@@ -120,6 +129,16 @@ export function Demo({ active, onClose }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [opening, finished, active]);
 
+  // on a touch screen, focus moves unseen until a key is pressed
+  useEffect(() => {
+    const el = frame.current;
+    if (!el || !matchMedia("(hover: none)").matches) return;
+    el.dataset.touch = "";
+    const onKey = () => delete el.dataset.touch;
+    window.addEventListener("keydown", onKey, { once: true });
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   // the big eye behind the page pauses while a card is moving
   useEffect(() => pull.on("change", () => eyeBus.current?.rest(160)), [pull]);
 
@@ -132,7 +151,7 @@ export function Demo({ active, onClose }: Props) {
 
   return (
       <div className="demo" ref={frame} data-full={onClose ? "" : undefined}>
-        <Finish on={finished} swipes={swipes} vote={vote} photo={photo} calm={calm} onAgain={again} />
+        <Finish cards={cards} on={finished} swipes={swipes} vote={vote} photo={photo} calm={calm} onAgain={again} />
 
         <motion.div
           className="cards"
@@ -174,8 +193,8 @@ export function Demo({ active, onClose }: Props) {
         </motion.div>
 
         <AnimatePresence>
-          {stage === "theme" && begun && <Opening key="theme" theme={today.theme} line={today.line} calm={calm} onDone={() => setStage("fact")} />}
-          {stage === "fact" && <Fact key="fact" calm={calm} onDone={() => setStage("cards")} />}
+          {stage === "theme" && begun && <Opening key="theme" day={day} label={id === TODAY ? "Today" : "Another day"} calm={calm} onDone={() => setStage(First ? "fact" : "cards")} />}
+          {stage === "fact" && First && <First key="fact" active={active} calm={calm} next={five} onDone={() => setStage("cards")} />}
         </AnimatePresence>
 
         <div className="chrome">

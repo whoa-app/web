@@ -23,8 +23,9 @@ export default function CreditsPage() {
         with each one. Nobody here endorses whoa.
       </p>
       <p className="body mt-4">
-        The page links to <a href="https://earth.nullschool.net/">earth.nullschool.net</a> by Cameron Beccario, and the skyline day to{" "}
-        <a href="https://1940s.nyc/">1940s.nyc</a> by Julian Boilen. Neither has any connection to whoa.
+        The page links to <a href="https://earth.nullschool.net/">earth.nullschool.net</a> by Cameron Beccario, the skyline day to{" "}
+        <a href="https://1940s.nyc/">1940s.nyc</a> by Julian Boilen, and the space day to{" "}
+        <a href="https://www.joshworth.com/dev/pixelspace/pixelspace_solarsystem.html">If the Moon Were Only 1 Pixel</a> by Josh Worth. None has any connection to whoa.
       </p>
       <section className="mt-14">
         <h2 className="mb-4 text-lg font-medium">Where the facts come from</h2>

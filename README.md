@@ -39,7 +39,7 @@ The page now needs a Node.js server or a host that runs Next.js, not a static ex
 | `components/experience.tsx` | Intro, hero and the eye behind the page |
 | `lib/intro-lock.ts` | Holds the page still while the intro plays |
 | `components/try-day.tsx` | The playable day: in a phone on large screens, full screen on small ones |
-| `components/demo/` | The day itself: an opening fact (`fact.tsx`), then its five cards. The cards are in `today.ts` and their media in `public/skyline/`. The poll’s percentages there are an example, labelled as one, until there are real votes. Nothing in it is saved or sent |
+| `components/demo/` | The day itself: an opening (`fact.tsx` or `hello.tsx`), then its five cards. Each day is one file in `days/`, with its media in `public/<day>/` (`share.jpg` is its share image). To add one: write that file, list it in `days/index.ts` and copy a small `app/<day>/page.tsx`. `TODAY` in `days/index.ts` picks the day on the homepage. The poll’s percentages are an example, labelled as one, until there are real votes. Nothing in it is saved or sent |
 | `components/play/big-button.tsx` | The big button. Its nine surprises are listed at the top, each in its own file beside it |
 | `components/play/` | Also the Moon, the sound, the dive and the line you add. `sketch.tsx` runs every canvas, only while it's on screen |
 | `lib/eye-engine.ts`, `lib/eye-shaders.ts` | The WebGL eye |

@@ -4,16 +4,17 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useInView } from "motion/react";
+import type { Day } from "@/components/demo/day";
 import { buttonVariants } from "@/components/ui/button";
 import { eyeBus } from "@/lib/eye-bus";
 
-const loadDemo = () => import("@/components/demo/demo");
-const Demo = dynamic(() => loadDemo().then((m) => m.Demo), { ssr: false });
+export const loadDemo = () => import("@/components/demo/demo");
+export const Demo = dynamic(() => loadDemo().then((m) => m.Demo), { ssr: false });
 
 /** Room for the demo to run inside the phone on the page. Keep in step with .try in globals.css. */
 const ROOMY = "(min-width: 48rem) and (min-height: 37.5rem)";
 
-function useRoomy() {
+export function useRoomy() {
   return useSyncExternalStore(
     (changed) => {
       const q = matchMedia(ROOMY);
@@ -25,8 +26,10 @@ function useRoomy() {
   );
 }
 
+export type Preview = Pick<Day, "id" | "theme" | "cover">;
+
 /** A day of whoa to play with: in the phone where there's room, over the whole screen on a real one. */
-export function TryDay({ children }: { children: React.ReactNode }) {
+export function TryDay({ day, children }: { day: Preview; children: React.ReactNode }) {
   const phone = useRef<HTMLDivElement>(null);
   const roomy = useRoomy();
   const near = useInView(phone, { once: true });
@@ -46,20 +49,20 @@ export function TryDay({ children }: { children: React.ReactNode }) {
       <div ref={phone} className="phone">
         <div className="phone-screen">
           {roomy && near && !full ? (
-            <Demo active={seen} />
+            <Demo day={day.id} active={seen} />
           ) : (
-            <button type="button" className="try-open" onClick={() => setFull(true)} aria-label="Try the skyline day">
-              <Image src="/skyline/bridge-900.webp" alt="" fill sizes="22rem" />
+            <button type="button" className="try-open" onClick={() => setFull(true)} aria-label={`Try the day: ${day.theme}`}>
+              <Image src={day.cover} alt="" fill sizes="22rem" />
               <span className="try-cover">
                 <span className="text-[0.9375rem] font-medium">Today</span>
-                <span className="try-theme">Skyline</span>
+                <span className="try-theme">{day.theme}</span>
                 <span className={buttonVariants({ variant: "cream", size: "xl", className: "mt-5 w-full" })}>Try it</span>
               </span>
             </button>
           )}
         </div>
       </div>
-      <FullScreen open={full} from={phone} onClosed={closed} />
+      <FullScreen day={day} open={full} from={phone} onClosed={closed} />
     </section>
   );
 }
@@ -67,7 +70,7 @@ export function TryDay({ children }: { children: React.ReactNode }) {
 const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 
 /** Grows out of the phone on the page, and goes back into it. */
-function FullScreen({ open, from, onClosed }: { open: boolean; from: React.RefObject<HTMLDivElement | null>; onClosed: () => void }) {
+function FullScreen({ day, open, from, onClosed }: { day: Preview; open: boolean; from: React.RefObject<HTMLDivElement | null>; onClosed: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const ghost = useRef<HTMLImageElement>(null);
   const [used, setUsed] = useState(false);
@@ -133,7 +136,7 @@ function FullScreen({ open, from, onClosed }: { open: boolean; from: React.RefOb
     <dialog
       ref={dialog}
       className="try-full"
-      aria-label="A day of whoa: skyline"
+      aria-label={`A day of whoa: ${day.theme}`}
       onCancel={(e) => {
         // the file picker sends one of these too when it's dismissed
         if (e.target !== e.currentTarget) return;
@@ -141,8 +144,8 @@ function FullScreen({ open, from, onClosed }: { open: boolean; from: React.RefOb
         close();
       }}
     >
-      {used && <Demo active={open} onClose={close} />}
-      {used && <Image ref={ghost} src="/skyline/bridge-900.webp" alt="" fill sizes="22rem" className="try-ghost" />}
+      {used && <Demo day={day.id} active={open} onClose={close} />}
+      {used && <Image ref={ghost} src={day.cover} alt="" fill sizes="22rem" className="try-ghost" />}
     </dialog>
   );
 }

@@ -204,6 +204,9 @@
   .cover:focus-visible {
     outline: none;
   }
+  &[data-touch] :focus-visible {
+    outline-color: transparent;
+  }
   .cover:focus-visible::after {
     content: "";
     position: absolute;
@@ -334,6 +337,17 @@
   .guess-view[data-out] {
     transform: none;
   }
+  /* or in black and white, until the colour comes in */
+  .guess-view[data-reveal="colour"] {
+    transform: none;
+  }
+  .guess-view[data-reveal="colour"] .pic {
+    filter: grayscale(1);
+    transition: filter 1.6s linear;
+  }
+  .guess-view[data-out] .pic {
+    filter: grayscale(0);
+  }
 
   /* ---- poll: two pictures, and the line between them moves ---- */
 
@@ -396,6 +410,9 @@
   }
   .first .half-scrim {
     background: linear-gradient(to bottom, rgb(3 3 3 / 0.8), rgb(3 3 3 / 0.66) max(20%, var(--said) - 3rem), transparent max(40%, var(--said) + 5rem));
+  }
+  .half[data-dark] .half-scrim {
+    opacity: 0.2;
   }
   .second .half-scrim {
     background: linear-gradient(to top, rgb(3 3 3 / 0.9), rgb(3 3 3 / 0.7) 22%, transparent 42%);
@@ -555,6 +572,46 @@
     pointer-events: none;
   }
 
+  .lit-photo {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .lit-photo > span {
+    position: absolute;
+    inset: 0;
+    background: rgb(3 3 3 / 0.86);
+  }
+  .lit-photo > :last-child {
+    --lit: 150%;
+    opacity: 0;
+    mask-image: radial-gradient(circle farthest-corner at var(--from), #000 calc(var(--lit) - 45%), transparent var(--lit));
+  }
+  .lit-photo[data-on] > :last-child {
+    opacity: 1;
+  }
+  .lit-photo[data-moving][data-on] > :last-child {
+    animation: light-arrives 2.6s cubic-bezier(0.4, 0, 0.3, 1) 0.25s both;
+  }
+  .actions[data-quiet] {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .actions label.again {
+    position: relative;
+  }
+  .actions label.again input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .button[aria-pressed="true"] {
+    background: var(--white);
+    color: var(--black);
+  }
+
   /* ---- the fact: a sunset that comes back ---- */
 
   .fact {
@@ -659,6 +716,109 @@
     cursor: pointer;
   }
 
+  /* ---- another fact: a hello, on its way to Voyager 1 ---- */
+
+  .hello {
+    --pill: 34cqh;
+    background: var(--black);
+    outline: none;
+  }
+  .hello-stars {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hello-body {
+    position: absolute;
+    top: var(--pill);
+    left: 50%;
+    width: var(--d);
+    height: var(--d);
+    margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+    pointer-events: none;
+  }
+  .hello-body img {
+    width: 100%;
+    height: 100%;
+  }
+  .hello-earth {
+    --d: min(112cqw, 62cqh);
+    top: calc(var(--pill) + var(--d) / 2 + 1.75rem);
+  }
+  .hello-moon {
+    --d: min(38cqw, 24cqh);
+    left: 82%;
+    filter: brightness(1.9);
+  }
+  .hello-sun {
+    --d: min(26cqw, 16cqh);
+    left: 16%;
+    border-radius: 50%;
+    background: #fff3df;
+    box-shadow:
+      0 0 5cqh 2cqh rgb(255 190 130 / 0.75),
+      0 0 22cqh 12cqh rgb(232 92 62 / 0.34);
+  }
+  .hello-neptune {
+    --d: min(46cqw, 28cqh);
+    left: 86%;
+    /* the photo is bluer than the planet, which is a paler blue */
+    filter: saturate(0.55) brightness(1.2);
+  }
+  .hello-voyager {
+    position: absolute;
+    top: calc(var(--pill) - 21cqh);
+    left: calc(50% - min(23cqw, 14.5cqh));
+    width: min(46cqw, 29cqh);
+    pointer-events: none;
+  }
+  .hello-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--black) 26%, rgb(3 3 3 / 0.82) 40%, transparent 58%);
+  }
+  .hello-pill {
+    position: absolute;
+    top: var(--pill);
+    inset-inline: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.625rem;
+    margin-top: -1.25rem;
+    pointer-events: none;
+  }
+  .hello-pill i {
+    padding: 0.4375rem 1.125rem 0.625rem;
+    border-radius: 2rem;
+    background: var(--white);
+    color: var(--black);
+    font-size: 1.125rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.2;
+    box-shadow: 0 0 2.5rem rgb(255 225 195 / 0.5);
+  }
+  .hello-pill span {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 0.5rem var(--black);
+    transition: opacity 0.3s linear;
+  }
+  .fact.hello .words {
+    top: auto;
+    bottom: var(--bottom);
+  }
+
+  /* the smallest phones: keep the hello clear of the words */
+  @container demo (max-height: 36rem) and (orientation: portrait) {
+    .hello {
+      --pill: 30cqh;
+    }
+  }
+
   /* ---- opening ---- */
 
   .opening {
@@ -679,7 +839,7 @@
   .opening-theme {
     display: flex;
     justify-content: space-between;
-    font-size: calc((100cqw - 2 * var(--edge)) / var(--letters) * 1.58);
+    font-size: calc((100cqw - 2 * var(--edge)) * var(--size));
     font-weight: 700;
     line-height: 0.67;
   }
@@ -767,6 +927,8 @@
     .result,
     .fact-line,
     .guess-view,
+    .guess-view .pic,
+    .hello-pill span,
     .after,
     .after .pic,
     .button {
@@ -818,5 +980,20 @@
   }
   45% {
     transform: translateY(-0.875rem);
+  }
+}
+
+/* registered, so it can be animated. Where it can't be, the whole photo just shows */
+@property --lit {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 150%;
+}
+@keyframes light-arrives {
+  from {
+    --lit: 0%;
+  }
+  to {
+    --lit: 150%;
   }
 }

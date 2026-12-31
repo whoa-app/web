@@ -23,6 +23,13 @@ export const CREDITS: Credit[] = [
   { title: "Cosmic Cliffs, Carina Nebula", by: "NASA, ESA, CSA, STScI", url: "https://images.nasa.gov/details/carina_nebula", licence: "Public domain", note: "" },
   { title: "The Sun behind the Moon", by: "NASA, Artemis II", url: "https://images.nasa.gov/details/art002e016318", licence: "Public domain", note: "" },
   { title: "Bloop, a sound recording", by: "NOAA/PMEL", url: "https://www.pmel.noaa.gov/acoustics/sounds/bloop.html", licence: "Public domain", note: "NOAA had already sped it up 16 times. Low rumble removed, and made louder" },
+  { title: "Earthset", by: "NASA, Artemis II", url: "https://images.nasa.gov/details/art002e021278", licence: "Public domain", note: "cropped" },
+  { title: "Sunset on Mars, from Spirit", by: "NASA/JPL/Texas A&M/Cornell", url: "https://images.nasa.gov/details/PIA07997", licence: "Public domain", note: "cropped and extended, and shown in black and white until you guess" },
+  { title: "The hammer and the feather, Apollo 15", by: "NASA", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html", licence: "Public domain", note: "cropped, cleaned up a little and slowed down after the first drop" },
+  { title: "James Irwin salutes, Apollo 15", by: "NASA, David Scott", url: "https://images.nasa.gov/details/AS15-88-11866", licence: "Public domain", note: "cropped" },
+  { title: "Buzz Aldrin on the Moon, Apollo 11", by: "NASA, Neil Armstrong", url: "https://images.nasa.gov/details/AS11-40-5903", licence: "Public domain", note: "cropped, with more black sky" },
+  { title: "Moonrise over New Orleans", by: "NASA/Michael DeMocker", url: "https://images.nasa.gov/details/MAF_20210525_NOLAMoonrise1", licence: "Public domain", note: "cropped" },
+  { title: "Neptune from Voyager 2", by: "NASA/JPL", url: "https://images.nasa.gov/details/PIA01492", licence: "Public domain", note: "cut out, with its colour made paler" },
 ];
 
 /** Where each claim on the page was checked. */
@@ -54,4 +61,11 @@ export const SOURCES: { claim: string; from: { name: string; url: string }[] }[]
   { claim: "San Francisco burned for three days", from: [{ name: "US National Archives", url: "https://www.archives.gov/legislative/features/sf" }] },
   { claim: "The UAE gets up to 50 nights of fog a year", from: [{ name: "Khalifa University", url: "https://www.ku.ac.ae/ku-researchers-making-fog-forecasting-models-more-precise-in-the-uae" }] },
   { claim: "Lightning hit Chicago’s Willis Tower 38 times in 2023", from: [{ name: "Vaisala", url: "https://www.vaisala.com/en/press-releases/2024-01/report-reveals-most-lightning-prone-us-metropolitan-areas-and-risk-wind-farms" }] },
+  { claim: "Voyager 1 is more than a light-day away, and nothing we’ve made has gone further", from: [{ name: "NASA", url: "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/" }, { name: "JPL Horizons", url: "https://ssd.jpl.nasa.gov/horizons/" }] },
+  { claim: "Light passes the Moon in 1.3 seconds and Neptune in about four hours", from: [{ name: "NASA", url: "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/" }] },
+  { claim: "Sunsets on Mars are blue, because of its fine dust", from: [{ name: "NASA", url: "https://science.nasa.gov/photojournal/sunset-in-mars-gale-crater/" }] },
+  { claim: "A hammer and a feather land together on the Moon", from: [{ name: "NASA", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html" }] },
+  { claim: "In orbit, the Sun rises 16 times a day", from: [{ name: "NASA", url: "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" }] },
+  { claim: "The first footpaths on the Moon can be seen from orbit", from: [{ name: "NASA", url: "https://science.nasa.gov/resource/apollo-11-landing-site/" }] },
+  { claim: "Sunlight is about 8 minutes old, and light from the next nearest star over four years", from: [{ name: "NASA", url: "https://science.nasa.gov/sun/facts/" }, { name: "NASA", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" }] },
 ];

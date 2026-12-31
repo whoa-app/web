@@ -1,4 +1,4 @@
-import type { Picture } from "@/components/demo/today";
+import type { Picture } from "@/components/demo/day";
 
 /** The phone on the page, or the whole screen when it is opened on a real one. Pictures are cropped to cover it. */
 export const SIZES = "(min-width: 48rem) and (min-height: 37.5rem) 420px, max(100vw, 57vh)";

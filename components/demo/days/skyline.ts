@@ -1,32 +1,4 @@
-/** The sample day. A new theme needs a new version of this file and its media in `public/`, nothing else. */
-
-export type Swipe = "whoa" | "pass";
-
-/** `src` has no ending: `-900.webp` and `-1440.webp` are added to it. */
-export type Picture = {
-  src: string;
-  ratio: [number, number];
-  alt: string;
-  /** The part to keep when only a narrow strip is shown, as an object-position. */
-  focus: string;
-  /** A tiny version, shown until the real one arrives. */
-  tiny: string;
-};
-
-type Titled = { kind: string; light: string; bold: string; detail?: string };
-
-export type Card =
-  | (Titled & { type: "site"; picture: Picture; url: string; action: string; note: string })
-  | (Titled & { type: "guess"; picture: Picture; choices: string[]; answer: string; done: Done; note: string })
-  | (Titled & { type: "video"; picture: Picture; video: { mp4: string; webm: string }; after: Done & { picture: Picture; show: string; hide: string } })
-  | { type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string }
-  | (Titled & { type: "turn"; picture: Picture; done: Done });
-
-/** What the words turn into. */
-type Done = { light: string; bold: string; detail?: string };
-
-/** `id` is what gets saved. `lead` and `bold` are the option's half of the question. `share` is an example percentage: nobody has voted yet, and `measure` has to say so. `fact` is real, about what the picture shows, and appears after a pick. */
-export type Option = { id: string; lead?: string; bold: string; share: number; fact: string; picture: Picture };
+import type { Day, Picture } from "@/components/demo/day";
 
 const picture = {
   manhattan: {
@@ -80,10 +52,18 @@ const picture = {
   },
 } satisfies Record<string, Picture>;
 
-export const today: { id: string; theme: string; line: string; cards: Card[] } = {
+export const skyline: Day = {
   id: "skyline",
   theme: "Skyline",
   line: "Five things that make you go whoa.",
+  letters: "rise",
+  opening: "lift",
+  cover: "/skyline/bridge-900.webp",
+  share: {
+    description: "Watch the sun set twice, meet a city made of mud, and see a street four days before it was gone. A day of whoa to try.",
+    image: "/skyline/share.jpg",
+    alt: "whoa. A day of skylines, over Brooklyn Bridge at sunset",
+  },
   cards: [
     {
       type: "site",
@@ -98,6 +78,7 @@ export const today: { id: string; theme: string; line: string; cards: Card[] } =
     },
     {
       type: "guess",
+      reveal: "zoom",
       kind: "A guess",
       light: "What are these towers",
       bold: "made of?",
@@ -140,6 +121,7 @@ export const today: { id: string; theme: string; line: string; cards: Card[] } =
     },
     {
       type: "turn",
+      effect: "lake",
       kind: "Your turn",
       light: "Which skyline",
       bold: "stopped you?",

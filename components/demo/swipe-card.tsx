@@ -2,7 +2,7 @@
 
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { useCallback, useEffect, useRef, type PointerEvent, type RefObject } from "react";
-import type { Swipe } from "@/components/demo/today";
+import type { Swipe } from "@/components/demo/day";
 
 export type Leave = (swipe: Swipe) => void;
 

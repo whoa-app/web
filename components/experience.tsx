@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { EyeEngine, type EyeEvent, type EyeFrame } from "@/lib/eye-engine";
 import { eyeBus, markEyeLoaded } from "@/lib/eye-bus";
@@ -59,7 +60,8 @@ function measurePage(root: HTMLElement, canvas: HTMLCanvasElement) {
 }
 
 /** The live eye behind the whole page, and the hero it lands in. */
-export function Experience() {
+/** `today` is the day to try, on its own page. */
+export function Experience({ today }: { today: { href: string; theme: string } }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const hero = useRef<HTMLElement>(null);
   const [on, setOn] = useState<EyeEvent[]>([]);
@@ -286,9 +288,9 @@ export function Experience() {
           </p>
           <WaitlistForm />
         </div>
-        <a href="#play" className="more glass">
-          Go on, play
-        </a>
+        <Link href={today.href} className="more glass">
+          Try today&rsquo;s whoa: {today.theme.toLowerCase()}
+        </Link>
       </section>
     </>
   );

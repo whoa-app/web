@@ -2,20 +2,20 @@
 
 import { motion } from "motion/react";
 import { SIZES, srcOf, srcSetOf } from "@/components/demo/pictures";
-import { today, type Picture, type Swipe } from "@/components/demo/today";
+import type { Card, Picture, Swipe } from "@/components/demo/day";
 import { WaitlistForm } from "@/components/waitlist";
 
 const TALL = [74, 100, 86, 66, 92];
 const SHORT = [20, 27, 17, 24, 21];
 
-type Props = { on: boolean; swipes: Swipe[]; vote: string | null; photo: string | null; calm: boolean; onAgain: () => void };
+type Props = { cards: Card[]; on: boolean; swipes: Swipe[]; vote: string | null; photo: string | null; calm: boolean; onAgain: () => void };
 
 /** The day's five, standing together as a skyline. A whoa is a tall one. */
-export function Finish({ on, swipes, vote, photo, calm, onAgain }: Props) {
+export function Finish({ cards, on, swipes, vote, photo, calm, onAgain }: Props) {
   return (
     <section className="finish" inert={!on} data-current={on || undefined} tabIndex={-1} aria-label="That’s your five">
       <div className="slabs" aria-hidden>
-        {today.cards.map((card, i) => {
+        {cards.map((card, i) => {
           const whoa = swipes[i] === "whoa";
           const picture: Picture | null =
             card.type === "poll" ? (card.options.find((o) => o.id === vote) ?? card.options[0]).picture : card.type === "turn" ? null : card.picture;

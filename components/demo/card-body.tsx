@@ -2,8 +2,9 @@
 
 import { animate, AnimatePresence, motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { Card, Option, Picture } from "@/components/demo/today";
+import type { Card, Option, Picture } from "@/components/demo/day";
 import { Lake } from "@/components/demo/lake";
+import { Light } from "@/components/demo/light";
 import { SIZES, srcOf, srcSetOf } from "@/components/demo/pictures";
 
 type Of<T extends Card["type"]> = Extract<Card, { type: T }>;
@@ -97,14 +98,14 @@ function Guess({ card }: { card: Of<"guess"> }) {
   };
   return (
     <>
-      <div className="guess-view" data-out={guess ? "" : undefined}>
+      <div className="guess-view" data-reveal={card.reveal} data-out={guess ? "" : undefined}>
         <Pic picture={card.picture} />
       </div>
       <div className="scrim deep" />
       <div aria-live="polite">
         {guess ? (
           <Words key="done" fresh kind={guess === card.answer ? "You got it" : `Not ${guess.toLowerCase()}`} {...card.done}>
-            <p className="note">{card.note}</p>
+            <p className="note">{card.done.note ?? card.note}</p>
           </Words>
         ) : (
           <Words key="ask" kind={card.kind} light={card.light} bold={card.bold}>
@@ -295,6 +296,7 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
   const half = (option: Option, where: "first" | "second") => (
     <button
       className={`half ${where}`}
+      data-dark={option.dark}
       aria-pressed={vote === option.id}
       aria-label={option.bold}
       onClick={() => onVote(option.id)}
@@ -347,6 +349,9 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
 
 function Turn({ card, moving, photo, onPhoto }: { card: Of<"turn">; moving: boolean; photo: string | null; onPhoto: (file: File) => Promise<void> }) {
   const [state, setState] = useState<"idle" | "opening" | "failed">("idle");
+  const [chosen, setChosen] = useState<number | null>(null);
+  const said = !photo ? card : chosen === null ? card.done : card.choices![chosen];
+  const asking = photo && card.choices;
 
   const choose = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -355,6 +360,7 @@ function Turn({ card, moving, photo, onPhoto }: { card: Of<"turn">; moving: bool
     setState("opening");
     try {
       await onPhoto(file);
+      setChosen(null);
       setState("idle");
     } catch {
       setState("failed");
@@ -373,20 +379,29 @@ function Turn({ card, moving, photo, onPhoto }: { card: Of<"turn">; moving: bool
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.3, 1] }}
           >
-            <Lake src={photo} moving={moving} />
+            {card.effect === "lake" ? <Lake src={photo} moving={moving} /> : <Light key={chosen} src={photo} moving={moving} />}
           </motion.div>
         )}
       </AnimatePresence>
       <div className="scrim" />
-      <Words kind={card.kind} light={photo ? card.done.light : card.light} bold={photo ? card.done.bold : card.bold} detail={photo ? card.done.detail : card.detail}>
-        <div className="actions">
+      <Words kind={card.kind} light={said.light} bold={said.bold} detail={said.detail}>
+        {asking && (
+          <div className="actions">
+            {asking.map((c, i) => (
+              <button key={c.label} className="button glass" aria-pressed={chosen === i} onClick={() => setChosen(i)}>
+                {c.label}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="actions" data-quiet={asking ? "" : undefined}>
           {!photo && (
             <label className="button solid touch-only">
               Take a photo
               <input type="file" accept="image/*" capture="environment" onChange={choose} />
             </label>
           )}
-          <label className="button glass">
+          <label className={asking ? "again" : "button glass"}>
             {photo ? "Choose another" : "Choose a photo"}
             <input type="file" accept="image/*" onChange={choose} />
           </label>

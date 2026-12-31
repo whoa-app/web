@@ -1164,6 +1164,42 @@
     }
   }
 
+  /* a day on its own page: only the day on a phone, with the words left for screen readers and search */
+  .day .try {
+    min-height: 100svh;
+  }
+  .day-full {
+    display: none;
+  }
+  @media not ((min-width: 48rem) and (min-height: 37.5rem)) {
+    html:has(.day) {
+      overflow: hidden;
+    }
+    .day .phone {
+      display: none;
+    }
+    .day-words > :not(h1) {
+      display: none;
+    }
+    .day-words {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .day-full {
+      position: fixed;
+      display: block;
+      inset: 0 0 auto;
+      height: 100dvh;
+      overflow: hidden;
+      background: #030303;
+      overscroll-behavior: none;
+    }
+  }
+
   .arrive {
     animation: rise 600ms var(--ease-out) both;
   }
