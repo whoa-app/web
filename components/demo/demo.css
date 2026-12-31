@@ -853,7 +853,11 @@
     display: block;
   }
   .first .half-words {
-    top: calc(var(--top) + 3.25rem);
+    top: calc(var(--top) + 4rem);
+
+    @container demo (max-height: 600px) {
+      top: calc(var(--top) + 3.5rem);
+    }
   }
   .second .half-words {
     bottom: var(--bottom);
@@ -1037,7 +1041,7 @@
       height: auto;
     }
     .poll .seam span {
-      top: calc(var(--top) + 3.25rem);
+      top: calc(var(--top) + 3.5rem);
       left: calc(50% + var(--edge));
     }
     /* the drawing goes between them */
