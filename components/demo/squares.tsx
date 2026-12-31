@@ -43,15 +43,17 @@ const NEAR = 32;
 
 /** Two squares that don't look like the same grey, until one is moved onto the other. */
 export function Squares({ active, calm, next, onDone }: Props) {
-  const [done, setDone] = useState(false);
+  // which square was put on the other
+  const [moved, setMoved] = useState<string | null>(null);
+  const done = moved !== null;
   const [bare, setBare] = useState(false);
   const [touched, setTouched] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const start = useRef<HTMLButtonElement>(null);
 
-  const match = () => {
+  const match = (name: string) => {
     setTouched(true);
-    setDone(true);
+    setMoved(name);
     setBare(true);
   };
 
@@ -74,10 +76,10 @@ export function Squares({ active, calm, next, onDone }: Props) {
     stage.current?.focus({ preventScroll: true });
     const move = calm ? { duration: 0 } : ({ duration: 1.5, ease: [0.45, 0, 0.2, 1] } as const);
     await Promise.all([animate(x, APART[0], move), animate(y, APART[1], move)]);
-    match();
+    match("A");
   };
 
-  const piece = { calm, done, touched, onTouch: () => setTouched(true), onMatch: match };
+  const piece = { calm, done, over: bare ? moved : null, touched, onTouch: () => setTouched(true), onMatch: match };
   return (
     <motion.div
       ref={stage}
@@ -180,13 +182,15 @@ type PieceProps = {
   y?: ReturnType<typeof useMotionValue<number>>;
   calm: boolean;
   done: boolean;
+  /** Which one is lying on the other: only while the board is hidden, so the board always has its A and its B. */
+  over: string | null;
   touched: boolean;
   onTouch: () => void;
-  onMatch: () => void;
+  onMatch: (name: string) => void;
 };
 
 /** One of the two, free to move. An identical one stays behind on the board. */
-function Piece({ name, at, to, x: givenX, y: givenY, calm, done, touched, onTouch, onMatch }: PieceProps) {
+function Piece({ name, at, to, x: givenX, y: givenY, calm, done, over, touched, onTouch, onMatch }: PieceProps) {
   const el = useRef<SVGGElement>(null);
   const ownX = useMotionValue(0);
   const ownY = useMotionValue(0);
@@ -199,12 +203,20 @@ function Piece({ name, at, to, x: givenX, y: givenY, calm, done, touched, onTouc
   useMotionValueEvent(x, "change", place);
   useMotionValueEvent(y, "change", place);
 
+  const [toX, toY] = over === name ? to : [0, 0];
+  useEffect(() => {
+    if (!done) return;
+    const move = { duration: calm ? 0 : 0.45, ease: [0.45, 0, 0.2, 1] } as const;
+    const moves = [animate(x, toX, move), animate(y, toY, move)];
+    return () => moves.forEach((m) => m.stop());
+  }, [done, calm, toX, toY, x, y]);
+
   const point = (e: React.PointerEvent) => new DOMPoint(e.clientX, e.clientY).matrixTransform(el.current!.ownerSVGElement!.getScreenCTM()!.inverse());
   const settle = async (reach: number) => {
     if (Math.hypot(x.get() - to[0], y.get() - to[1]) > reach) return;
     const move = { duration: calm ? 0 : 0.22, ease: "easeOut" } as const;
     await Promise.all([animate(x, to[0], move), animate(y, to[1], move)]);
-    onMatch();
+    onMatch(name);
   };
   const go = (dx: number, dy: number) => {
     // kept within the drawing
@@ -232,14 +244,14 @@ function Piece({ name, at, to, x: givenX, y: givenY, calm, done, touched, onTouc
       }}
       onPointerMove={(e) => {
         const h = held.current;
-        if (!h) return;
+        if (!h || done) return;
         const now = point(e);
         go(h.x + now.x - h.from.x, h.y + now.y - h.from.y);
       }}
       onPointerUp={() => {
         if (!held.current) return;
         held.current = null;
-        void settle(NEAR);
+        if (!done) void settle(NEAR);
       }}
       onPointerCancel={() => (held.current = null)}
       onKeyDown={(e) => {
