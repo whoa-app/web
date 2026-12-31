@@ -24,7 +24,7 @@ type Titled = { kind: string; light: string; bold: string; detail?: string };
  * `effect` is what happens to a photo someone adds. `choices` are asked about it afterwards, each with its own answer.
  */
 export type Card =
-  | (Titled & { type: "site"; picture: Picture; url: string; action: string; note: string })
+  | (Titled & { type: "site"; picture: Picture; url: string; action: string; note: string; /** keep the top of the picture bright */ clear?: boolean })
   | (Titled & { type: "guess"; picture: Picture; reveal: "zoom" | "colour" | "dots"; choices: string[]; answer?: string; done: Done & { note?: string }; note: string })
   | (Titled & { type: "video"; picture: Picture; video: { mp4: string; webm: string }; after: Done & { picture: Picture; show: string; hide: string } })
   | { type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string; drawing?: Picture }

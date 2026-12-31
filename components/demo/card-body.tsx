@@ -79,7 +79,7 @@ function Site({ card }: { card: Of<"site"> }) {
   return (
     <>
       <Pic picture={card.picture} />
-      <div className="scrim deep" />
+      <div className={card.clear ? "scrim clear" : "scrim deep"} />
       <Words {...card}>
         <a className="button glass" href={card.url} target="_blank" rel="noopener noreferrer" draggable={false}>
           {card.action}

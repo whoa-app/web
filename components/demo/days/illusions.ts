@@ -1,12 +1,13 @@
 import type { Day, Picture } from "@/components/demo/day";
 
 const picture = {
-  berries: {
-    src: "/illusions/berries",
+  strawberries: {
+    src: "/illusions/strawberries",
     ratio: [900, 1600],
-    alt: "A bowl of strawberries under a strong blue-green light",
-    focus: "45% 45%",
-    tiny: "data:image/webp;base64,UklGRjIBAABXRUJQVlA4ICYBAACwCACdASogADkAPuVeqE2pJSQiMBgN+SAciWIAvQ+gAtDXirXb2/mC8/V4ldj2pkasNcmMyCTjD1388wDRnY6GkCj/ebKd0s7sj49pCAAA/sLRb1183xOU7lvu9wnYdUOiC61W3WN/G/BcuYm9W6s0XNGO/YJnsIbq37q+2BY32EgV7uncmL1DazswBsuqDl+QvBA9lSh0bbB3xjqjApju7Z5lowSmITGU5JANnShC32vLy2DMtDkyntDQXR+Ti038MjyvKIRNd3F1rvNdRrg3H+UwMb1Mh4lMsi4uuzlsjHgOnxIVIzTXh2varfNsQ68XOLQt1D67mJ477M7J6QPN8HlmxlYOzEXVHEI3cApjzuxwXIMc3G/7fCX7TeOvJlLLAAsgAAA=",
+    alt: "A white bowl of strawberries, tinted a strong blue-green",
+    focus: "50% 22%",
+    aside: true,
+    tiny: "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAACwBQCdASogADkAPu1orE+ppaQtsBgIAbAdiWQAzIf/AtDW/P7ZjtWU6IwTDYZeq2UZ+OQg3AAA/u00XB7DQiAWuCAgL6S2gYh3W0MLazwPHf+LehWH7FiVfXgjPQeaTyOvFxIX6gE4FHhD8d30JNgA8KPt6VtwRb1estPF/Wz7xqqSnRWjGfeC48yEADiRfRAlya4WIq6+9cynwmbn3+C9/7pcfGNZyKCD8PdBAfkLjw4X+OUawl4/SY9LdLuttNxKZC654QlZJu/haMi7MAAA",
   },
   dots: {
     src: "/illusions/dots",
@@ -71,7 +72,8 @@ export const illusions: Day = {
       url: "https://michaelbach.de/ot/col-strawbsNotRed/",
       action: "Check it yourself",
       note: "On Michael Bach’s site. We tinted this photo",
-      picture: picture.berries,
+      picture: picture.strawberries,
+      clear: true,
     },
     {
       type: "guess",

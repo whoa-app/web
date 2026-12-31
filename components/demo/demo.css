@@ -121,6 +121,13 @@
       linear-gradient(to top, rgb(3 3 3 / 0.96), rgb(3 3 3 / 0.88) 28%, rgb(3 3 3 / 0.66) 42%, rgb(3 3 3 / 0.2) 56%, transparent 66%);
   }
 
+  /* leaves the top of the picture untouched, for one whose colours have to be seen as they are */
+  .scrim.clear {
+    background:
+      linear-gradient(to bottom, rgb(3 3 3 / 0.62), rgb(3 3 3 / 0.4) 2.5rem, transparent 5.5rem),
+      linear-gradient(to top, rgb(3 3 3 / 0.97), rgb(3 3 3 / 0.95) 38%, rgb(3 3 3 / 0.82) 48%, transparent 60%);
+  }
+
   /* ---- words ---- */
 
   .words {
@@ -961,6 +968,9 @@
       width: 100cqh;
       height: 178cqh;
       mask-image: linear-gradient(to right, transparent, #000 30%);
+    }
+    .scrim.clear {
+      background: linear-gradient(to bottom, rgb(3 3 3 / 0.62), transparent 5rem);
     }
   }
 

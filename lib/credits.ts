@@ -30,7 +30,7 @@ export const CREDITS: Credit[] = [
   { title: "Buzz Aldrin on the Moon, Apollo 11", by: "NASA, Neil Armstrong", url: "https://images.nasa.gov/details/AS11-40-5903", licence: "Public domain", note: "cropped, with more black sky" },
   { title: "Moonrise over New Orleans", by: "NASA/Michael DeMocker", url: "https://images.nasa.gov/details/MAF_20210525_NOLAMoonrise1", licence: "Public domain", note: "cropped" },
   { title: "Neptune from Voyager 2", by: "NASA/JPL", url: "https://images.nasa.gov/details/PIA01492", licence: "Public domain", note: "cut out, with its colour made paler" },
-  { title: "Fresh strawberries", by: "Efrem Efre", url: "https://www.pexels.com/photo/32417530/", licence: "Pexels licence", note: "cropped, then tinted until no part of it had more red than green or blue" },
+  { title: "Bowl of strawberries", by: "Ylanite Koppens", url: "https://www.pexels.com/photo/2820144/", licence: "Pexels licence", note: "cropped, with more white table, then tinted until no part of it had more red than green or blue" },
   { title: "Rabbit and duck, Fliegende Blätter, 1892", url: "https://commons.wikimedia.org/wiki/File:Kaninchen_und_Ente.png", licence: "Public domain", note: "cleaned up, and placed on cream paper" },
   { title: "The Moon between two fingers", by: "Rafael Alexandrino de Mattos", url: "https://www.pexels.com/photo/13565996/", licence: "Pexels licence", note: "cropped" },
 ];
