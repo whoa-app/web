@@ -64,11 +64,12 @@ export const music: Day = {
       done: {
         light: "The one with",
         bold: "no sound.",
-        detail: "With sound only, people did worse than picking at random. Not every contest works this way.",
+        detail: "In a 2013 study, people tried to guess who won real classical music contests. They did best with silent video. With sound only, they did worse than picking at random.",
       },
       note: "Photo: a contest winner in 1984, not from the study",
       picture: picture.bow,
       why: {
+        label: "How silence wins",
         ask: "How can silence win?",
         diagram: "musicJudging",
         lines: [
@@ -95,12 +96,13 @@ export const music: Day = {
       after: {
         light: "She plays it",
         bold: "without touching.",
-        detail: "It’s called a theremin. One hand changes the note, the other changes how loud it is.",
+        detail: "This is a theremin. Leon Theremin, a Russian scientist, first showed it to people in 1920. One hand changes the note, the other changes how loud it is.",
         show: "Show me",
         hide: "Watch it again",
         picture: picture.theremin,
       },
       why: {
+        label: "How air plays a note",
         ask: "How can empty air play a note?",
         diagram: "musicTheremin",
         lines: [
@@ -123,13 +125,14 @@ export const music: Day = {
       options: [
         {
           id: "sea", lead: "Beside", bold: "the sea", share: 46,
-          fact: "In Zadar, Croatia, waves push air through pipes hidden under these steps.",
+          fact: "Croatia’s Sea Organ opened in 2005. Waves push air through hidden pipes.",
           picture: picture.sea,
           why: {
+            label: "How the sea plays",
             ask: "How does the sea play?",
             diagram: "musicSea",
             lines: [
-              "Under these steps are 35 pipes, each a different size.",
+              "Under these steps in the city of Zadar are 35 pipes, each a different size.",
               "A wave rolls in and pushes air through them. It’s like you blowing across the top of a bottle.",
               "People chose the pipes. The waves decide what plays next.",
               "The sea makes up the tune as it goes.",
@@ -138,15 +141,16 @@ export const music: Day = {
         },
         {
           id: "cave", lead: "Inside", bold: "a cave", share: 54,
-          fact: "In Luray Caverns, USA, this organ plays by tapping the hanging rocks.",
+          fact: "This organ was built in 1954 in Luray, USA. Its keys tap hanging rocks.",
           picture: picture.cave,
           why: {
+            label: "How the rocks play",
             ask: "How can rocks play a tune?",
             diagram: "musicCave",
             lines: [
               "Press a key, and a small rubber-tipped hammer taps a rock hanging from the ceiling.",
               "The rock rings, like a glass tapped with a spoon.",
-              "Its maker spent three years on it, tapping rocks all over the cave to find the right notes.",
+              "Its maker, Leland Sprinkle, spent three years on it, tapping rocks all over the cave to find the right notes.",
               "The whole cave is the instrument.",
             ],
           },
@@ -156,6 +160,7 @@ export const music: Day = {
       sources: [
         { title: "Hear the sea play", by: "Meanderbug", why: "A short video from the steps in Zadar", url: "https://www.youtube.com/watch?v=n86pF-wQKrw" },
         { title: "Hear the cave play", by: "Great Big Story", why: "A short film inside Luray Caverns", url: "https://www.youtube.com/watch?v=vm1_aCjrC5o" },
+        { title: "How the steps were built", by: "Architectuul", why: "Who designed the Sea Organ, and its chords", url: "https://architectuul.com/architecture/the-sea-organ" },
         { title: "How the rocks were found", by: "Luray Caverns", why: "The story of the man who built it", url: "https://luraycaverns.com/news/the-great-stalacpipe-organ/" },
       ],
     },
@@ -169,12 +174,13 @@ export const music: Day = {
       after: {
         light: "It’s the oldest",
         bold: "piano left.",
-        detail: "Made in 1720. Its first name meant “soft and loud”. We kept only the soft: piano.",
+        detail: "Those hammers hit the strings. Bartolomeo Cristofori, who invented the piano, made this one in Italy in 1720. Its first name meant “soft and loud”.",
         show: "See the whole thing",
-        hide: "Look inside again",
+        hide: "Look inside",
         picture: picture.piano,
       },
       why: {
+        label: "Why “soft and loud”",
         ask: "Why call it “soft and loud”?",
         diagram: "musicPiano",
         lines: [
@@ -195,10 +201,11 @@ export const music: Day = {
       kind: "A question",
       light: "Which song",
       bold: "takes you back?",
-      detail: "Where does it take you?",
+      detail: "One old song can bring back a whole summer. Where does yours take you?",
       hint: "A song, a place, a person…",
       picture: picture.jazz,
       why: {
+        label: "Why songs do that",
         ask: "Why can a song bring a day back?",
         diagram: "musicMemory",
         lines: [
@@ -218,12 +225,13 @@ export const music: Day = {
       kind: "Make something",
       light: "Draw a tune.",
       bold: "Then hear it.",
-      detail: "Tap squares to place notes, then press play. Try a staircase first.",
+      detail: "On this free website, every square you tap becomes a note. Try a staircase first, then press play.",
       url: "https://musiclab.chromeexperiments.com/Song-Maker/",
       action: "Make a little song",
       note: "Song Maker by Google Creative Lab, Yotam Mann and Use All Five",
       picture: picture.guitar,
       why: {
+        label: "How squares make music",
         ask: "How can squares become a song?",
         diagram: "musicGrid",
         lines: [
@@ -249,11 +257,12 @@ export const music: Day = {
       done: {
         light: "Benjamin Franklin.",
         bold: "Yes, that one.",
-        detail: "He helped found the USA. In 1761, he also built this kind of instrument, played with wet fingers.",
+        detail: "He helped found the USA, and he invented things too. He heard a concert played on glasses with wet fingers. In 1761, he finished his own version: this one spins.",
       },
       note: "A glass armonica from the 1700s, at The Met",
       picture: picture.glass,
       why: {
+        label: "How glass sings",
         ask: "How does glass make music?",
         diagram: "musicGlass",
         lines: [

@@ -757,8 +757,8 @@
     .detail {
       max-width: 27rem;
     }
-    /* one line, so a photo's answer stays clear of the bar */
-    .detail:has(~ .actions > [aria-pressed]) {
+    /* one line, so a photo's answer or a long reply stays clear of the bar */
+    .detail:is(:has(~ .actions > [aria-pressed]), :has(~ .take)) {
       max-width: 40rem;
     }
   }
@@ -786,13 +786,15 @@
     position: absolute;
     left: var(--edge);
     bottom: var(--bottom);
+    flex-wrap: wrap-reverse;
+    max-width: calc(100% - 2 * var(--edge));
   }
   .film-switch [data-why] {
     animation: fresh 0.6s var(--ease-out) 0.5s both;
   }
   .words:has(~ .film-switch),
   div:has(~ .film-switch) > .words {
-    bottom: calc(var(--bottom) + 4rem);
+    bottom: calc(var(--bottom) + var(--switch, 3rem) + 1rem);
   }
   .after {
     position: absolute;

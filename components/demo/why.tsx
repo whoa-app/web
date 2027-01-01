@@ -13,7 +13,7 @@ export function WhyButton({ why, className = "button solid" }: { why?: Why; clas
   if (!why) return null;
   return (
     <button className={className} data-why aria-haspopup="true" onClick={() => open(why)}>
-      See why
+      {why.label ?? "See why"}
     </button>
   );
 }

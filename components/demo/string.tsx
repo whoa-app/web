@@ -9,6 +9,7 @@ import { Explained, WhyButton } from "@/components/demo/why";
 type Props = { active: boolean; calm: boolean; next: string; onTold: (told: boolean) => void; onDone: () => void };
 
 const WHY: Why = {
+  label: "Why higher",
   ask: "Why does half sound higher?",
   diagram: "musicString",
   lines: [
@@ -205,7 +206,7 @@ export function StringOpening({ active, calm, next, onTold, onDone }: Props) {
           kind="First, a whoa fact"
           light={done ? "Half the string." : "Shorten the string."}
           bold={done ? "Same note, higher." : "What happens?"}
-          detail={done ? "It shakes twice as fast." : "Drag the end, then play the notes."}
+          detail={done ? "This works on any string. Make it half as long and it shakes twice as fast, so you hear the same note, only higher." : "Drag the end, then play the notes."}
         >
           <div className="actions">
             {done ? <button ref={start} className="button solid" onClick={() => { stop(); onDone(); }}>{next}</button> : <button className="button solid" data-start onClick={reveal}>Show me</button>}

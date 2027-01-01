@@ -250,12 +250,24 @@ function Turned({ card, after, onTurn }: { card: Of<"video" | "look" | "pair">; 
   // already turned when they came back to it, so the words are just there
   const [before, setBefore] = useState(after);
   if (before && !after) setBefore(false);
+  const buttons = useRef<HTMLDivElement>(null);
+
+  // two buttons can take two rows on a small phone, and the words sit above both
+  useLayoutEffect(() => {
+    const el = buttons.current!;
+    const measure = () => el.parentElement!.style.setProperty("--switch", `${el.offsetHeight}px`);
+    measure();
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(el);
+    return () => sizes.disconnect();
+  }, [after]);
+
   return (
     <>
       <div aria-live="polite">
         <Words key={String(after)} fresh={after && !before} {...(after ? { ...card.after, kind: card.kind } : card)} />
       </div>
-      <div className="actions film-switch">
+      <div className="actions film-switch" ref={buttons}>
         <button className="button glass" onClick={onTurn}>
           {after ? card.after.hide : card.after.show}
         </button>

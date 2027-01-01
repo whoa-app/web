@@ -21,8 +21,8 @@ export type Picture = {
   aside?: boolean | "high";
 };
 
-/** Why it happens: what it seemed and what it is, then the cause, beside a drawing of the part that's hard to picture. The last line is set larger, so it's the one worth remembering. */
-export type Why = { ask: string; diagram: DiagramName; lines: string[] };
+/** Why it happens: what it seemed and what it is, then the cause, beside a drawing of the part that's hard to picture. The last line is set larger, so it's the one worth remembering. `label` is its button: two to four words that fit this card only, and on a card that's always open they can't give anything away. */
+export type Why = { label?: string; ask: string; diagram: DiagramName; lines: string[] };
 
 /** A page someone can open to go deeper. `title` is what it answers or shows, `by` is who made it, and `why` is what makes it worth opening, in a few words. It has to support what the card says, and someone has to have read it. On a card that's always open, `title` can't give the answer away. */
 export type Source = { title: string; by: string; why: string; url: string };
