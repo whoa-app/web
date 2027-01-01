@@ -264,7 +264,7 @@ export const illusions: Day = {
         { id: "duck", lead: "A", bold: "duck", share: 58, fact: "In October, most people in one study saw a bird.", picture: picture.duck, dark: true },
         { id: "rabbit", lead: "or a", bold: "rabbit", share: 42, fact: "At Easter, the top answer was a bunny. We see what we expect to see.", picture: picture.duck, dark: true },
       ],
-      measure: "Example result, not real votes.",
+      measure: "Not real votes",
     },
     {
       type: "turn",

@@ -118,7 +118,7 @@ export const skyline: Day = {
         { id: "clouds", lead: "Above", bold: "the clouds", share: 57, fact: "That’s desert fog. The UAE gets up to 50 nights of it a year.", picture: picture.clouds },
         { id: "storm", lead: "or inside", bold: "the storm", share: 43, fact: "Lightning hit this Chicago tower 38 times in 2023.", picture: picture.storm },
       ],
-      measure: "Example result, not real votes.",
+      measure: "Not real votes",
     },
     {
       type: "turn",

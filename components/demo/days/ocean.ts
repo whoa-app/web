@@ -139,7 +139,7 @@ export const ocean: Day = {
       kind: "Guess first",
       light: "The sea is glowing blue.",
       bold: "What lights it?",
-      choices: ["The Moon", "Lamps", "Living things"],
+      choices: ["Electricity", "Living things", "Sea minerals"],
       answer: "Living things",
       done: {
         light: "It’s",
@@ -184,21 +184,28 @@ export const ocean: Day = {
       type: "poll",
       kind: "A poll",
       question: "Who would you rather swim beside?",
-      why: {
-        ask: "How do you tell one shark from another?",
-        diagram: "spots",
-        lines: [
-          "Every whale shark has its own pattern of white spots, like a fingerprint.",
-          "Scientists borrowed a tool made for matching patterns of stars.",
-          "It joins the spots into triangles, then looks for the same triangles in another photo.",
-          "A tool for finding stars now finds sharks.",
-        ],
-      },
       options: [
-        { id: "shark", lead: "A giant", bold: "whale shark", share: 54, fact: "Its spots are like a fingerprint. No two sharks match.", picture: picture.shark },
+        {
+          id: "shark",
+          lead: "A giant",
+          bold: "whale shark",
+          share: 54,
+          fact: "Its spots are like a fingerprint. No two sharks match.",
+          picture: picture.shark,
+          why: {
+            ask: "How do you tell one shark from another?",
+            diagram: "spots",
+            lines: [
+              "Every whale shark has its own pattern of white spots, like a fingerprint.",
+              "Scientists borrowed a tool made for matching patterns of stars.",
+              "It joins the spots into triangles, then looks for the same triangles in another photo.",
+              "A tool for finding stars now finds sharks.",
+            ],
+          },
+        },
         { id: "manta", lead: "or a", bold: "manta ray", share: 46, fact: "It has the biggest brain of any fish.", picture: picture.manta },
       ],
-      measure: "Example result, not real votes.",
+      measure: "Not real votes",
     },
     {
       type: "steps",

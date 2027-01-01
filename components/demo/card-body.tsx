@@ -309,8 +309,6 @@ const GAP = 28;
 /** How much of the card the first picture gets: before a pick, and with either side picked. */
 const SHARE = { none: 0.5, first: 0.6, second: 0.38 };
 
-const labelEnd = (label: HTMLElement) => label.offsetTop + label.offsetHeight + 12;
-
 /** Puts the line where both halves' words clear it, whatever the screen and text size. */
 function placeLine(poll: HTMLElement) {
   const [first, second] = [...poll.querySelectorAll<HTMLElement>(".half")];
@@ -323,10 +321,15 @@ function placeLine(poll: HTMLElement) {
   // the words' height once the result is fully open, even while it's still opening
   const tall = (half: HTMLElement) => {
     const result = half.querySelector<HTMLElement>(".result")!;
-    const fact = half.querySelector<HTMLElement>(".fact-line")!;
-    const open = fact.offsetTop + fact.offsetHeight - half.querySelector<HTMLElement>(".picked")!.offsetTop;
+    const last = result.firstElementChild!.lastElementChild as HTMLElement;
+    const open = last.offsetTop + last.offsetHeight - half.querySelector<HTMLElement>(".picked")!.offsetTop;
     return words(half).offsetHeight - result.offsetHeight + (side ? open : 0);
   };
+
+  // the label sits on the line, half of it on each side, unless there's one drawing for both
+  const onLine = poll.dataset.one == null && !beside;
+  const above = onLine ? Math.max(GAP, label.offsetHeight / 2 + 12) : GAP;
+  const below = onLine ? label.offsetHeight / 2 + 12 : 64;
 
   let said = 0;
   let line = 0;
@@ -337,17 +340,17 @@ function placeLine(poll: HTMLElement) {
     poll.style.setProperty("--small", `${small}`);
     said = words(first).offsetTop + tall(first);
     under = tall(second) + parseFloat(getComputedStyle(words(second)).bottom);
-    const least = said + GAP;
-    const most = all - under - labelEnd(label);
+    const least = said + above;
+    const most = all - under - below;
     line = Math.max(least, Math.min(all * SHARE[side ?? "none"], most));
-    if (beside ? said + 16 <= all && (poll.dataset.one != null ? under + 60 : labelEnd(label) + under) <= all : least <= most) break;
+    if (beside ? said + 16 <= all && under + 64 <= all : least <= most) break;
   }
   poll.style.setProperty("--line", `${Math.round(line)}px`);
   poll.style.setProperty("--said", `${Math.round(said)}px`);
   poll.style.setProperty("--under", `${Math.round(under)}px`);
   // one drawing for both gets smaller when there's little room between the words
-  const room = all - under - labelEnd(label) - said;
-  poll.style.setProperty("--draw", `${Math.min(1, Math.max(0.5, room / (0.4 * poll.offsetWidth)))}`);
+  const room = all - under - 64 - said;
+  poll.style.setProperty("--draw", `${Math.min(1, Math.max(0.5, room / (0.55 * poll.offsetWidth)))}`);
 }
 
 /** Counts up to `to` when `run` turns true. */
@@ -417,6 +420,8 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
               </span>
             </span>
             <span className="fact-line">{option.fact}</span>
+            {/* a button can't go inside a button, so this keeps its place */}
+            {option.why && <span className="why-room" />}
           </span>
         </span>
       </span>
@@ -426,11 +431,13 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
     <div ref={poll} className="poll" data-side={side} data-one={card.drawing && ""} role="group" aria-label={card.question}>
       {card.drawing && <Pic picture={card.drawing} />}
       {half(first, "first")}
+      {side && <WhyButton why={first.why} className="button solid poll-why first" />}
       {half(second, "second")}
+      {side && <WhyButton why={second.why} className="button solid poll-why second" />}
       <span className="seam" aria-hidden>
         <span>{side ? card.measure : "Tap one"}</span>
       </span>
-      {side && <WhyButton why={card.why} className="button solid poll-why" />}
+      {side && <WhyButton why={card.why} className="button solid poll-why both" />}
       <span className="sr-only" aria-live="polite">
         {side && `${card.options.map((o) => `${o.bold}, ${o.share}%. ${o.fact}`).join(" ")} ${card.measure}`}
       </span>

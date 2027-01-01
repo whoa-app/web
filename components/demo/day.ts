@@ -30,7 +30,7 @@ type Titled = { kind: string; light: string; bold: string; detail?: string; why?
  * `reveal` is how a guess is answered: `zoom` starts close in and pulls back, `colour` starts in black and white.
  * `dots` is drawn live, and the picture is only for the end. `plain` leaves the picture as it is. A guess with no `answer` has no right one.
  * `look` is one place seen from two spots, and `pair` is one picture shown twice, side by side.
- * `drawing` is one picture across both sides of a poll.
+ * `drawing` is one picture across both sides of a poll. Only then can the poll have a `why` of its own: otherwise it goes on the side it explains.
  * `talk` asks something with no right answer. `hint` is what the empty box says. Only the question is ever sent, and only by the visitor.
  * `steps` takes our own picture through a change, one tap at a time, and `effect` is the change. `note` says how true to life it is.
  * On a `turn`, `effect` is what happens to a photo someone adds. `choices` are asked about it afterwards, each with its own answer.
@@ -43,7 +43,7 @@ export type Card =
   | (Titled & { type: "pair"; picture: Picture; after: Done & Switch })
   | (Titled & { type: "talk"; picture: Picture; hint: string })
   | (Titled & { type: "steps"; picture: Picture; effect: "sink"; steps: (Done & { label: string })[]; note: string })
-  | { type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string; drawing?: Picture; why?: Why }
+  | ({ type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string } & ({ drawing: Picture; why?: Why } | { drawing?: undefined; why?: undefined }))
   | (Titled & { type: "turn"; picture: Picture; effect: "lake" | "light" | "near"; done: Done; choices?: (Done & { label: string; why?: Why })[] });
 
 /** The button that turns a card over, and back. */
@@ -52,8 +52,8 @@ type Switch = { show: string; hide: string };
 /** What the words turn into. */
 type Done = { light: string; bold: string; detail?: string };
 
-/** `id` is what gets saved. `lead` and `bold` are the option's half of the question. `share` is an example percentage: nobody has voted yet, and `measure` has to say so. `fact` is real, about what the picture shows, and appears after a pick. `dark` is for a picture that is black behind the words already. */
-export type Option = { id: string; lead?: string; bold: string; share: number; fact: string; picture: Picture; dark?: boolean };
+/** `id` is what gets saved. `lead` and `bold` are the option's half of the question. `share` is an example percentage: nobody has voted yet, and `measure` has to say so. `fact` is real, about what the picture shows, and appears after a pick. `why` explains that side only, and its button goes under that side's fact. `dark` is for a picture that is black behind the words already. */
+export type Option = { id: string; lead?: string; bold: string; share: number; fact: string; why?: Why; picture: Picture; dark?: boolean };
 
 export type Day = {
   /** Also its address: whoa.social/<id>. */

@@ -149,7 +149,7 @@ export const space: Day = {
         { id: "float", lead: "Float", bold: "above Earth", share: 54, fact: "You’d see the Sun rise 16 times a day. The space station goes right round the Earth about every 90 minutes.", picture: picture.float, dark: true },
         { id: "walk", lead: "or walk", bold: "on the Moon", share: 46, fact: "The first footpaths are still there, and you can see them from orbit. There’s no wind or rain to wipe them away.", picture: picture.walk },
       ],
-      measure: "Example result, not real votes.",
+      measure: "Not real votes",
     },
     {
       type: "turn",
