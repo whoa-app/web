@@ -69,7 +69,7 @@ export const skyline: Day = {
     {
       type: "site",
       kind: "A website",
-      light: "Every building in",
+      light: "Almost every building in",
       bold: "1940 New\u00a0York.",
       detail: "Photographed one by one, for tax records. More than 720,000 pictures, all on one map.",
       url: "https://1940s.nyc/",
