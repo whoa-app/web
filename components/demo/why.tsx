@@ -108,7 +108,7 @@ export function Explained({ here, calm, onOpen, next, children }: Props) {
             <div className="actions why-actions">
               {next}
               <button className="button glass" onClick={() => setWhy(null)}>
-                Close
+                Go back
               </button>
               {more && (
                 <button

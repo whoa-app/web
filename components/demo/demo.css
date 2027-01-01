@@ -996,6 +996,7 @@
     padding-top: 0.625rem;
     font-size: calc(0.8125rem * var(--small));
     font-weight: 500;
+    white-space: nowrap;
     color: var(--label);
     text-shadow: 0 0 0.5rem rgb(3 3 3 / 0.7);
   }
@@ -1031,11 +1032,6 @@
     translate: -50% -50%;
   }
 
-  /* quieter than the results it's about */
-  .poll[data-side] .seam span {
-    font-size: 0.6875rem;
-  }
-
   .why-room {
     display: block;
     height: 3rem;
@@ -1057,10 +1053,11 @@
   .poll-why.second {
     bottom: var(--bottom);
   }
-  /* or to both, when they share one drawing. Then it's in the middle, beside the note */
+  /* or to both, when they share one drawing. Then it's in the middle */
   .poll-why.both {
     top: calc(100cqh - var(--under) - 3rem);
-    left: calc(50% + 0.25rem);
+    left: 50%;
+    translate: -50% 0;
   }
   .poll-why::after {
     content: "";
@@ -1118,11 +1115,6 @@
   /* the paper is pale */
   .poll[data-one] .seam span {
     background: rgb(8 8 8 / 0.82);
-  }
-  .poll[data-one][data-side] .seam span {
-    right: calc(50% + 0.25rem);
-    left: auto;
-    translate: 0 -50%;
   }
 
   /* a phone on its side is too short to stack them, so they stand next to each other */

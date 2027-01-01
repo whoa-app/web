@@ -52,7 +52,7 @@ type Switch = { show: string; hide: string };
 /** What the words turn into. */
 type Done = { light: string; bold: string; detail?: string };
 
-/** `id` is what gets saved. `lead` and `bold` are the option's half of the question. `share` is an example percentage: nobody has voted yet, and `measure` has to say so. `fact` is real, about what the picture shows, and appears after a pick. `why` explains that side only, and its button goes under that side's fact. `dark` is for a picture that is black behind the words already. */
+/** `id` is what gets saved. `lead` and `bold` are the option's half of the question. `share` is an example percentage: nobody has voted yet, and `measure`, shown beside each one, has to say so. `fact` is real, about what the picture shows, and appears after a pick. `why` explains that side only, and its button goes under that side's fact. `dark` is for a picture that is black behind the words already. */
 export type Option = { id: string; lead?: string; bold: string; share: number; fact: string; why?: Why; picture: Picture; dark?: boolean };
 
 export type Day = {

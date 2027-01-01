@@ -313,7 +313,7 @@ const SHARE = { none: 0.5, first: 0.6, second: 0.38 };
 function placeLine(poll: HTMLElement) {
   const [first, second] = [...poll.querySelectorAll<HTMLElement>(".half")];
   const words = (half: HTMLElement) => half.querySelector<HTMLElement>(".half-words")!;
-  const label = poll.querySelector<HTMLElement>(".seam span")!;
+  const label = poll.querySelector<HTMLElement>(".seam span");
   const side = poll.dataset.side as "first" | "second" | undefined;
   const all = poll.offsetHeight;
   const beside = second.offsetLeft > 0;
@@ -326,10 +326,10 @@ function placeLine(poll: HTMLElement) {
     return words(half).offsetHeight - result.offsetHeight + (side ? open : 0);
   };
 
-  // the label sits on the line, half of it on each side, unless there's one drawing for both
-  const onLine = poll.dataset.one == null && !beside;
-  const above = onLine ? Math.max(GAP, label.offsetHeight / 2 + 12) : GAP;
-  const below = onLine ? label.offsetHeight / 2 + 12 : 64;
+  // before a pick, a label sits on the line, half of it on each side. One drawing for both leaves room for "See why"
+  const half = label ? label.offsetHeight / 2 + 12 : 0;
+  const above = Math.max(GAP, half);
+  const below = poll.dataset.one == null && !beside ? half || GAP : 64;
 
   let said = 0;
   let line = 0;
@@ -417,6 +417,7 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
               <span>
                 {vote === option.id && "Your pick · "}
                 <Percent to={option.share} run={fresh && !calm && side !== undefined} />
+                {` · ${card.measure}`}
               </span>
             </span>
             <span className="fact-line">{option.fact}</span>
@@ -435,11 +436,11 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
       {half(second, "second")}
       {side && <WhyButton why={second.why} className="button solid poll-why second" />}
       <span className="seam" aria-hidden>
-        <span>{side ? card.measure : "Tap one"}</span>
+        {!side && <span>Tap one</span>}
       </span>
       {side && <WhyButton why={card.why} className="button solid poll-why both" />}
       <span className="sr-only" aria-live="polite">
-        {side && `${card.options.map((o) => `${o.bold}, ${o.share}%. ${o.fact}`).join(" ")} ${card.measure}`}
+        {side && `${card.options.map((o) => `${o.bold}, ${o.share}%. ${card.measure}. ${o.fact}`).join(" ")}`}
       </span>
     </div>
   );
