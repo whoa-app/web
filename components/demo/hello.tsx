@@ -3,7 +3,7 @@
 import { animate, motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Words } from "@/components/demo/card-body";
-import type { Why } from "@/components/demo/day";
+import type { Source, Why } from "@/components/demo/day";
 import { Explained, WhyButton } from "@/components/demo/why";
 
 /** Minutes for light to reach Voyager 1, from JPL Horizons. It wavers as the Earth goes round the Sun. */
@@ -90,10 +90,15 @@ const WHY: Why = {
   ],
 };
 
-type Props = { active: boolean; calm: boolean; next: string; onDone: () => void };
+export const SOURCES: Source[] = [
+  { title: "One light-day away", by: "NASA", why: "The day Voyager 1 got that far", url: "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/" },
+  { title: "Where is it now?", by: "NASA", why: "Live numbers that keep going up", url: "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" },
+];
+
+type Props = { active: boolean; calm: boolean; next: string; onTold: (told: boolean) => void; onDone: () => void };
 
 /** Opens the day, before its cards: a hello leaves for Voyager 1, at the speed of light. Nothing is really sent. */
-export function Hello({ active, calm, next, onDone }: Props) {
+export function Hello({ active, calm, next, onTold, onDone }: Props) {
   const [step, setStep] = useState<Step>("ready");
   const [times, setTimes] = useState({ there: "", back: "" });
   const stage = useRef<HTMLDivElement>(null);
@@ -129,6 +134,8 @@ export function Hello({ active, calm, next, onDone }: Props) {
     const wait = setTimeout(() => next && p.set(next[1]), step === "sent" ? 1300 : 2000);
     return () => clearTimeout(wait);
   }, [flying, calm, active, p, calm ? step : null]); // eslint-disable-line react-hooks/exhaustive-deps -- only the still version goes step by step
+
+  useEffect(() => onTold(step === "done"), [step, onTold]);
 
   useEffect(() => {
     if (step === "done" && stage.current?.contains(document.activeElement)) start.current?.focus({ preventScroll: true });

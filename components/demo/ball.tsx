@@ -3,10 +3,10 @@
 import { animate, motion, useMotionValue, useMotionValueEvent } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Words } from "@/components/demo/card-body";
-import type { Why } from "@/components/demo/day";
+import type { Source, Why } from "@/components/demo/day";
 import { Explained, WhyButton } from "@/components/demo/why";
 
-type Props = { active: boolean; calm: boolean; next: string; onDone: () => void };
+type Props = { active: boolean; calm: boolean; next: string; onTold: (told: boolean) => void; onDone: () => void };
 
 const WHY: Why = {
   ask: "How can so much sea fit in there?",
@@ -35,8 +35,13 @@ function verdict(guess: number) {
   return `Yours would hold ${round} times as much.`;
 }
 
+export const SOURCES: Source[] = [
+  { title: "All the water in one ball", by: "US Geological Survey", why: "The picture this comes from", url: "https://www.usgs.gov/media/images/all-earths-water-a-single-sphere" },
+  { title: "How much water is there?", by: "US Geological Survey", why: "Where it all is, from sea to sky", url: "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth" },
+];
+
 /** How big a ball would all the water on Earth make? Drag to guess, then see. */
-export function Ball({ active, calm, next, onDone }: Props) {
+export function Ball({ active, calm, next, onTold, onDone }: Props) {
   const [guess, setGuess] = useState<number | null>(null);
   const done = guess !== null;
   const [touched, setTouched] = useState(false);
@@ -52,6 +57,8 @@ export function Ball({ active, calm, next, onDone }: Props) {
     const at = s * R * Math.SQRT1_2;
     grip.current?.setAttribute("transform", `translate(${at} ${at})`);
   });
+
+  useEffect(() => onTold(done), [done, onTold]);
 
   useEffect(() => {
     if (done) start.current?.focus({ preventScroll: true });

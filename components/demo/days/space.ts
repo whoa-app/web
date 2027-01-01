@@ -86,6 +86,10 @@ export const space: Day = {
         ],
       },
       picture: picture.earthset,
+      sources: [
+        { title: "Walk the solar system", by: "NOIRLab", why: "Build it outdoors, with a peppercorn for Earth", url: "https://noirlab.edu/public/products/educational-programs/eduprog032/" },
+        { title: "How big, and how far", by: "NASA", why: "Every planet’s size and distance, in one table", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" },
+      ],
     },
     {
       type: "guess",
@@ -113,6 +117,11 @@ export const space: Day = {
         ],
       },
       picture: picture.mars,
+      sources: [
+        { title: "Why is the sky blue?", by: "NASA Space Place", why: "An easy read, with Mars at the end", url: "https://spaceplace.nasa.gov/blue-sky/en/" },
+        { title: "The photo on this card", by: "NASA", why: "See it full size, and how it was taken", url: "https://science.nasa.gov/photojournal/a-moment-frozen-in-time/" },
+        { title: "Another blue sunset", by: "NASA", why: "The Curiosity rover saw it too, ten years later", url: "https://science.nasa.gov/photojournal/sunset-in-mars-gale-crater/" },
+      ],
     },
     {
       type: "video",
@@ -140,6 +149,11 @@ export const space: Day = {
         hide: "Watch it again",
         picture: picture.apollo15,
       },
+      sources: [
+        { title: "The same test in a giant room with no air", by: "BBC, with Brian Cox", why: "Watch a bowling ball and feathers fall", url: "https://www.youtube.com/watch?v=E43-CfukEgs" },
+        { title: "The drop on the Moon", by: "NASA", why: "The real clip, and what happened", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html" },
+        { title: "Why they land together", by: "NASA", why: "The maths, step by step", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/motion-of-free-falling-object/" },
+      ],
     },
     {
       type: "poll",
@@ -150,6 +164,10 @@ export const space: Day = {
         { id: "walk", lead: "or walk", bold: "on the Moon", share: 46, fact: "The first footpaths are still there, and you can see them from orbit. There’s no wind or rain to wipe them away.", picture: picture.walk },
       ],
       measure: "Not real votes",
+      sources: [
+        { title: "The space station in numbers", by: "NASA", why: "The 16 sunrises, and much more", url: "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" },
+        { title: "The footpaths, from orbit", by: "NASA", why: "See the trails left at the first landing", url: "https://science.nasa.gov/resource/apollo-11-landing-site/" },
+      ],
     },
     {
       type: "turn",
@@ -189,6 +207,11 @@ export const space: Day = {
           } },
       ],
       picture: picture.moonrise,
+      sources: [
+        { title: "What is a light-year?", by: "NASA Space Place", why: "An easy read about looking back in time", url: "https://spaceplace.nasa.gov/light-year/en/" },
+        { title: "Where moonlight comes from", by: "NASA", why: "Why the Moon is bright, and why it changes", url: "https://science.nasa.gov/moon/moonlight/" },
+        { title: "Facts about the Moon", by: "NASA", why: "How far it is, and lots more", url: "https://science.nasa.gov/moon/facts/" },
+      ],
     },
   ],
 };

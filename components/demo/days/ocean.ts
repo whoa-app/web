@@ -132,6 +132,11 @@ export const ocean: Day = {
           "At the far end of this bay, the sea can rise 16 metres, then leave again.",
         ],
       },
+      sources: [
+        { title: "Plan a walk on the sea floor", by: "Hopewell Rocks park", why: "Tide times, and what you can see", url: "https://www.parcsnbparks.ca/parks/hopewell-rocks/" },
+        { title: "The highest tides on Earth", by: "NOAA", why: "A quick read on why they’re here", url: "https://oceanservice.noaa.gov/facts/highesttide.html" },
+        { title: "The bay that sloshes", by: "NOAA", why: "The bay’s shape, and how its water rocks back and forth", url: "https://www.noaa.gov/ocean/fundy-max" },
+      ],
     },
     {
       type: "guess",
@@ -158,6 +163,10 @@ export const ocean: Day = {
         ],
       },
       picture: picture.glow,
+      sources: [
+        { title: "What makes the sea glow?", by: "NOAA", why: "A quick read on living light", url: "https://oceanservice.noaa.gov/facts/biolum.html" },
+        { title: "Tiny lights, up close", by: "Latz Lab, UC San Diego", why: "Why each one flashes, by people who study them", url: "https://latzlab.ucsd.edu/bioluminescence/dinoflagellates/dinoflagellate-bioluminescence/" },
+      ],
     },
     {
       type: "site",
@@ -179,6 +188,11 @@ export const ocean: Day = {
         ],
       },
       picture: picture.drift,
+      sources: [
+        { title: "The bath toys’ journey", by: "NOAA", why: "The real story, with a map to fill in", url: "https://nmssanctuaries.blob.core.windows.net/sanctuaries-prod/media/docs/20231129-mapping-friendly-floatees-handout.pdf" },
+        { title: "The sea in motion", by: "NASA", why: "A beautiful film of the currents", url: "https://science.nasa.gov/svs/perpetual-ocean/" },
+        { title: "How the big loops work", by: "NOAA", why: "Wind and a spinning Earth, with pictures", url: "https://oceanservice.noaa.gov/education/tutorial_currents/04currents3.html" },
+      ],
     },
     {
       type: "poll",
@@ -206,6 +220,11 @@ export const ocean: Day = {
         { id: "manta", lead: "or a", bold: "manta ray", share: 46, fact: "It has the biggest brain of any fish.", picture: picture.manta },
       ],
       measure: "Not real votes",
+      sources: [
+        { title: "From stars to sharks", by: "NASA", why: "How a tool for finding stars learned to find sharks", url: "https://spinoff.nasa.gov/Spinoff2009/er_1.html" },
+        { title: "Help name a shark", by: "Sharkbook", why: "Send in a photo, and they match its spots", url: "https://www.sharkbook.ai/" },
+        { title: "Meet the mantas", by: "Manta Trust", why: "About the fish with the biggest brain", url: "https://www.mantatrust.org/what-are-mobulids" },
+      ],
     },
     {
       type: "steps",
@@ -222,6 +241,10 @@ export const ocean: Day = {
       note: "Close to how clear sea looks, not exact.",
       picture: picture.red,
       why: RED,
+      sources: [
+        { title: "Why so many deep fish are red", by: "NOAA", why: "A quick read on how red hides them", url: "https://oceanexplorer.noaa.gov/ocean-fact/red-color/" },
+        { title: "How far does light go?", by: "NOAA", why: "Where the sea turns dark", url: "https://oceanservice.noaa.gov/facts/light_travel.html" },
+      ],
     },
     {
       type: "video",
@@ -249,6 +272,10 @@ export const ocean: Day = {
           "None of them could live alone. So is it many animals, or one?",
         ],
       },
+      sources: [
+        { title: "The animal in this video", by: "NOAA", why: "See the whole dive clip", url: "https://oceanexplorer.noaa.gov/multimedia/okeanos-explorations-ex2104-dives-dive13-media-dive13-dandelion/" },
+        { title: "What is a siphonophore?", by: "Woods Hole Oceanographic", why: "An easy read on animals made of animals", url: "https://www.whoi.edu/ocean-learning-hub/ocean-facts/siphonophore/" },
+      ],
     },
     {
       type: "talk",
@@ -267,6 +294,11 @@ export const ocean: Day = {
         ],
       },
       picture: picture.whale,
+      sources: [
+        { title: "The alphabet of sperm whales", by: "MIT News", why: "What the scientists found, in plain words", url: "https://news.mit.edu/2024/csail-ceti-explores-sperm-whale-alphabet-0507" },
+        { title: "Project CETI", by: "Project CETI", why: "The team trying to understand them", url: "https://www.projectceti.org/" },
+        { title: "The full study", by: "Nature Communications", why: "Every click they counted. Free to read", url: "https://www.nature.com/articles/s41467-024-47221-8" },
+      ],
     },
     {
       type: "guess",
@@ -293,6 +325,10 @@ export const ocean: Day = {
         ],
       },
       picture: picture.orbit,
+      sources: [
+        { title: "Where is Point Nemo?", by: "NOAA", why: "A quick read on the loneliest spot", url: "https://oceanservice.noaa.gov/facts/nemo.html" },
+        { title: "The farthest place from land", by: "Britannica", why: "Who’s closest, and what’s buried there", url: "https://www.britannica.com/place/oceanic-pole-of-inaccessibility" },
+      ],
     },
   ],
 };

@@ -127,7 +127,8 @@ function Site({ card }: { card: Of<"site"> }) {
 function Guess({ card, kept, onKeep }: { card: Of<"guess"> } & Keeps) {
   const guess = kept as string | null;
   // already answered when they came back to it, so the words are just there
-  const [before] = useState(guess);
+  const [before, setBefore] = useState(guess);
+  if (before && !guess) setBefore(null);
   const pick = (choice: string, button: HTMLElement) => {
     onKeep(choice);
     // the buttons go away, so the card takes the focus back
@@ -149,7 +150,7 @@ function Guess({ card, kept, onKeep }: { card: Of<"guess"> } & Keeps) {
           <Words key="ask" kind={card.kind} light={card.light} bold={card.bold}>
             <div className="actions">
               {card.choices.map((choice) => (
-                <button key={choice} className="button glass" onClick={(e) => pick(choice, e.currentTarget)}>
+                <button key={choice} data-act={choice} className="button glass" onClick={(e) => pick(choice, e.currentTarget)}>
                   {choice}
                 </button>
               ))}
@@ -168,7 +169,6 @@ function Video({ card, depth, active, calm, kept, onKeep }: { card: Of<"video">;
   const [playing, setPlaying] = useState(false);
   const [seen, setSeen] = useState(false);
   const after = kept === true;
-  const [before] = useState(after);
   // it starts one card early, so it is already moving when it comes into view
   const near = active && !after && (depth === 0 || depth === 1);
 
@@ -229,13 +229,27 @@ function Video({ card, depth, active, calm, kept, onKeep }: { card: Of<"video">;
           <PlayMark shown={!playing && depth === 0} />
         </button>
       )}
-      <Turned card={card} after={after} before={before} onTurn={() => onKeep(!after)} />
+      <Turned
+        card={card}
+        after={after}
+        onTurn={() => {
+          if (after) {
+            // back to how it began, from the first moment
+            if (video.current) video.current.currentTime = 0;
+            setWanted(!calm);
+          }
+          onKeep(!after);
+        }}
+      />
     </>
   );
 }
 
 /** The words of a card with another side to it, and the button that turns it over. */
-function Turned({ card, after, before, onTurn }: { card: Of<"video" | "look" | "pair">; after: boolean; before: boolean; onTurn: () => void }) {
+function Turned({ card, after, onTurn }: { card: Of<"video" | "look" | "pair">; after: boolean; onTurn: () => void }) {
+  // already turned when they came back to it, so the words are just there
+  const [before, setBefore] = useState(after);
+  if (before && !after) setBefore(false);
   return (
     <>
       <div aria-live="polite">
@@ -254,7 +268,6 @@ function Turned({ card, after, before, onTurn }: { card: Of<"video" | "look" | "
 /** One place from two spots. */
 function Look({ card, kept, onKeep }: { card: Of<"look"> } & Keeps) {
   const after = kept === true;
-  const [before] = useState(after);
   return (
     <>
       <div className="before" data-on={after || undefined} aria-hidden={after}>
@@ -264,7 +277,7 @@ function Look({ card, kept, onKeep }: { card: Of<"look"> } & Keeps) {
         <Pic picture={card.after.picture} />
       </div>
       <div className="scrim clear" />
-      <Turned card={card} after={after} before={before} onTurn={() => onKeep(!after)} />
+      <Turned card={card} after={after} onTurn={() => onKeep(!after)} />
     </>
   );
 }
@@ -272,14 +285,13 @@ function Look({ card, kept, onKeep }: { card: Of<"look"> } & Keeps) {
 /** One photo, twice. The second slides over the first, to show they're the same. */
 function Pair({ card, kept, onKeep }: { card: Of<"pair"> } & Keeps) {
   const after = kept === true;
-  const [before] = useState(after);
   return (
     <>
       <div className="pair" data-on={after || undefined}>
         <Pic picture={card.picture} />
         <Pic picture={{ ...card.picture, alt: "The same photo again" }} />
       </div>
-      <Turned card={card} after={after} before={before} onTurn={() => onKeep(!after)} />
+      <Turned card={card} after={after} onTurn={() => onKeep(!after)} />
     </>
   );
 }
@@ -374,7 +386,8 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
   const side = vote === first.id ? "first" : vote === second.id ? "second" : undefined;
   const poll = useRef<HTMLDivElement>(null);
   // no counting on the way back to a poll that's already answered
-  const [fresh] = useState(vote === null);
+  const [fresh, setFresh] = useState(vote === null);
+  if (!fresh && vote === null) setFresh(true);
 
   useLayoutEffect(() => placeLine(poll.current!), [side]);
   useEffect(() => {
@@ -388,6 +401,7 @@ function Poll({ card, calm, vote, onVote }: { card: Of<"poll">; calm: boolean; v
   const half = (option: Option, where: "first" | "second") => (
     <button
       className={`half ${where}`}
+      data-act={option.id}
       data-dark={option.dark}
       aria-pressed={vote === option.id}
       aria-label={option.bold}
@@ -514,7 +528,7 @@ function Steps({ card, kept, onKeep }: { card: Of<"steps"> } & Keeps) {
         {/* See why is here from the start, or the steps would move from under a finger */}
         <div className="actions">
           {card.steps.map((step, i) => (
-            <button key={step.label} className="button glass" aria-pressed={on === i} onClick={() => onKeep(i)}>
+            <button key={step.label} data-act={i} className="button glass" aria-pressed={on === i} onClick={() => onKeep(i)}>
               {step.label}
             </button>
           ))}
@@ -598,7 +612,7 @@ function Turn({ card, here, moving, photo, onPhoto, kept, onKeep }: TurnProps) {
           )}
           <label className={asking ? "again" : "button glass"}>
             {photo ? "Choose another" : "Choose a photo"}
-            <input type="file" accept="image/*" onChange={choose} />
+            <input type="file" accept="image/*" data-act="photo" onChange={choose} />
           </label>
           {!asking && <WhyButton why={why} />}
         </div>

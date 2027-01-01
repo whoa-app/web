@@ -24,6 +24,9 @@ export type Picture = {
 /** Why it happens: what it seemed and what it is, then the cause, beside a drawing of the part that's hard to picture. The last line is set larger, so it's the one worth remembering. */
 export type Why = { ask: string; diagram: DiagramName; lines: string[] };
 
+/** A page someone can open to go deeper. `title` is what it answers or shows, `by` is who made it, and `why` is what makes it worth opening, in a few words. It has to support what the card says, and someone has to have read it. On a card that's always open, `title` can't give the answer away. */
+export type Source = { title: string; by: string; why: string; url: string };
+
 type Titled = { kind: string; light: string; bold: string; detail?: string; why?: Why };
 
 /**
@@ -35,7 +38,7 @@ type Titled = { kind: string; light: string; bold: string; detail?: string; why?
  * `steps` takes our own picture through a change, one tap at a time, and `effect` is the change. `note` says how true to life it is.
  * On a `turn`, `effect` is what happens to a photo someone adds. `choices` are asked about it afterwards, each with its own answer.
  */
-export type Card =
+export type Card = { /** Two or three, easiest first. */ sources: Source[] } & (
   | (Titled & { type: "site"; picture: Picture; url: string; action: string; note: string })
   | (Titled & { type: "guess"; picture: Picture; reveal: "zoom" | "colour" | "dots" | "plain"; choices: string[]; answer?: string; done: Done & { note?: string }; note: string })
   | (Titled & { type: "video"; picture: Picture; video: { mp4: string; webm: string }; after: Done & { picture: Picture } & Switch })
@@ -44,7 +47,8 @@ export type Card =
   | (Titled & { type: "talk"; picture: Picture; hint: string })
   | (Titled & { type: "steps"; picture: Picture; effect: "sink"; steps: (Done & { label: string })[]; note: string })
   | ({ type: "poll"; kind: string; question: string; options: [Option, Option]; measure: string } & ({ drawing: Picture; why?: Why } | { drawing?: undefined; why?: undefined }))
-  | (Titled & { type: "turn"; picture: Picture; effect: "lake" | "light" | "near"; done: Done; choices?: (Done & { label: string; why?: Why })[] });
+  | (Titled & { type: "turn"; picture: Picture; effect: "lake" | "light" | "near"; done: Done; choices?: (Done & { label: string; why?: Why })[] })
+);
 
 /** The button that turns a card over, and back. */
 type Switch = { show: string; hide: string };

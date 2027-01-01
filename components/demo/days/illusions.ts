@@ -114,6 +114,10 @@ export const illusions: Day = {
           "The mirror isn’t lying. It’s showing you the back.",
         ],
       },
+      sources: [
+        { title: "The tube, turning", by: "Kokichi Sugihara", why: "A short film of the real thing. Watch it twice", url: "https://www.youtube.com/watch?v=oWfFco7K9v8" },
+        { title: "How the shape is made", by: "Kokichi Sugihara", why: "His own paper, with the maths. Free to read", url: "https://www.mdpi.com/2073-8994/8/4/21" },
+      ],
     },
     {
       type: "look",
@@ -140,6 +144,10 @@ export const illusions: Day = {
         hide: "Step back",
         picture: picture.domeSide,
       },
+      sources: [
+        { title: "The fake dome", by: "Sant’Ignazio church", why: "A few words from the church itself", url: "https://chiesasantignazio.it/en/works-art-church/" },
+        { title: "Visit the church", by: "Turismo Roma", why: "Where to stand, and what else to look up at", url: "https://www.turismoroma.it/en/places/church-st-ignatius-loyola" },
+      ],
     },
     {
       type: "guess",
@@ -166,6 +174,11 @@ export const illusions: Day = {
         ],
       },
       picture: picture.dots,
+      sources: [
+        { title: "Try it live", by: "Michael Bach", why: "Change the background, and every dot shows up", url: "https://michaelbach.de/ot/lum-NinioDots/" },
+        { title: "Test the edge of your sight", by: "Exploratorium", why: "An experiment to do at home", url: "https://www.exploratorium.edu/snacks/peripheral-vision" },
+        { title: "The first study", by: "Ninio and Stevens", why: "A short summary of the original paper", url: "https://pubmed.ncbi.nlm.nih.gov/11220212/" },
+      ],
     },
     {
       type: "pair",
@@ -190,6 +203,10 @@ export const illusions: Day = {
         show: "Slide one over",
         hide: "Pull them apart",
       },
+      sources: [
+        { title: "The leaning towers", by: "Illusion of the Year", why: "The 2007 winner, in the makers’ words", url: "https://illusionoftheyear.com/2007/05/the-leaning-tower-illusion/" },
+        { title: "Why it works", by: "Scholarpedia", why: "By the people who found it, with more pictures", url: "http://www.scholarpedia.org/article/Leaning_tower_illusion" },
+      ],
     },
     {
       type: "video",
@@ -217,6 +234,10 @@ export const illusions: Day = {
         hide: "Watch it again",
         picture: picture.lines,
       },
+      sources: [
+        { title: "Play with the wheel", by: "Michael Bach", why: "Press “Linear”, and the wheel disappears", url: "https://michaelbach.de/ot/mot-Tusi/" },
+        { title: "Tusi or not Tusi", by: "Illusion of the Year", why: "Watch the illusion from the 2013 contest", url: "https://illusionoftheyear.com/2013/05/tusi-or-not-tusi/" },
+      ],
     },
     {
       type: "guess",
@@ -244,6 +265,10 @@ export const illusions: Day = {
         ],
       },
       picture: picture.hill,
+      sources: [
+        { title: "Visiting Magnetic Hill", by: "Incredible India", why: "Where it is, and how warm it gets each month", url: "https://www.incredibleindia.gov.in/en/ladakh/leh/magnetic-hill" },
+        { title: "Hills that run backwards", by: "Bressan and others", why: "Scientists built small ones to test it. A short summary", url: "https://pubmed.ncbi.nlm.nih.gov/12930474/" },
+      ],
     },
     {
       type: "poll",
@@ -265,6 +290,11 @@ export const illusions: Day = {
         { id: "rabbit", lead: "or a", bold: "rabbit", share: 42, fact: "At Easter, the top answer was a bunny. We see what we expect to see.", picture: picture.duck, dark: true },
       ],
       measure: "Not real votes",
+      sources: [
+        { title: "The duck and the rabbit", by: "Illusions Index", why: "Where the drawing came from, in 1892", url: "https://www.illusionsindex.org/i/duck-rabbit" },
+        { title: "How we see what we see", by: "Kyle Mathewson", why: "What happens when there are two of them", url: "https://sites.psych.ualberta.ca/kylemathewson/duck-duck-rabbit-how-we-see-what-we-see/" },
+        { title: "The Easter study", by: "Brugger and Brugger", why: "A short summary of the original paper", url: "https://pubmed.ncbi.nlm.nih.gov/8483671/" },
+      ],
     },
     {
       type: "turn",
@@ -289,6 +319,10 @@ export const illusions: Day = {
         ],
       },
       picture: picture.moon,
+      sources: [
+        { title: "Size and distance", by: "Exploratorium", why: "A trick to make at home, with a box and two circles", url: "https://www.exploratorium.edu/snacks/size-distance" },
+        { title: "Near looks big", by: "Michael Bach", why: "An illusion to try, about the same idea", url: "https://michaelbach.de/ot/sze-sizeConstancy/" },
+      ],
     },
   ],
 };

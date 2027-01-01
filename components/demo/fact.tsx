@@ -2,6 +2,7 @@
 
 import { animate, motion, useMotionValue, useMotionValueEvent, useTransform } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import type { Source } from "@/components/demo/day";
 import { Words } from "@/components/demo/card-body";
 
 type Step = "setting" | "down" | "back" | "twice";
@@ -17,16 +18,22 @@ const WORDS: Record<Step, { light: string; bold: string; detail?: string }> = {
   },
 };
 
-/** How much of the tower the lift travels, as a part of the whole demo's height. */
-const TRAVEL = 0.33;
+/** How much of the tower the lift travels, from the ground to just under the tip. */
+const TRAVEL = 0.8;
 
 const clamp = (n: number) => Math.min(Math.max(n, 0), 1);
 
+export const SOURCES: Source[] = [
+  { title: "Can you watch the sunset twice?", by: "India Today", why: "How the trick works at the Burj Khalifa", url: "https://www.indiatoday.in/information/story/burj-khalifa-sunset-why-sun-sets-later-on-upper-floors-2931761-2026-06-22" },
+  { title: "Sunset comes later upstairs", by: "RNZ", why: "Why people high up waited longer to eat in Ramadan", url: "https://www.rnz.co.nz/news/world/81937/height-calculations-included-in-ramadan-rules" },
+];
+
 /** Opens the day, before its cards: the sun goes down, and the lift brings it back. */
-export function Fact({ calm, next, onDone }: { calm: boolean; next: string; onDone: () => void }) {
+export function Fact({ calm, next, onTold, onDone }: { calm: boolean; next: string; onTold: (told: boolean) => void; onDone: () => void }) {
   const [step, setStep] = useState<Step>("setting");
   const [held, setHeld] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
+  const tower = useRef<HTMLDivElement>(null);
   const start = useRef<HTMLButtonElement>(null);
   const drag = useRef<{ id: number; y: number; from: number; moved: boolean; lift: boolean } | null>(null);
 
@@ -37,7 +44,7 @@ export function Fact({ calm, next, onDone }: { calm: boolean; next: string; onDo
   const sunY = useTransform(height, (h) => `${-4 - 14 * h}cqh`);
   const light = useTransform(height, (h) => 0.2 + 0.8 * clamp((h + 1) / 1.5));
   const dark = useTransform(height, (h) => 1 - clamp((h + 1) / 1.2));
-  const liftY = useTransform(lift, (l) => `${-l * TRAVEL * 100}cqh`);
+  const liftY = useTransform(lift, (l) => `calc(${-l * TRAVEL} * var(--tower))`);
   const [floor, setFloor] = useState(0);
   /** Where the lift is heading, so quick key presses add up while it is still moving. */
   const heading = useRef(0);
@@ -68,6 +75,8 @@ export function Fact({ calm, next, onDone }: { calm: boolean; next: string; onDo
   useEffect(() => {
     if (step === "twice" && stage.current?.contains(document.activeElement)) start.current?.focus({ preventScroll: true });
   }, [step]);
+
+  useEffect(() => onTold(step === "twice"), [step, onTold]);
 
   const rise = useCallback(
     (to: number) => {
@@ -104,7 +113,7 @@ export function Fact({ calm, next, onDone }: { calm: boolean; next: string; onDo
       d.moved = true;
       stage.current?.setPointerCapture(e.pointerId);
     }
-    const to = clamp(d.from + (d.y - e.clientY) / (stage.current!.offsetHeight * TRAVEL));
+    const to = clamp(d.from + (d.y - e.clientY) / (tower.current!.offsetHeight * TRAVEL));
     if (to > 0.96) rise(1);
     else {
       heading.current = to;
@@ -144,7 +153,7 @@ export function Fact({ calm, next, onDone }: { calm: boolean; next: string; onDo
       <motion.div className="fact-sky" style={{ opacity: light }} />
       <motion.div className="fact-sun" style={{ y: sunY }} />
       <Town dark={dark} />
-      <div className="fact-tower">
+      <div ref={tower} className="fact-tower">
         <Tower light={light} dark={dark} />
         <motion.div
           className="fact-lift"

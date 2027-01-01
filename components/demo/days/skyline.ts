@@ -76,6 +76,10 @@ export const skyline: Day = {
       action: "Open 1940s.nyc",
       note: "Preview: Manhattan in 1932, by Samuel Gottscho",
       picture: picture.manhattan,
+      sources: [
+        { title: "The 1940s photo map", by: "Julian Boilen", why: "Zoom in and find a street you know", url: "https://1940s.nyc/" },
+        { title: "The tax photographs", by: "NYC Municipal Archives", why: "What the city’s own archive says about them", url: "https://a860-collectionguides.nyc.gov/repositories/2/resources/64/collection_organization" },
+      ],
     },
     {
       type: "guess",
@@ -92,6 +96,10 @@ export const skyline: Day = {
       },
       note: "Photo: Jialiang Gao, CC BY-SA 3.0",
       picture: picture.shibam,
+      sources: [
+        { title: "The Manhattan of the desert", by: "ArchDaily", why: "An easy read, with photos from the rooftops", url: "https://www.archdaily.com/771154/the-manhattan-of-the-desert-shibam-yemens-ancient-skyscraper-city" },
+        { title: "Old Walled City of Shibam", by: "UNESCO", why: "Why the whole city is protected", url: "https://whc.unesco.org/en/list/192" },
+      ],
     },
     {
       type: "video",
@@ -109,6 +117,11 @@ export const skyline: Day = {
         hide: "Back to the street",
         picture: picture.ruins,
       },
+      sources: [
+        { title: "San Francisco, before and after", by: "Library of Congress", why: "How they worked out it was filmed four days before", url: "https://blogs.loc.gov/now-see-hear/2026/04/a-tale-of-two-films-the-san-francisco-earthquake-1906-before-and-after/" },
+        { title: "The earthquake and fire", by: "US National Archives", why: "What happened, told with the papers of the time", url: "https://www.archives.gov/legislative/features/sf" },
+        { title: "The whole film", by: "Library of Congress", why: "Ride the full length of the street", url: "https://www.loc.gov/item/00694408/" },
+      ],
     },
     {
       type: "poll",
@@ -119,6 +132,10 @@ export const skyline: Day = {
         { id: "storm", lead: "or inside", bold: "the storm", share: 43, fact: "Lightning hit this Chicago tower 38 times in 2023.", picture: picture.storm },
       ],
       measure: "Not real votes",
+      sources: [
+        { title: "Fog over the desert", by: "Khalifa University", why: "Why the UAE gets it, and how they see it coming", url: "https://www.ku.ac.ae/ku-researchers-making-fog-forecasting-models-more-precise-in-the-uae" },
+        { title: "Where lightning strikes most", by: "Vaisala", why: "The 2023 count. The Chicago tower is in it", url: "https://www.vaisala.com/en/press-releases/2024-01/report-reveals-most-lightning-prone-us-metropolitan-areas-and-risk-wind-farms" },
+      ],
     },
     {
       type: "turn",
@@ -129,6 +146,10 @@ export const skyline: Day = {
       detail: "The one in front of you, or one from your photos.",
       done: { light: "Your skyline,", bold: "doubled." },
       picture: picture.dusk,
+      sources: [
+        { title: "Why a still lake is a mirror", by: "Harvard & Smithsonian", why: "One photo and a very short answer", url: "https://iyl.cfa.harvard.edu/bio_image29.html" },
+        { title: "Smooth and rough reflections", by: "The Physics Classroom", why: "Why calm water shines, and paper doesn’t", url: "https://www.physicsclassroom.com/tutorial/reflection-and-mirrors/reflection/specular-vs-diffuse-reflection" },
+      ],
     },
   ],
 };

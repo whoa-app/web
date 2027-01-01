@@ -2,31 +2,51 @@
 
 import { AnimatePresence, animate, motion, motionValue, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Ball } from "@/components/demo/ball";
+import { Ball, SOURCES as ballSources } from "@/components/demo/ball";
 import { CardBody } from "@/components/demo/card-body";
-import { Fact } from "@/components/demo/fact";
+import { Fact, SOURCES as factSources } from "@/components/demo/fact";
 import { Finish } from "@/components/demo/finish";
-import { Hello } from "@/components/demo/hello";
+import { Hello, SOURCES as helloSources } from "@/components/demo/hello";
 import { Opening } from "@/components/demo/opening";
 import { openPhoto } from "@/components/demo/photo";
 import { loadPicture } from "@/components/demo/pictures";
 import { Progress } from "@/components/demo/progress";
-import { Squares } from "@/components/demo/squares";
+import { Squares, SOURCES as squaresSources } from "@/components/demo/squares";
 import { SwipeCard, type Leave } from "@/components/demo/swipe-card";
-import type { Card, Kept, Swipe } from "@/components/demo/day";
+import { Deeper } from "@/components/demo/why";
+import type { Card, Kept, Source, Swipe } from "@/components/demo/day";
 import { days } from "@/components/demo/days";
 import { eyeBus } from "@/lib/eye-bus";
 import { current, localDate } from "@/lib/today";
 import "./demo.css";
 
-/** What comes before the cards. A new kind is a component here and a name in `day.ts`. */
-const OPENINGS = { lift: Fact, hello: Hello, squares: Squares, ball: Ball };
+/** What comes before the cards. A new kind is a component here and a name in `day.ts`. `redo` takes it back to its start, once it's been told. */
+const OPENINGS = {
+  lift: { First: Fact, sources: factSources, redo: "See it again" },
+  hello: { First: Hello, sources: helloSources, redo: "See it again" },
+  squares: { First: Squares, sources: squaresSources, redo: "Start over" },
+  ball: { First: Ball, sources: ballSources, redo: "Try again" },
+};
 
 const picturesOf = (card: Card) => {
   if (card.type === "poll") return card.options.map((o) => o.picture);
   return card.type === "video" || card.type === "look" ? [card.picture, card.after.picture] : [card.picture];
 };
 const labelOf = (card?: Card) => (card ? `${card.kind}: ${card.type === "poll" ? card.question : `${card.light} ${card.bold}`}` : "");
+
+/** The button that takes a card back to how it first looked. Cards that turn over have their own. */
+function redoOf(card: Card, kept: Kept, vote: string | null, photo: string | null) {
+  if (card.type === "guess") return kept !== null && (card.answer ? "Try again" : "See it again");
+  if (card.type === "poll") return vote !== null && "Pick again";
+  if (card.type === "steps") return kept !== null && "Start over";
+  return card.type === "turn" && photo !== null && "Remove photo";
+}
+
+/** The sources wait until nothing in them can give an answer away. */
+function sourcesOf(card: Card, kept: Kept, vote: string | null) {
+  const told = card.type === "poll" ? vote !== null : card.type === "guess" || card.type === "steps" ? kept !== null : card.type === "video" || card.type === "look" || card.type === "pair" ? kept === true : true;
+  return told ? card.sources : null;
+}
 
 type Props = {
   /** A day in `days/`. It has to stay the same while this is on screen. */
@@ -41,7 +61,7 @@ type Props = {
 export function Demo({ day: id, active, onClose }: Props) {
   const day = days[id];
   const { cards } = day;
-  const First = day.opening && OPENINGS[day.opening];
+  const first = day.opening && OPENINGS[day.opening];
   // decided once, so midnight doesn't change the words while someone is in here
   const [label] = useState(() => {
     const now = current(Object.values(days), localDate());
@@ -63,10 +83,20 @@ export function Demo({ day: id, active, onClose }: Props) {
   /** Cards brought back: how many times, and the side each came from. */
   const [returned, setReturned] = useState<Record<number, { times: number; from: 1 | -1 }>>({});
   const [said, setSaid] = useState("");
+  /** The opening has shown what it had to, and how many times it's been started over. */
+  const [told, setTold] = useState(false);
+  const [round, setRound] = useState(0);
+  const [deeper, setDeeper] = useState<Source[] | null>(null);
   if (active && !begun) setBegun(true);
 
   const index = swipes.length;
   const finished = index >= cards.length;
+
+  const at = finished || opening ? undefined : cards[index];
+  const atKept = kept[index] ?? null;
+  const redo = stage === "fact" ? told && first?.redo : at && redoOf(at, atKept, vote, photo);
+  const sources = (stage === "fact" ? told && first?.sources : at && sourcesOf(at, atKept, vote)) || null;
+  if (deeper && deeper !== sources) setDeeper(null);
 
   const leave = useRef<Leave | null>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -121,7 +151,7 @@ export function Demo({ day: id, active, onClose }: Props) {
     const to = index - 1;
     setSaid(to < 0 ? "" : labelOf(cards[to]));
     if (to < 0) {
-      setStage(First ? "fact" : "theme");
+      setStage(first ? "fact" : "theme");
       return;
     }
     // the card in hand steps back again, as the one before it comes in
@@ -134,7 +164,7 @@ export function Demo({ day: id, active, onClose }: Props) {
     setReturned((all) => ({ ...all, [to]: { times: (all[to]?.times ?? 0) + 1, from: swipes[to] === "whoa" ? 1 : -1 } }));
     setGone((g) => Math.min(g, to));
     setSwipes((all) => all.slice(0, to));
-  }, [First, cards, index, lifts, pull, swipes]);
+  }, [first, cards, index, lifts, pull, swipes]);
 
   // the next card takes focus, so a keyboard or screen reader carries on from there
   const last = useRef(index);
@@ -148,8 +178,39 @@ export function Demo({ day: id, active, onClose }: Props) {
     frame.current?.querySelector<HTMLElement>(stage === "fact" ? "[data-start]" : "[data-current]")?.focus({ preventScroll: true });
   }, [index, stage, onClose]);
 
+  // starting over gives the focus back to what was pressed the first time
+  const refocus = useRef<string | null>(null);
   useEffect(() => {
-    if (opening || !active) return;
+    if (refocus.current === null) return;
+    const acts = [...(frame.current?.querySelectorAll<HTMLElement>(stage === "fact" ? "[data-start]" : "[data-current] [data-act]") ?? [])];
+    (acts.find((el) => el.dataset.act === refocus.current) ?? acts[0])?.focus({ preventScroll: true });
+    refocus.current = null;
+  });
+  const startOver = () => {
+    setSaid("Back to the start.");
+    refocus.current = at?.type === "turn" ? "photo" : String(at?.type === "poll" ? vote : atKept);
+    if (stage === "fact") {
+      setRound((n) => n + 1);
+      return;
+    }
+    if (at?.type === "poll") setVote(null);
+    if (at?.type === "turn") {
+      setPhoto((old) => {
+        if (old) URL.revokeObjectURL(old);
+        return null;
+      });
+    }
+    setKept((all) => ({ ...all, [index]: null }));
+  };
+
+  const deeperButton = useRef<HTMLButtonElement>(null);
+  const closeDeeper = () => {
+    setDeeper(null);
+    requestAnimationFrame(() => deeperButton.current?.focus({ preventScroll: true }));
+  };
+
+  useEffect(() => {
+    if (opening || !active || deeper) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.target instanceof HTMLTextAreaElement) return;
@@ -166,7 +227,7 @@ export function Demo({ day: id, active, onClose }: Props) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [opening, finished, active, back]);
+  }, [opening, finished, active, deeper, back]);
 
   // on a touch screen, focus moves unseen until a key is pressed
   useEffect(() => {
@@ -200,7 +261,7 @@ export function Demo({ day: id, active, onClose }: Props) {
           initial={false}
           animate={opening ? (calm ? { opacity: 0 } : { y: "101%" }) : { y: 0, opacity: 1 }}
           transition={{ duration: calm ? 0.3 : 0.75, ease: [0.22, 1, 0.3, 1] }}
-          inert={opening}
+          inert={opening || deeper !== null}
         >
           {cards.map((card, i) => {
             const depth = i - index;
@@ -239,9 +300,15 @@ export function Demo({ day: id, active, onClose }: Props) {
         </motion.div>
 
         <AnimatePresence>
-          {stage === "theme" && begun && <Opening key="theme" day={day} label={label} calm={calm} onDone={() => setStage(First ? "fact" : "cards")} />}
-          {stage === "fact" && First && <First key="fact" active={active} calm={calm} next="Show me more" onDone={() => setStage("cards")} />}
+          {stage === "theme" && begun && <Opening key="theme" day={day} label={label} calm={calm} onDone={() => setStage(first ? "fact" : "cards")} />}
+          {stage === "fact" && first && (
+            <div key="fact" inert={deeper !== null}>
+              <first.First key={round} active={active} calm={calm} next="Show me more" onTold={setTold} onDone={() => setStage("cards")} />
+            </div>
+          )}
         </AnimatePresence>
+
+        <AnimatePresence>{deeper && <Deeper sources={deeper} calm={calm} onClose={closeDeeper} />}</AnimatePresence>
 
         <div className="chrome">
           <span className="wordmark" aria-hidden>
@@ -261,19 +328,33 @@ export function Demo({ day: id, active, onClose }: Props) {
         </div>
 
         <AnimatePresence>
-          {!opening && (
+          {(!opening || redo || sources) && (
             <motion.div
+              key={stage}
               className="steps"
+              data-deeper={deeper ? "" : undefined}
               initial={{ opacity: 0, visibility: "hidden" }}
               animate={{ opacity: 1, visibility: "visible", transition: { delay: 0.6, duration: 0.4 } }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
             >
-              <button aria-label="Previous" aria-keyshortcuts="Backspace" onClick={back}>
-                <Chevron d="m14.5 5.5-6.5 6.5 6.5 6.5" />
-              </button>
-              {!finished && (
-                <button aria-label="Next" onClick={() => leave.current?.("next")}>
+              {!opening && (
+                <button className="step" aria-label="Previous" aria-keyshortcuts="Backspace" onClick={back}>
+                  <Chevron d="m14.5 5.5-6.5 6.5 6.5 6.5" />
+                </button>
+              )}
+              {!opening && !finished && (
+                <button className="step" aria-label="Next" onClick={() => leave.current?.("next")}>
                   <Chevron d="m9.5 5.5 6.5 6.5-6.5 6.5" />
+                </button>
+              )}
+              {redo && (
+                <button className="redo" onClick={startOver}>
+                  {redo}
+                </button>
+              )}
+              {sources && (
+                <button ref={deeperButton} className="go-deeper" aria-expanded={deeper !== null} onClick={() => setDeeper(sources)}>
+                  Go deeper
                 </button>
               )}
             </motion.div>
@@ -281,9 +362,10 @@ export function Demo({ day: id, active, onClose }: Props) {
         </AnimatePresence>
 
         <AnimatePresence>
-          {hint && !opening && !finished && (
+          {hint && !opening && !finished && !redo && !deeper && (
             <motion.p
               className="hint"
+              data-short={sources ? "" : undefined}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, transition: { delay: 1.1, duration: 0.5 } }}
               exit={{ opacity: 0, transition: { duration: 0.15 } }}

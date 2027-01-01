@@ -3,10 +3,10 @@
 import { animate, motion, useMotionValue, useMotionValueEvent } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Words } from "@/components/demo/card-body";
-import type { Why } from "@/components/demo/day";
+import type { Source, Why } from "@/components/demo/day";
 import { Explained, WhyButton } from "@/components/demo/why";
 
-type Props = { active: boolean; calm: boolean; next: string; onDone: () => void };
+type Props = { active: boolean; calm: boolean; next: string; onTold: (told: boolean) => void; onDone: () => void };
 type Point = [number, number];
 
 const WHY: Why = {
@@ -42,8 +42,13 @@ const APART: Point = [P(...B)[0] - P(...A)[0], P(...B)[1] - P(...A)[1]];
 /** Let go this close and it settles into place. */
 const NEAR = 32;
 
+export const SOURCES: Source[] = [
+  { title: "Try it live", by: "Michael Bach", why: "Press “Animate”, and watch one square slide over", url: "https://michaelbach.de/ot/lum-adelsonCheckShadow/" },
+  { title: "The checker shadow", by: "Illusions Index", why: "Who made it, and why it works", url: "https://www.illusionsindex.org/i/adelson-s-checker-shadow-illusion" },
+];
+
 /** Two squares that don't look like the same grey, until one is moved onto the other. */
-export function Squares({ active, calm, next, onDone }: Props) {
+export function Squares({ active, calm, next, onTold, onDone }: Props) {
   // which square was put on the other
   const [moved, setMoved] = useState<string | null>(null);
   const done = moved !== null;
@@ -57,6 +62,8 @@ export function Squares({ active, calm, next, onDone }: Props) {
     setMoved(name);
     setBare(true);
   };
+
+  useEffect(() => onTold(done), [done, onTold]);
 
   useEffect(() => {
     if (done && stage.current?.contains(document.activeElement)) start.current?.focus({ preventScroll: true });
