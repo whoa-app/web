@@ -1221,6 +1221,9 @@
       top: calc(var(--top) + 3.25rem);
       translate: -50% 0;
     }
+    .poll .first .half-words {
+      top: calc(var(--top) + 2.25rem);
+    }
     .poll .poll-why.second {
       left: calc(50% + var(--edge));
     }
@@ -1449,7 +1452,8 @@
       --horizon: 42cqh;
       --tower: 31cqh;
     }
-    .fact .words .button {
+    /* the lift's words start under the horizon, so its button goes beside them */
+    .fact.lift .words .button {
       position: absolute;
       right: 0;
       bottom: 0;

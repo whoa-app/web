@@ -141,7 +141,7 @@ export function Fact({ calm, next, onTold, onDone }: { calm: boolean; next: stri
   return (
     <motion.div
       ref={stage}
-      className="fact"
+      className="fact lift"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: calm ? 0.2 : 0.5 } }}
       exit={{ opacity: 0, transition: { duration: 0.35, delay: calm ? 0 : 0.35 } }}
