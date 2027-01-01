@@ -37,7 +37,15 @@
 }
 
 :root {
+  /* Room for the phone's clock. Only the installed app runs under it: some in-app browsers, like X's,
+     start the page below the clock and still report the inset. */
+  --clock: 0px;
   --radius: 0.625rem;
+}
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  :root {
+    --clock: env(safe-area-inset-top);
+  }
 }
 
 .dark {
@@ -425,7 +433,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 0 max(1.25rem, env(safe-area-inset-left));
+    padding: max(1rem, var(--clock)) max(1.25rem, env(safe-area-inset-right)) 0 max(1.25rem, env(safe-area-inset-left));
     opacity: 0;
     transform: translateY(-0.75rem);
     transition:
@@ -1247,7 +1255,7 @@
   }
   .soon-mark {
     position: absolute;
-    top: max(1.25rem, env(safe-area-inset-top));
+    top: max(1.25rem, var(--clock));
     left: max(clamp(1.25rem, 5vw, 5rem), env(safe-area-inset-left));
     margin: -0.75rem;
     padding: 0.75rem;
@@ -1291,7 +1299,7 @@
   .explore {
     max-width: 60rem;
     min-height: 100dvh;
-    padding-block: max(1rem, env(safe-area-inset-top)) 7rem;
+    padding-block: max(1rem, var(--clock)) 7rem;
   }
   .explore-top {
     display: flex;
@@ -1504,7 +1512,7 @@
   /* credits */
   .credits {
     max-width: 60rem;
-    padding-block: max(1.5rem, env(safe-area-inset-top)) 6rem;
+    padding-block: max(1.5rem, var(--clock)) 6rem;
   }
   .credits a {
     text-decoration: underline;

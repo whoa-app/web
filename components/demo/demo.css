@@ -11,7 +11,7 @@
   /* from the words to the first button, and between buttons, across and down */
   --to-button: 1.125rem;
   --between: 0.625rem;
-  --top: max(1.125rem, calc(env(safe-area-inset-top) + 0.375rem));
+  --top: max(1.125rem, calc(var(--clock) + 0.375rem));
   --bottom: max(3.25rem, calc(env(safe-area-inset-bottom) + 2rem));
   position: absolute;
   inset: 0;
