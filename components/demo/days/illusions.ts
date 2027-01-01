@@ -73,10 +73,10 @@ const picture = {
   hill: {
     src: "/illusions/hill",
     ratio: [900, 1600],
-    alt: "A white car beside a road that seems to climb away towards bare mountains",
+    alt: "A straight, empty road that seems to climb towards bare mountains",
     focus: "50% 24%",
-    aside: "high",
-    tiny: "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBQCdASogADkAPsFUo0wnpKMiMBgIAPAYCWcAxNgJlwkTAYlIvkz/q+GniYmrXTanA7njQAD8gibyMR+KTGWhmU/PZtxHexER8mNFrOLyeePOlQ/IrF+bQwtqnALiEYqsMSFLGkNHjC+IVGWBf9krBWnRSSY5+/fUoeoL2/2qyGw968PeGbnHmHn3zWP8zJeof3ZUb6b0PKVlFFs2yShorajAAA==",
+    aside: true,
+    tiny: "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAwBgCdASogADkAPsFQoUsnpKMhsBQMAPAYCUAYcD/8CRzWK0UWOBspt2QzqyRtNHHWgVGLf14pGhgAAN1XOEZwqPkNSzORQ8m1H/hz7X5c3EQ1M/61e634XvGfWMuw2Pt6bJbXJiKhL/S75SPvNCB5gNseMY/+BD0EzlPQlkJaGNuOTxAWAv6yl47qCqLt2V3umHnWakFiXx4pgX8Tt2xgHaE/20okbpgL/fV4AAA=",
   },
 } satisfies Record<string, Picture>;
 
