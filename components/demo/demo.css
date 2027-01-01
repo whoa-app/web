@@ -1226,7 +1226,7 @@
       translate: -50% 0;
     }
     .poll .first .half-words {
-      top: calc(var(--top) + 2.25rem);
+      top: calc(var(--top) + clamp(2.25rem, 100cqh - 21rem, 3.5rem));
     }
     .poll .poll-why.second {
       left: calc(50% + var(--edge));
