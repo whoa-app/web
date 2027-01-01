@@ -71,11 +71,12 @@ export const space: Day = {
       kind: "A website",
       light: "If the Moon were",
       bold: "one pixel.",
-      detail: "The solar system, drawn to scale. Scroll from the Sun and you’ll see why they call it space.",
+      detail: "This is a map of the solar system, drawn to scale, with the Moon as one tiny dot. Start at the Sun and scroll. You’ll see why they call it space.",
       url: "https://www.joshworth.com/dev/pixelspace/pixelspace_solarsystem.html",
       action: "Open the map",
       note: "Map by Josh Worth. Photo: Earthset, NASA, Artemis II",
       why: {
+        label: "Why it’s so empty",
         ask: "Why is it so empty?",
         diagram: "pixel",
         lines: [
@@ -102,11 +103,12 @@ export const space: Day = {
       done: {
         light: "On Mars, it’s",
         bold: "blue.",
-        detail: "On Earth it’s the other way round: a blue sky and a red sunset.",
-        note: "NASA’s Spirit rover, 2005. Approximate true colour",
+        detail: "On Earth, a blue sky ends in a red sunset. On Mars, a dusty, brownish sky ends in a blue one. NASA’s Spirit rover took this photo in 2005.",
+        note: "Photo: NASA. Approximate true colour",
       },
       note: "A real photo from Mars, in black and white for now",
       why: {
+        label: "Why Mars goes blue",
         ask: "Why blue, on Mars?",
         diagram: "sunset",
         lines: [
@@ -130,6 +132,7 @@ export const space: Day = {
       bold: "Which lands first?",
       detail: "Dropped on the Moon, 2 August 1971. At full speed, then slowed down.",
       why: {
+        label: "Why it’s a tie",
         ask: "Shouldn’t the hammer win?",
         diagram: "fall",
         lines: [
@@ -144,7 +147,7 @@ export const space: Day = {
       after: {
         light: "They land",
         bold: "together.",
-        detail: "With no air in the way, heavy and light fall at the same speed.",
+        detail: "Astronaut David Scott let go of both at once, and they hit the ground together. The Moon has almost no air to slow the feather down.",
         show: "See the answer",
         hide: "Watch it again",
         picture: picture.apollo15,
@@ -160,8 +163,8 @@ export const space: Day = {
       kind: "A poll",
       question: "One day in space. Which one?",
       options: [
-        { id: "float", lead: "Float", bold: "above Earth", share: 54, fact: "You’d see the Sun rise 16 times a day. The space station goes right round the Earth about every 90 minutes.", picture: picture.float, dark: true },
-        { id: "walk", lead: "or walk", bold: "on the Moon", share: 46, fact: "The first footpaths are still there, and you can see them from orbit. There’s no wind or rain to wipe them away.", picture: picture.walk },
+        { id: "float", lead: "Float", bold: "above Earth", share: 54, fact: "The space station circles Earth 16 times a day. That’s 16 sunrises.", picture: picture.float, dark: true },
+        { id: "walk", lead: "or walk", bold: "on the Moon", share: 46, fact: "The first footpaths, from 1969, are still there. No wind, no rain.", picture: picture.walk },
       ],
       measure: "Not real votes",
       sources: [
@@ -178,7 +181,8 @@ export const space: Day = {
       detail: "Day or night. Clouds count.",
       done: { light: "You photographed", bold: "the past.", detail: "All light takes time to get here. What’s in your sky?" },
       choices: [
-        { label: "Daylight", light: "That light is", bold: "8 minutes old.", detail: "It left the Sun about 8 minutes before you took the photo.", why: {
+        { label: "Daylight", light: "That light is", bold: "8 minutes old.", detail: "Sunlight takes time to cross space. This light left the Sun about 8 minutes before your photo.", why: {
+            label: "Why light is late",
             ask: "How can you photograph the past?",
             diagram: "daylight",
             lines: [
@@ -187,7 +191,8 @@ export const space: Day = {
               "If the Sun went out this second, we’d still have 8 minutes of daylight.",
             ],
           } },
-        { label: "The Moon", light: "That light is", bold: "a second old.", detail: "It took 1.3 seconds to reach you. Before that, 8 minutes from the Sun to the Moon.", why: {
+        { label: "The Moon", light: "That light is", bold: "a second old.", detail: "Moonlight is sunlight. It took 8 minutes to reach the Moon, then 1.3 seconds to reach you.", why: {
+            label: "How old moonlight is",
             ask: "How old is moonlight?",
             diagram: "moonlight",
             lines: [
@@ -196,11 +201,12 @@ export const space: Day = {
               "If someone up there waved, you’d see it 1.3 seconds late.",
             ],
           } },
-        { label: "A star", light: "That light is", bold: "years old.", detail: "Over four years, from the nearest star after the Sun. From most, far longer.", why: {
+        { label: "A star", light: "That light is", bold: "years old.", detail: "From the nearest star after the Sun, light takes over four years. From some, it takes thousands.", why: {
+            label: "How old starlight is",
             ask: "How can starlight be that old?",
             diagram: "starlight",
             lines: [
-              "Stars are suns, but much further away. Even from the nearest one after ours, light takes over four years to get here. From some, it takes thousands.",
+              "Light is the fastest thing there is. But the gaps between stars are so big that even light needs years to cross.",
               "It’s like letters posted in different years, all arriving on the same day.",
               "Every star is showing you a different year.",
             ],

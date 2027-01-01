@@ -350,7 +350,7 @@ function placeLine(poll: HTMLElement) {
     return words(half).offsetHeight - result.offsetHeight + (side ? open : 0);
   };
 
-  // before a pick, a label sits on the line, half of it on each side. One drawing for both leaves room for "See why"
+  // before a pick, a label sits on the line, half of it on each side. One drawing for both leaves room for the button
   const half = label ? label.offsetHeight / 2 + 12 : 0;
   const above = Math.max(GAP, half);
   const below = poll.dataset.one == null && !beside ? half || GAP : 64;
@@ -520,7 +520,7 @@ function Talk({ card, day, kept, onKeep }: { card: Of<"talk">; day: string } & K
           <WhyButton why={card.why} className="button glass" />
         </div>
         <p className="note" role="status">
-          {sent === "copied" ? "Question copied. Paste it to someone." : sent === "failed" ? "That couldn’t be copied. Try asking out loud." : "Only you see what you write. It goes when you leave."}
+          {sent === "copied" ? "Question copied. Paste it to someone." : sent === "failed" ? "That couldn’t be copied. Try asking out loud." : "Only you see this. It goes when you leave."}
         </p>
       </Words>
     </>
@@ -537,7 +537,7 @@ function Steps({ card, kept, onKeep }: { card: Of<"steps"> } & Keeps) {
       {card.effect === "sink" && <Sink picture={card.picture} depth={on} />}
       <div className="scrim" />
       <Words kind={card.kind} light={said.light} bold={said.bold} detail={said.detail}>
-        {/* See why is here from the start, or the steps would move from under a finger */}
+        {/* Its explanation is here from the start, or the steps would move from under a finger */}
         <div className="actions">
           {card.steps.map((step, i) => (
             <button key={step.label} data-act={i} className="button glass" aria-pressed={on === i} onClick={() => onKeep(i)}>

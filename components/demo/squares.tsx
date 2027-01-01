@@ -10,6 +10,7 @@ type Props = { active: boolean; calm: boolean; next: string; onTold: (told: bool
 type Point = [number, number];
 
 const WHY: Why = {
+  label: "Why B looks lighter",
   ask: "So why does B look lighter?",
   diagram: "squares",
   lines: [
@@ -139,7 +140,7 @@ export function Squares({ active, calm, next, onTold, onDone }: Props) {
               kind="First, a whoa fact"
               light="Same grey."
               bold="All along."
-              detail="The shadow and the squares around them fooled you."
+              detail="Scientist Edward Adelson made this trick in 1995. The shadow and the squares around them fooled you."
             >
               <div className="actions">
                 <button ref={start} className="button solid" onClick={onDone}>

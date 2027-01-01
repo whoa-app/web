@@ -759,7 +759,7 @@
     }
     /* one line, so a photo's answer or a long reply stays clear of the bar */
     .detail:is(:has(~ .actions > [aria-pressed]), :has(~ .take)) {
-      max-width: 40rem;
+      max-width: 48rem;
     }
   }
 
@@ -1572,10 +1572,28 @@
     bottom: var(--bottom);
   }
 
+  /* once it's told, there are more words to keep clear of */
+  .hello-voyager,
+  .hello-pill {
+    transition: top 0.6s var(--glide);
+  }
+  @container demo (max-width: 539px) {
+    .hello[data-step="done"] {
+      --pill: 31cqh;
+    }
+  }
   /* the smallest phones: keep the hello clear of the words */
   @container demo (max-height: 36rem) and (orientation: portrait) {
     .hello {
       --pill: 30cqh;
+    }
+    .hello[data-step="done"] {
+      --pill: 17.5cqh;
+    }
+    .hello[data-step="done"] .hello-voyager {
+      top: calc(var(--pill) - 14cqh);
+      left: calc(50% - 14cqw);
+      width: 28cqw;
     }
   }
 
@@ -1672,6 +1690,23 @@
     .fact.squares .words {
       right: 50%;
     }
+    .fact.squares .detail {
+      max-width: none;
+    }
+  }
+  /* the smallest phones: the answer needs more room, so the board moves up out of its way */
+  @container demo (max-height: 600px) and (max-width: 539px) {
+    .pair {
+      top: calc(var(--top) + 2.25rem);
+      height: calc(100cqh - var(--top) - var(--bottom) - 21.5rem);
+    }
+    .board {
+      transform-origin: top;
+      transition: transform 0.6s var(--glide);
+    }
+    .squares:has(.actions > :nth-child(3)) .board {
+      transform: translateY(-1.25rem) scale(0.55);
+    }
   }
 
   /* ---- another fact: all the water on Earth, in one ball ---- */
@@ -1693,6 +1728,21 @@
   }
   .globe[data-done] {
     cursor: auto;
+  }
+  /* the answer has more words, so the globe makes room for them */
+  @container demo (max-width: 539px) {
+    .globe {
+      transform-origin: top;
+      transition: transform 0.6s var(--glide);
+    }
+    .globe[data-done] {
+      transform: scale(0.9);
+    }
+  }
+  @container demo (max-height: 600px) and (max-width: 539px) {
+    .globe[data-done] {
+      transform: translateY(-0.75rem) scale(0.76);
+    }
   }
   .ball-water {
     outline: none;
@@ -1982,6 +2032,10 @@
     .after .pic,
     .before .pic,
     .pair .pic + .pic,
+    .hello-voyager,
+    .hello-pill,
+    .board,
+    .globe,
     .button {
       transition-duration: 0.01s !important;
       transition-delay: 0s !important;

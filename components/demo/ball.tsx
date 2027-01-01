@@ -9,6 +9,7 @@ import { Explained, WhyButton } from "@/components/demo/why";
 type Props = { active: boolean; calm: boolean; next: string; onTold: (told: boolean) => void; onDone: () => void };
 
 const WHY: Why = {
+  label: "Why it’s so small",
   ask: "How can so much sea fit in there?",
   diagram: "water",
   lines: [
@@ -153,7 +154,7 @@ export function Ball({ active, calm, next, onTold, onDone }: Props) {
         </svg>
         <div aria-live="polite">
           {done ? (
-            <Words key="done" fresh kind="First, a whoa fact" light="All of it fits in" bold="this drop." detail={`A ball 1,385 km across. ${verdict(guess)}`}>
+            <Words key="done" fresh kind="First, a whoa fact" light="All of it fits in" bold="this drop." detail={`Every drop on Earth would make a ball 1,385 km across. Earth is nine times wider. ${verdict(guess)}`}>
               <div className="actions">
                 <button ref={start} className="button solid" onClick={onDone}>
                   {next}

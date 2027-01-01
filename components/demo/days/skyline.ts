@@ -71,7 +71,7 @@ export const skyline: Day = {
       kind: "A website",
       light: "Almost every building in",
       bold: "1940 New\u00a0York.",
-      detail: "Photographed one by one, for tax records. More than 720,000 pictures, all on one map.",
+      detail: "Around 1940, the city photographed its buildings one by one, for tax records. More than 720,000 of those pictures are now on one map you can explore.",
       url: "https://1940s.nyc/",
       action: "Open 1940s.nyc",
       note: "Preview: Manhattan in 1932, by Samuel Gottscho",
@@ -92,7 +92,7 @@ export const skyline: Day = {
       done: {
         light: "They’re made of",
         bold: "mud.",
-        detail: "Shibam, Yemen. Built in the 16th century, up to seven storeys high. They call it the Manhattan of the desert.",
+        detail: "This is Shibam, in Yemen. Its mud-brick tower homes went up in the 1500s, and reach up to seven storeys. People call it the Manhattan of the desert.",
       },
       note: "Photo: Jialiang Gao, CC BY-SA 3.0",
       picture: picture.shibam,
@@ -112,7 +112,7 @@ export const skyline: Day = {
       after: {
         light: "Then it was",
         bold: "gone.",
-        detail: "An earthquake, then three days of fire. The same street and clock tower six weeks later, from a kite.",
+        detail: "On 18 April, an earthquake hit, and fires burned for three days. This is the same street and clock tower six weeks later, photographed from a kite.",
         show: "See what happened",
         hide: "Back to the street",
         picture: picture.ruins,
@@ -128,8 +128,8 @@ export const skyline: Day = {
       kind: "A poll",
       question: "An hour at the top. Which view?",
       options: [
-        { id: "clouds", lead: "Above", bold: "the clouds", share: 57, fact: "That’s desert fog. The UAE gets up to 50 nights of it a year.", picture: picture.clouds },
-        { id: "storm", lead: "or inside", bold: "the storm", share: 43, fact: "Lightning hit this Chicago tower 38 times in 2023.", picture: picture.storm },
+        { id: "clouds", lead: "Above", bold: "the clouds", share: 57, fact: "That’s desert fog, in the UAE. It rolls in on up to 50 nights a year.", picture: picture.clouds },
+        { id: "storm", lead: "or inside", bold: "the storm", share: 43, fact: "This is Willis Tower, in Chicago. Lightning hit it 38 times in 2023.", picture: picture.storm },
       ],
       measure: "Not real votes",
       sources: [
@@ -144,7 +144,7 @@ export const skyline: Day = {
       light: "Which skyline",
       bold: "stopped you?",
       detail: "The one in front of you, or one from your photos.",
-      done: { light: "Your skyline,", bold: "doubled." },
+      done: { light: "Your skyline,", bold: "doubled.", detail: "Still water is so smooth that it sends light back like a mirror. That’s how a city gets a second skyline." },
       picture: picture.dusk,
       sources: [
         { title: "Why a still lake is a mirror", by: "Harvard & Smithsonian", why: "One photo and a very short answer", url: "https://iyl.cfa.harvard.edu/bio_image29.html" },

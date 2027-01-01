@@ -80,6 +80,7 @@ function clock(p: number) {
 }
 
 const WHY: Why = {
+  label: "Why it takes so long",
   ask: "Why does a hello take a whole day?",
   diagram: "voyager",
   lines: [
@@ -177,7 +178,7 @@ export function Hello({ active, calm, next, onTold, onDone }: Props) {
               kind="First, a whoa fact"
               light="It gets there"
               bold={`${times.there}.`}
-              detail={`Voyager 1 is more than a light-day away. Even an instant reply couldn’t reach you before ${times.back}.`}
+              detail={`Voyager 1 is so far away that light needs more than a day to get there. Even an instant reply couldn’t reach you before ${times.back}.`}
             >
               <div className="actions">
                 <button ref={start} className="button solid" onClick={onDone}>

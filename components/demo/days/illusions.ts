@@ -99,12 +99,13 @@ export const illusions: Day = {
       kind: "A website",
       light: "It’s a round tube.",
       bold: "Or is it?",
-      detail: "In the mirror, it’s square. The mirror is fine. The trick is in the tube.",
+      detail: "In the mirror, it’s square. Kokichi Sugihara, a scientist in Japan, showed this trick in 2016. The mirror is fine. The trick is in the tube.",
       url: "https://illusionoftheyear.com/2016/06/ambiguous-cylinder-illusion/",
       action: "See it turn",
       note: "Kokichi Sugihara’s idea, our drawing",
       picture: picture.tube,
       why: {
+        label: "How round looks square",
         ask: "How can round be square?",
         diagram: "tube",
         lines: [
@@ -126,6 +127,7 @@ export const illusions: Day = {
       bold: "What a dome.",
       detail: "Sant’Ignazio church, in Rome.",
       why: {
+        label: "How flat looks deep",
         ask: "How can a flat ceiling look deep?",
         diagram: "dome",
         lines: [
@@ -139,7 +141,7 @@ export const illusions: Day = {
       after: {
         light: "There is",
         bold: "no dome.",
-        detail: "It’s a flat painting. It only looks right from one spot.",
+        detail: "It’s a flat painting, 13 metres wide. An artist called Andrea Pozzo designed it in 1685. It only looks like a dome from one spot on the floor.",
         show: "Take a few steps",
         hide: "Step back",
         picture: picture.domeSide,
@@ -159,11 +161,12 @@ export const illusions: Day = {
       done: {
         light: "All 12 were",
         bold: "always there.",
-        detail: "You can only see the ones close to where you’re looking.",
+        detail: "Two scientists, Ninio and Stevens, showed this trick in 2000. You can only see the dots close to where you’re looking, so the rest seem to go.",
         note: "Nothing moved. They only got bigger",
       },
       note: "They’re all there. Nothing is moving",
       why: {
+        label: "Where the dots go",
         ask: "Where did the dots go?",
         diagram: "dots",
         lines: [
@@ -187,6 +190,7 @@ export const illusions: Day = {
       bold: "leans more?",
       picture: picture.tower,
       why: {
+        label: "Why one looks off",
         ask: "So why does one lean more?",
         diagram: "towers",
         lines: [
@@ -199,7 +203,7 @@ export const illusions: Day = {
       after: {
         light: "It’s the same",
         bold: "photo twice.",
-        detail: "They lean by exactly the same amount.",
+        detail: "It’s the Leaning Tower of Pisa, twice, so both lean exactly the same. Scientists in Canada showed this trick in 2007.",
         show: "Slide one over",
         hide: "Pull them apart",
       },
@@ -215,6 +219,7 @@ export const illusions: Day = {
       bold: "a rolling wheel.",
       detail: "Now follow only the red dot.",
       why: {
+        label: "What makes it roll",
         ask: "So what makes it roll?",
         diagram: "wheel",
         lines: [
@@ -229,7 +234,7 @@ export const illusions: Day = {
       after: {
         light: "Every dot goes",
         bold: "dead straight.",
-        detail: "Each one just slides back and forth on its own line.",
+        detail: "Each one just slides back and forth on its own line. Arthur Shapiro and Alex Rose-Henig made this illusion for a contest in 2013.",
         show: "Show the lines",
         hide: "Watch it again",
         picture: picture.lines,
@@ -250,11 +255,12 @@ export const illusions: Day = {
       done: {
         light: "This road",
         bold: "goes down.",
-        detail: "The cars are just rolling downhill.",
+        detail: "This is Magnetic Hill, in Ladakh, India. For a long time, people believed it pulled cars uphill. The road really slopes down, so they just roll.",
         note: "Magnetic Hill has no magnetic pull",
       },
       note: "Magnetic Hill, near Leh in Ladakh",
       why: {
+        label: "How down looks up",
         ask: "How can down look like up?",
         diagram: "hill",
         lines: [
@@ -276,6 +282,7 @@ export const illusions: Day = {
       question: "Which did you see first?",
       drawing: picture.duck,
       why: {
+        label: "Why it’s both",
         ask: "How can it be both?",
         diagram: "duck",
         lines: [
@@ -286,8 +293,8 @@ export const illusions: Day = {
         ],
       },
       options: [
-        { id: "duck", lead: "A", bold: "duck", share: 58, fact: "In October, most people in one study saw a bird.", picture: picture.duck, dark: true },
-        { id: "rabbit", lead: "or a", bold: "rabbit", share: 42, fact: "At Easter, the top answer was a bunny. We see what we expect to see.", picture: picture.duck, dark: true },
+        { id: "duck", lead: "A", bold: "duck", share: 58, fact: "In a 1993 study, most people asked in October saw a bird.", picture: picture.duck, dark: true },
+        { id: "rabbit", lead: "or a", bold: "rabbit", share: 42, fact: "Asked at Easter, the top answer was a bunny. We see what we expect.", picture: picture.duck, dark: true },
       ],
       measure: "Not real votes",
       sources: [
@@ -306,9 +313,10 @@ export const illusions: Day = {
       done: {
         light: "You just shrank",
         bold: "the world.",
-        detail: "It didn’t get smaller. It’s just far away.",
+        detail: "Nothing got smaller. Things just look tiny when they’re far away. The real Moon is about 3,500 km wide.",
       },
       why: {
+        label: "Why far looks small",
         ask: "How did it fit in your fingers?",
         diagram: "moon",
         lines: [
@@ -322,6 +330,7 @@ export const illusions: Day = {
       sources: [
         { title: "Size and distance", by: "Exploratorium", why: "A trick to make at home, with a box and two circles", url: "https://www.exploratorium.edu/snacks/size-distance" },
         { title: "Near looks big", by: "Michael Bach", why: "An illusion to try, about the same idea", url: "https://michaelbach.de/ot/sze-sizeConstancy/" },
+        { title: "Facts about the Moon", by: "NASA", why: "How wide it is, how far, and lots more", url: "https://science.nasa.gov/moon/facts/" },
       ],
     },
   ],

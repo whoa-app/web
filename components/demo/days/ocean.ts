@@ -1,6 +1,7 @@
 import type { Day, Picture, Why } from "@/components/demo/day";
 
 const RED: Why = {
+  label: "Where colours go",
   ask: "Where does the red go?",
   diagram: "red",
   lines: [
@@ -117,12 +118,13 @@ export const ocean: Day = {
       after: {
         light: "Now you can",
         bold: "walk there.",
-        detail: "Same rocks. Those dots are people.",
+        detail: "These are the same rocks in the Bay of Fundy, at low tide. Those dots are people, walking on the sea floor. Twice a day, the water comes back.",
         picture: picture.out,
         show: "Let the tide out",
         hide: "Bring it back",
       },
       why: {
+        label: "Where the sea goes",
         ask: "Where does all that water go?",
         diagram: "bay",
         lines: [
@@ -149,10 +151,11 @@ export const ocean: Day = {
       done: {
         light: "It’s",
         bold: "alive.",
-        detail: "Each spark is a tiny living thing, flashing when the water moves.",
+        detail: "These waves in Germany are full of tiny living things called dinoflagellates. Each time the water shakes them, they flash blue.",
       },
       note: "Norderney, Germany. A ten-second photo, so it’s brighter here than to your eyes.",
       why: {
+        label: "Why they glow",
         ask: "Why would they light up?",
         diagram: "glow",
         lines: [
@@ -173,11 +176,12 @@ export const ocean: Day = {
       kind: "A website",
       light: "Lost at sea,",
       bold: "where next?",
-      detail: "In 1992, about 29,000 rubber ducks and other bath toys fell off a ship. Ten months later, some began washing up in Alaska.",
+      detail: "In 1992, about 29,000 rubber ducks and other bath toys fell off a ship in the Pacific. Ten months later, some reached Alaska. This map shows how the sea is moving now.",
       action: "See the currents move",
       note: "earth.nullschool.net, made by Cameron Beccario",
       url: "https://earth.nullschool.net/#current/ocean/surface/currents/orthographic",
       why: {
+        label: "How ducks got so far",
         ask: "How did they get so far?",
         diagram: "drift",
         lines: [
@@ -204,9 +208,10 @@ export const ocean: Day = {
           lead: "A giant",
           bold: "whale shark",
           share: 54,
-          fact: "Its spots are like a fingerprint. No two sharks match.",
+          fact: "The biggest fish of all, up to 12 m long. No two have the same spots.",
           picture: picture.shark,
           why: {
+            label: "How to tell them apart",
             ask: "How do you tell one shark from another?",
             diagram: "spots",
             lines: [
@@ -217,7 +222,7 @@ export const ocean: Day = {
             ],
           },
         },
-        { id: "manta", lead: "or a", bold: "manta ray", share: 46, fact: "It has the biggest brain of any fish.", picture: picture.manta },
+        { id: "manta", lead: "or a", bold: "manta ray", share: 46, fact: "Up to 7 m wide and two tonnes. It has the biggest brain of any fish.", picture: picture.manta },
       ],
       measure: "Not real votes",
       sources: [
@@ -232,11 +237,11 @@ export const ocean: Day = {
       kind: "Try it",
       light: "Watch red",
       bold: "disappear.",
-      detail: "Take this fish deeper into the sea.",
+      detail: "Sunlight loses its colours on the way down, one by one. Take this red fish deeper and see.",
       steps: [
-        { label: "A little", light: "Already", bold: "fading.", detail: "Red is the first colour the sea takes." },
-        { label: "Deeper", light: "Everything", bold: "turns blue.", detail: "Blue light gets the furthest down." },
-        { label: "The deep", light: "The red is", bold: "gone.", detail: "Down here, a red fish looks almost black." },
+        { label: "A little", light: "Already", bold: "fading.", detail: "Red is the first colour the sea takes, so everything red starts to look dull." },
+        { label: "Deeper", light: "Everything", bold: "turns blue.", detail: "Blue light gets the furthest down, so blue is nearly all that’s left." },
+        { label: "The deep", light: "The red is", bold: "gone.", detail: "By 100 metres down, a red fish looks almost black, and is very hard to see." },
       ],
       note: "Close to how clear sea looks, not exact.",
       picture: picture.red,
@@ -257,12 +262,13 @@ export const ocean: Day = {
       after: {
         light: "It’s a whole",
         bold: "colony.",
-        detail: "Every part is a tiny animal with one job.",
+        detail: "It’s called a siphonophore. Every part is a tiny animal, and each has just one job. Joined together, they live like one body.",
         picture: picture.parts,
         show: "So how many is it?",
         hide: "Watch it again",
       },
       why: {
+        label: "How many become one",
         ask: "How can many be one?",
         diagram: "colony",
         lines: [
@@ -282,12 +288,14 @@ export const ocean: Day = {
       kind: "A question",
       light: "If whales could talk,",
       bold: "what would you ask?",
+      detail: "Sperm whales send each other clicks. Nobody knows yet what they mean.",
       hint: "I’d ask…",
       why: {
+        label: "Are they talking?",
         ask: "Do whales have a language?",
         diagram: "clicks",
         lines: [
-          "Nobody knows yet. But sperm whales trade short patterns of clicks, and change the rhythm and speed.",
+          "Maybe. Their clicks come in short patterns, and they change the rhythm and speed.",
           "Scientists studied nearly 9,000 of them. The pieces get mixed and matched, a bit like letters.",
           "It’s like a song in a language you don’t speak. You hear the pattern, but not the meaning.",
           "They may be saying something. We just can’t read it yet.",
@@ -311,10 +319,11 @@ export const ocean: Day = {
       done: {
         light: "Often, it’s",
         bold: "astronauts.",
-        detail: "The space station flies about 400 km up. The nearest land is 2,688 km away.",
+        detail: "This is Point Nemo, in the Pacific. The nearest land is 2,688 km away. The space station flies only about 400 km up, so when it passes over, its crew is closer.",
       },
       note: "The Pacific from the space station. Photo: NASA",
       why: {
+        label: "How space is closer",
         ask: "How can space be closer than land?",
         diagram: "alone",
         lines: [
