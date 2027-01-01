@@ -223,6 +223,7 @@ function Pluck({ letters, t }: Title) {
 
   useLayoutEffect(() => {
     const el = word.current!;
+    const path = line.current!;
     const spans = [...el.querySelectorAll<HTMLElement>(".stand")];
     const { offsetWidth: width, offsetHeight: height } = el;
     const middles = spans.map((span) => (span.offsetLeft - spans[0].offsetLeft + span.offsetWidth / 2) / width);
@@ -236,9 +237,12 @@ function Pluck({ letters, t }: Title) {
       });
       let d = "";
       for (let k = 0; k <= 48; k++) d += `${k ? "L" : "M"}${(k / 48) * width} ${height / 2 + bend(k / 48, s) * far}`;
-      line.current!.setAttribute("d", d);
+      path.setAttribute("d", d);
     };
     draw.current(t.get());
+    return () => {
+      draw.current = undefined;
+    };
   }, [letters, t]);
 
   useMotionValueEvent(t, "change", (s) => draw.current?.(s));
