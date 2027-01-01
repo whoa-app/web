@@ -750,6 +750,9 @@
     .take ~ .note {
       margin-top: 0.5rem;
     }
+    .words:has(> .take) .title b {
+      display: inline;
+    }
     .detail {
       max-width: 27rem;
     }
@@ -1733,6 +1736,74 @@
     }
   }
 
+  .music-string {
+    background: var(--black);
+  }
+  .music-string > .explained {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: calc(var(--top) + 2.5rem) var(--edge) var(--bottom);
+  }
+  .string-instrument {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .string-instrument svg {
+    width: 100%;
+    max-height: 13rem;
+    min-height: 0;
+    margin-top: 0;
+  }
+  .string-instrument input {
+    width: 100%;
+    flex-shrink: 0;
+    min-height: 44px;
+    accent-color: var(--hot);
+    touch-action: none;
+  }
+  .string-instrument input:disabled {
+    opacity: 0.75;
+  }
+  .string-instrument [data-playing] .string-note {
+    animation: string-vibration 0.12s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+  .fact.music-string .words {
+    position: relative;
+    inset: auto;
+    flex-shrink: 0;
+  }
+  @container demo (max-height: 600px) and (max-width: 539px) {
+    .music-string > .explained {
+      padding-top: calc(var(--top) + 1.5rem);
+    }
+    .string-instrument svg {
+      max-height: 7rem;
+    }
+  }
+  @container demo (max-height: 496px) and (min-width: 540px) {
+    .music-string > .explained {
+      display: block;
+      padding: 0;
+    }
+    .string-instrument {
+      position: absolute;
+      top: calc(var(--top) + 1.5rem);
+      left: 53%;
+      right: var(--edge);
+      bottom: 3rem;
+    }
+    .fact.music-string .words {
+      position: absolute;
+      inset: auto var(--edge) var(--bottom);
+      right: 50%;
+    }
+  }
+
   /* ---- opening ---- */
 
   .opening {
@@ -1920,6 +1991,12 @@
 }
 .demo[data-full] .fact {
   touch-action: none;
+}
+
+@keyframes string-vibration {
+  to {
+    transform: scaleY(-1);
+  }
 }
 
 @keyframes beside {

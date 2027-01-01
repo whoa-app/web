@@ -1,4 +1,4 @@
-export type Licence = "CC0" | "Public domain" | "Pexels licence" | "CC BY 4.0" | "CC BY-SA 2.0" | "CC BY-SA 3.0" | "CC BY-SA 4.0";
+export type Licence = "CC0" | "Public domain" | "Pexels licence" | "CC BY 2.0" | "CC BY 2.5" | "CC BY 3.0" | "CC BY 4.0" | "CC BY-SA 2.0" | "CC BY-SA 3.0" | "CC BY-SA 4.0";
 /** `by` is left out where the source didn't give a name. */
 export type Credit = { title: string; by?: string; url: string; licence: Licence; note: string };
 

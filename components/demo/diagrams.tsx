@@ -856,6 +856,144 @@ function Alone() {
 }
 
 const DRAWINGS = {
+  musicString: {
+    height: 140,
+    alt: "Two strings with the same thickness and tension. The full string spans 240 units; the shorter string spans exactly 120. Half the length vibrates twice as fast.",
+    draw: () => (
+      <>
+        <path className="d-line" d="M20 32V58M260 32V58M20 88V114M140 88V114" />
+        <path className="d-line" d="M20 45Q140 20 260 45" />
+        <path className="d-red" d="M20 101Q80 76 140 101" />
+        <text x="140" y="16">Full string</text>
+        <text x="80" y="135" className="d-hot">Half the length</text>
+        <text x="202" y="101">Twice as fast</text>
+      </>
+    ),
+  },
+  musicJudging: {
+    height: 140,
+    alt: "A silent video shows a musician's movement. An ear receives sound. In the original short clips, the silent video better matched the judges' choices; this is not a rule for all performances.",
+    draw: () => (
+      <>
+        <rect className="d-line" x="20" y="22" width="95" height="72" rx="4" />
+        <circle className="d-fill" cx="62" cy="45" r="6" />
+        <path className="d-red" d="M62 52V70M62 59 43 49M62 59 87 40M62 70 47 82M62 70 78 82" />
+        <path className="d-line" d="M193 82c-2-12 22-22 22-42 0-24-36-24-36-1M188 43c0-14 18-14 18 0 0 11-15 18-15 27" />
+        <path className="d-dash" d="M225 40q14 12 0 24M237 31q24 22 0 42" />
+        <text x="67" y="117" className="d-hot">Silent video</text>
+        <text x="205" y="117">Sound only</text>
+        <text x="140" y="139">Those clips, not every contest</text>
+      </>
+    ),
+  },
+  musicTheremin: {
+    height: 145,
+    alt: "A hand approaches the upright theremin antenna across an air gap. That changes an electrical circuit and raises the pitch. The schematic is not to scale.",
+    draw: () => (
+      <>
+        <path className="d-line" d="M183 28V98M154 98h72v22h-72z" />
+        <path className="d-line" d="M20 62h35l15-8h36q8 0 8 6t-8 6H79l21 9q9 4 4 9l-24-6-18 9H20" />
+        <path className="d-red" d="M119 57H166m-8-6 8 6-8 6" />
+        <path className="d-dash" d="M163 29q-17 32 0 56M151 22q-25 40 0 70" />
+        <text x="53" y="22">Your hand</text>
+        <text x="205" y="17">Antenna</text>
+        <text x="140" y="140" className="d-hot">Closer = higher</text>
+      </>
+    ),
+  },
+  musicSea: {
+    height: 150,
+    alt: "A wave enters a pipe under the steps. The moving water pushes air through a sounding pipe. A schematic, not to scale.",
+    draw: () => (
+      <>
+        <path className="d-line" d="M15 51h75V36h65V21h109M90 52h165v35H90" />
+        <path className="d-line" d="M15 94q14-17 28 0t28 0t28 0" />
+        <path className="d-red" d="M41 76H135m-9-6 9 6-9 6M150 76h79V53m-6 8 6-8 6 8" />
+        <path className="d-dash" d="M243 44q12-8 0-17M253 48q18-14 0-27" />
+        <text x="44" y="126">Wave</text>
+        <text x="164" y="111" className="d-hot">Air moves</text>
+        <text x="206" y="145">Pipe sounds</text>
+      </>
+    ),
+  },
+  musicCave: {
+    height: 145,
+    alt: "A key sends an electrical signal along a wire to a rubber-tipped mallet. The mallet strikes a hanging stalactite to make a note. Not to scale.",
+    draw: () => (
+      <>
+        <path className="d-line" d="M18 58h64v37H18zM32 58V95M49 58V95M66 58V95M178 22h61l-32 85Z" />
+        <path className="d-dash" d="M82 76h47V49h25" />
+        <path className="d-line" d="M154 40h20v19h-20z" />
+        <path className="d-red" d="M174 49h26m-8-6 8 6-8 6" />
+        <circle className="d-hot-fill" cx="200" cy="49" r="3" />
+        <text x="49" y="126">Key</text>
+        <text x="127" y="102">Wire</text>
+        <text x="151" y="25">Mallet</text>
+        <text x="218" y="126" className="d-hot">Rock rings</text>
+      </>
+    ),
+  },
+  musicPiano: {
+    height: 145,
+    alt: "A hammer strikes a piano string, then falls away so the string is free to vibrate. This is a schematic of the principle, not a detailed Cristofori action or a scale drawing.",
+    draw: () => (
+      <>
+        <path className="d-line" d="M15 36H121M159 36H265" />
+        <path className="d-soft" d="M55 42h24v15H55zM191 75h24v15h-24z" />
+        <path className="d-line" d="M67 57V99M203 90V112" />
+        <path className="d-red" d="M93 91V56m-6 8 6-8 6 8M231 65v34m-6-8 6 8 6-8" />
+        <path className="d-red" d="M159 36q26-10 53 0t53 0" />
+        <text x="67" y="18">String</text>
+        <text x="67" y="132">Hit</text>
+        <text x="211" y="132" className="d-hot">Fall away</text>
+      </>
+    ),
+  },
+  musicMemory: {
+    height: 145,
+    alt: "A familiar song is a cue linked to a remembered scene from your life. The connection is an illustration, not a brain scan or a guarantee of recall.",
+    draw: () => (
+      <>
+        <path className="d-line" d="M50 82V27l35-7v55M50 40l35-7" />
+        <ellipse className="d-fill" cx="43" cy="84" rx="8" ry="5" />
+        <ellipse className="d-fill" cx="78" cy="77" rx="8" ry="5" />
+        <path className="d-red" d="M109 63h45m-8-6 8 6-8 6" />
+        <rect className="d-line" x="171" y="20" width="87" height="78" rx="3" />
+        <path className="d-line" d="M179 86l23-25 17 15 18-29 13 39M179 33h26" />
+        <text x="65" y="129">A familiar song</text>
+        <text x="211" y="129" className="d-hot">Your memory</text>
+      </>
+    ),
+  },
+  musicGrid: {
+    height: 160,
+    alt: "In Song Maker's grid, time runs from left to right, and higher rows play higher notes. A schematic example tune, not a screenshot.",
+    draw: () => (
+      <>
+        {Array.from({ length: 5 }, (_, r) => Array.from({ length: 8 }, (_, c) => (
+          <rect key={`${r}-${c}`} className={r === [4, 3, 1, 2, 0, 1, 3, 2][c] ? "d-hot-fill" : "d-line"} x={60 + c * 24} y={16 + r * 22} width="22" height="20" />
+        )))}
+        <path className="d-red" d="M36 112V25m-6 8 6-8 6 8M60 144h185m-8-6 8 6-8 6" />
+        <text x="18" y="71" transform="rotate(-90 18 71)">Higher notes</text>
+        <text x="151" y="137">Later in the tune</text>
+      </>
+    ),
+  },
+  musicGlass: {
+    height: 145,
+    alt: "Glass bowls of different sizes rotate on one rod. A wet finger rubs the rim of a spinning bowl, making the glass vibrate. Schematic, not to scale.",
+    draw: () => (
+      <>
+        <path className="d-line" d="M22 79h235" />
+        {[35, 31, 27, 23, 19, 15].map((r, i) => <ellipse key={r} className="d-line" cx={64 + i * 27} cy="79" rx="11" ry={r} />)}
+        <path className="d-red" d="M116 17v17q0 8 8 8h8q8 0 8 8v3" />
+        <circle className="d-hot-fill" cx="140" cy="53" r="3" />
+        <path className="d-line" d="M236 51q22 6 22 25m-6-6 6 6 5-8" />
+        <text x="67" y="23">Wet finger</text>
+        <text x="136" y="137" className="d-hot">Spinning glass</text>
+      </>
+    ),
+  },
   water: {
     height: 146,
     alt: "Two Earths. On one, the sea is a thin line round the edge, drawn too thick. On the other, all the water is a small ball in the middle, about a ninth as wide as the Earth.",

@@ -12,6 +12,7 @@ import { openPhoto } from "@/components/demo/photo";
 import { loadPicture } from "@/components/demo/pictures";
 import { Progress } from "@/components/demo/progress";
 import { Squares, SOURCES as squaresSources } from "@/components/demo/squares";
+import { StringOpening, SOURCES as stringSources } from "@/components/demo/string";
 import { SwipeCard, type Leave } from "@/components/demo/swipe-card";
 import { Deeper } from "@/components/demo/why";
 import type { Card, Kept, Source, Swipe } from "@/components/demo/day";
@@ -26,6 +27,7 @@ const OPENINGS = {
   hello: { First: Hello, sources: helloSources, redo: "See it again" },
   squares: { First: Squares, sources: squaresSources, redo: "Start over" },
   ball: { First: Ball, sources: ballSources, redo: "Try again" },
+  string: { First: StringOpening, sources: stringSources, redo: "See it again" },
 };
 
 const picturesOf = (card: Card) => {
