@@ -1759,19 +1759,30 @@
     min-height: 0;
     margin-top: 0;
   }
-  .string-instrument input {
-    width: 100%;
-    flex-shrink: 0;
-    min-height: 44px;
-    accent-color: var(--hot);
+  .string-instrument svg:not([data-done]) {
     touch-action: none;
+    cursor: grab;
   }
-  .string-instrument input:disabled {
-    opacity: 0.75;
+  .string-end {
+    outline: none;
+  }
+  .string-end circle {
+    fill: var(--white);
+  }
+  .string-end path {
+    fill: none;
+    stroke: var(--black);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .string-end:focus-visible circle {
+    stroke: var(--hot);
+    stroke-width: 3;
   }
   .string-instrument [data-playing] .string-note {
     animation: string-vibration 0.12s ease-in-out infinite alternate;
-    transform-origin: center;
+    transform-origin: 0 69px;
   }
   .fact.music-string .words {
     position: relative;
@@ -1794,14 +1805,14 @@
     .string-instrument {
       position: absolute;
       top: calc(var(--top) + 1.5rem);
-      left: 53%;
+      left: 60%;
       right: var(--edge);
       bottom: 3rem;
     }
     .fact.music-string .words {
       position: absolute;
       inset: auto var(--edge) var(--bottom);
-      right: 50%;
+      right: 44%;
     }
   }
 

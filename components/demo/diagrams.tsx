@@ -882,7 +882,7 @@ const DRAWINGS = {
         <path className="d-dash" d="M225 40q14 12 0 24M237 31q24 22 0 42" />
         <text x="67" y="117" className="d-hot">Silent video</text>
         <text x="205" y="117">Sound only</text>
-        <text x="140" y="139">Those clips, not every contest</text>
+        <text x="140" y="139">In this study</text>
       </>
     ),
   },
@@ -935,17 +935,19 @@ const DRAWINGS = {
   },
   musicPiano: {
     height: 145,
-    alt: "A hammer strikes a piano string, then falls away so the string is free to vibrate. This is a schematic of the principle, not a detailed Cristofori action or a scale drawing.",
+    alt: "A hammer strikes a piano string, then falls away so the string is free to shake. A drawing of the idea, not to scale.",
     draw: () => (
       <>
-        <path className="d-line" d="M15 36H121M159 36H265" />
-        <path className="d-soft" d="M55 42h24v15H55zM191 75h24v15h-24z" />
-        <path className="d-line" d="M67 57V99M203 90V112" />
-        <path className="d-red" d="M93 91V56m-6 8 6-8 6 8M231 65v34m-6-8 6 8 6-8" />
-        <path className="d-red" d="M159 36q26-10 53 0t53 0" />
-        <text x="67" y="18">String</text>
-        <text x="67" y="132">Hit</text>
-        <text x="211" y="132" className="d-hot">Fall away</text>
+        <path className="d-line" d="M15 40H121" />
+        <path className="d-red" d="M159 40q26-14 53 0t53 0" />
+        <rect className="d-fill" x="54" y="43" width="28" height="15" rx="4" />
+        <rect className="d-fill" x="198" y="80" width="28" height="15" rx="4" />
+        <path className="d-line" d="M68 58V108M212 95V112" />
+        <path className="d-red" d="M100 96V62m-6 8 6-8 6 8M244 62v34m-6-8 6 8 6-8" />
+        <text x="68" y="22">String</text>
+        <text x="212" y="22">It rings</text>
+        <text x="68" y="133">Hit</text>
+        <text x="212" y="133" className="d-hot">Drop away</text>
       </>
     ),
   },
@@ -966,16 +968,16 @@ const DRAWINGS = {
     ),
   },
   musicGrid: {
-    height: 160,
+    height: 172,
     alt: "In Song Maker's grid, time runs from left to right, and higher rows play higher notes. A schematic example tune, not a screenshot.",
     draw: () => (
       <>
         {Array.from({ length: 5 }, (_, r) => Array.from({ length: 8 }, (_, c) => (
           <rect key={`${r}-${c}`} className={r === [4, 3, 1, 2, 0, 1, 3, 2][c] ? "d-hot-fill" : "d-line"} x={60 + c * 24} y={16 + r * 22} width="22" height="20" />
         )))}
-        <path className="d-red" d="M36 112V25m-6 8 6-8 6 8M60 144h185m-8-6 8 6-8 6" />
-        <text x="18" y="71" transform="rotate(-90 18 71)">Higher notes</text>
-        <text x="151" y="137">Later in the tune</text>
+        <path className="d-red" d="M36 112V25m-6 8 6-8 6 8M60 138h190m-8-6 8 6-8 6" />
+        <text x="18" y="71" transform="rotate(-90 18 71)">Higher</text>
+        <text x="155" y="162">Later</text>
       </>
     ),
   },

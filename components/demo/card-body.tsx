@@ -142,7 +142,7 @@ function Guess({ card, kept, onKeep }: { card: Of<"guess"> } & Keeps) {
       <div className="scrim deep" />
       <div aria-live="polite">
         {guess ? (
-          <Words key="done" fresh={!before} kind={!card.answer ? `You saw ${guess.toLowerCase()}` : guess === card.answer ? "You got it" : `Not ${guess.toLowerCase()}`} {...card.done}>
+          <Words key="done" fresh={!before} kind={!card.answer ? `You saw ${guess.toLowerCase()}` : guess === card.answer ? "You got it" : `Not ${/ [A-Z]/.test(guess) ? guess : guess.toLowerCase()}`} {...card.done}>
             <WhyButton why={card.why} />
             <p className="note">{card.done.note ?? card.note}</p>
           </Words>
