@@ -98,7 +98,7 @@ export const ocean: Day = {
   date: "2027-01-02",
   theme: "Ocean",
   line: "It’s stranger down there.",
-  letters: "drift",
+  letters: "swell",
   opening: "ball",
   cover: "/ocean/glow-900.webp",
   share: {

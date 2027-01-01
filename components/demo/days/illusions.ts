@@ -85,7 +85,7 @@ export const illusions: Day = {
   date: "2027-01-01",
   theme: "Illusions",
   line: "Don’t trust your eyes.",
-  letters: "drift",
+  letters: "tilt",
   opening: "squares",
   cover: "/illusions/board-900.webp",
   share: {

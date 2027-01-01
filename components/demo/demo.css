@@ -1763,6 +1763,34 @@
     line-height: 0.7;
     transform-origin: 50% 100%;
   }
+  .floating {
+    transform-origin: 50% 50%;
+  }
+  /* slanted stripes inside an upright letter make the letter look slanted */
+  .tilt {
+    position: relative;
+  }
+  .tilt i {
+    position: absolute;
+    inset: -0.03em -0.02em;
+    background: repeating-linear-gradient(104deg, var(--black) 0 0.042em, transparent 0.049em 0.088em, var(--black) 0.095em);
+  }
+  .tilt:nth-child(even) i {
+    background: repeating-linear-gradient(76deg, var(--black) 0 0.042em, transparent 0.049em 0.088em, var(--black) 0.095em);
+  }
+  .swell {
+    position: relative;
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .swell canvas {
+    position: absolute;
+    left: -0.5em;
+    top: -0.5em;
+    width: calc(100% + 1em);
+    height: 1.67em;
+  }
   /* a faint reflection, gone within a few lines */
   .water {
     position: absolute;
