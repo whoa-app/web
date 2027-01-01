@@ -58,7 +58,8 @@
     pointer-events: none;
   }
   .card {
-    overflow: hidden;
+    /* Clip the artwork without letting focus scroll the whole card under the chrome. */
+    overflow: clip;
     pointer-events: auto;
     background: #0b0a0a;
     outline: none;
