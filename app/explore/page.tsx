@@ -6,8 +6,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "cn";
 
 const title = "Explore every day | whoa";
-const description = "One theme a day, the same for everyone. Pick a day and try it.";
-const images = [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "whoa" }];
+const description = "Every day, a new theme full of whoas, the same for everyone. Pick a day and try it.";
+const images = [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "What makes you go whoa?" }];
 
 export const metadata: Metadata = {
   title,
@@ -32,7 +32,7 @@ export default function Page() {
         </Link>
       </header>
       <h1 className="display-lg">
-        <span className="font-light">Every day,</span> a new whoa.
+        <span className="font-light">Every day,</span> new whoas.
       </h1>
       <Timeline days={previews} />
     </main>

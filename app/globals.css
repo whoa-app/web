@@ -199,15 +199,22 @@
     border-radius: 50%;
   }
 
+  /*
+   * Heights. dvh follows the browser bar as it shows and hides, so anything that fills the screen uses it: the hero,
+   * a day, a day that hasn't opened and Explore. The homepage below the hero is one long scroll. There, a height that
+   * changes moves everything under it mid-scroll, so those sections use svh, which never changes. The eye's canvas and
+   * the sea are lvh: always at least the whole screen, and never redrawn at a new size on the way.
+   */
+
   /* hero */
   .hero {
-    --size: min((100vw - 2rem) / 3.28, 37svh, 19rem);
+    --size: min((100vw - 2rem) / 3.28, 37dvh, 19rem);
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: max(100svh, 34rem);
+    min-height: max(100dvh, 34rem);
     padding: 4.5rem max(1.25rem, env(safe-area-inset-left)) 5rem;
     text-align: center;
   }
@@ -270,8 +277,8 @@
   }
   @media (max-height: 30rem) {
     .hero {
-      --size: min((100vw - 2rem) / 3.28, 30svh);
-      min-height: 100svh;
+      --size: min((100vw - 2rem) / 3.28, 30dvh);
+      min-height: 100dvh;
       padding-block: 1rem;
     }
     .hero-copy {
@@ -819,7 +826,7 @@
     content: "";
     position: absolute;
     inset: 100% 0 auto;
-    height: 40vh;
+    height: 40svh;
     background: linear-gradient(#030303, transparent);
     pointer-events: none;
   }
@@ -827,23 +834,22 @@
     content: "";
     position: absolute;
     inset: 0 0 auto;
-    height: 100vh;
+    height: 100svh;
     background: linear-gradient(transparent, #06283d);
     pointer-events: none;
   }
   .sea-lead {
     position: relative;
-    min-height: 100vh;
-    padding-block: 24vh 42vh;
+    min-height: 100svh;
+    padding-block: 24svh 42svh;
   }
   .sea-track {
-    height: 620vh;
+    height: 620svh;
   }
   .sea-stage {
     --dark: 0;
     position: sticky;
     top: 0;
-    height: 100vh;
     height: 100lvh;
     overflow: hidden;
     background: #030303;
@@ -964,12 +970,12 @@
 
   /* a line on its own between things to play with */
   .line {
-    padding-block: 26vh;
+    padding-block: 26svh;
   }
 
   /* searches nobody makes */
   .search {
-    padding-block: 20vh 22vh;
+    padding-block: 20svh 22svh;
   }
   .search-box {
     max-width: 46rem;
@@ -1028,7 +1034,7 @@
     transition: opacity 0.4s linear 0.5s;
   }
   .search-say {
-    margin-top: clamp(2.5rem, 7vh, 4.5rem);
+    margin-top: clamp(2.5rem, 7svh, 4.5rem);
   }
   .search-say span {
     display: block;
@@ -1049,7 +1055,7 @@
 
   /* add yours */
   .yours {
-    padding-block: 16vh 18vh;
+    padding-block: 16svh 18svh;
   }
   .yours-line {
     display: block;
@@ -1078,9 +1084,10 @@
   }
   .try {
     --w: min(68vw, 17.5rem);
+    --full: 100svh;
     display: grid;
     gap: 3.5rem;
-    padding-block: 14vh;
+    padding-block: 14svh;
   }
   .try-words {
     min-width: 0;
@@ -1155,12 +1162,12 @@
   }
   @media (min-width: 48rem) and (min-height: 37.5rem) {
     .try {
-      --h: min(100svh - 4rem, 47rem);
+      --h: min(var(--full) - 4rem, 47rem);
       --w: max(20rem, var(--h) * 0.4865);
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: clamp(2.5rem, 6vw, 7rem);
-      padding-block: max(2rem, (100svh - var(--h)) / 2);
+      padding-block: max(2rem, (var(--full) - var(--h)) / 2);
     }
     .phone {
       height: var(--h);
@@ -1178,7 +1185,8 @@
 
   /* a day on its own page: only the day on a phone, with the words left for screen readers and search */
   .day .try {
-    min-height: 100svh;
+    --full: 100dvh;
+    min-height: 100dvh;
   }
   .day-full {
     display: none;
@@ -1223,14 +1231,14 @@
     position: relative;
     display: flex;
     align-items: flex-end;
-    min-height: 100svh;
+    min-height: 100dvh;
     overflow: hidden;
     isolation: isolate;
     animation: rise 600ms var(--ease-out) both;
   }
   /* as big as fits above the words: the board is 0.75 as tall as the picture is wide, and starts 0.25 down */
   .soon > img {
-    --w: min(100vw, (100svh - 22.5rem) / 0.75);
+    --w: min(100vw, (100dvh - 22.5rem) / 0.75);
     z-index: -1;
     inset: calc(4rem - var(--w) * 0.25) auto auto calc(50% - var(--w) / 2) !important;
     width: var(--w) !important;
@@ -1260,8 +1268,8 @@
   }
   @media (min-width: 48rem) {
     .soon > img {
-      --w: min(56vw, 58rem, (100svh - 4rem) / 0.75);
-      inset: calc(50svh - var(--w) * 0.62) max(0px, 50vw - 45rem) auto auto !important;
+      --w: min(56vw, 58rem, (100dvh - 4rem) / 0.75);
+      inset: calc(50dvh - var(--w) * 0.62) max(0px, 50vw - 45rem) auto auto !important;
     }
     .soon-words {
       padding-bottom: 5rem;
@@ -1270,8 +1278,8 @@
   /* a phone on its side */
   @media (max-height: 30rem) and (orientation: landscape) {
     .soon > img {
-      --w: min(50vw, (100svh - 3rem) / 0.75);
-      inset: calc(50svh - var(--w) * 0.62) max(0px, env(safe-area-inset-right)) auto auto !important;
+      --w: min(50vw, (100dvh - 3rem) / 0.75);
+      inset: calc(50dvh - var(--w) * 0.62) max(0px, env(safe-area-inset-right)) auto auto !important;
     }
     .soon-words {
       max-width: 56vw;
@@ -1282,7 +1290,7 @@
   /* every day, by date */
   .explore {
     max-width: 60rem;
-    min-height: 100svh;
+    min-height: 100dvh;
     padding-block: max(1rem, env(safe-area-inset-top)) 7rem;
   }
   .explore-top {
@@ -1291,7 +1299,7 @@
     justify-content: space-between;
   }
   .explore h1 {
-    margin-block: clamp(3rem, 9vh, 6rem) clamp(2.5rem, 7vh, 5rem);
+    margin-block: clamp(3rem, 9svh, 6rem) clamp(2.5rem, 7svh, 5rem);
     font-size: clamp(2.625rem, 7vw, 5.5rem);
   }
   .explore h1 span {

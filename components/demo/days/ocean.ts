@@ -102,8 +102,8 @@ export const ocean: Day = {
   opening: "ball",
   cover: "/ocean/glow-900.webp",
   share: {
-    description: "Put all the water on Earth in one ball, wait six hours for a sea to leave, and take something red down into the deep. A day of whoa to try.",
-    image: "/ocean/share.jpg",
+    description: "Put all the water on Earth in one ball, wait six hours for a sea to leave, and take something red down into the deep. A day full of whoas to try.",
+    image: "/ocean/share-2.jpg",
     alt: "whoa. A day of ocean, beside small waves glowing blue in the dark",
   },
   cards: [

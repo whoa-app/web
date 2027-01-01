@@ -168,7 +168,7 @@ function FullScreen({ day, open, from, onClosed }: { day: Preview; open: boolean
     <dialog
       ref={dialog}
       className="try-full"
-      aria-label={`A day of whoa: ${day.theme}`}
+      aria-label={`A day full of whoas: ${day.theme}`}
       onCancel={(e) => {
         // the file picker sends one of these too when it's dismissed
         if (e.target !== e.currentTarget) return;

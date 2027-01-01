@@ -8,7 +8,7 @@ import { WaitlistForm, WaitlistProvider } from "@/components/waitlist";
 /** What a day's own page tells search engines and shared links. */
 export function dayMetadata(day: string): Metadata {
   const { id, theme, share } = days[day];
-  const title = `${theme} | A day of whoa`;
+  const title = `${theme} | A day full of whoas`;
   const images = [{ url: share.image, width: 1200, height: 630, alt: share.alt }];
   return {
     title,

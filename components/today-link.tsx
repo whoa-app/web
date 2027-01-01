@@ -10,14 +10,14 @@ export function TodayLink({ days, className }: { days: Preview[]; className?: st
   if (!date) {
     return (
       <Link href="/explore" className={className}>
-        Try the latest whoa
+        Try the latest whoas
       </Link>
     );
   }
   const { day, today } = current(days, date);
   return (
     <Link href={`/${day.id}`} className={className}>
-      Try {today ? "today’s" : "the latest"} whoa: {day.theme.toLowerCase()}
+      Try {today ? "today’s" : "the latest"} whoas: {day.theme.toLowerCase()}
     </Link>
   );
 }
@@ -38,5 +38,5 @@ export function TodayIs({ days }: { days: Preview[] }) {
 export function DayTitle({ id, days }: { id: string; days: Preview[] }) {
   const date = useDate();
   const now = date && current(days, date);
-  return <span className="font-light">{!now || now.day.id !== id ? "A day of whoa:" : now.today ? "Today’s whoa:" : "The latest whoa:"}</span>;
+  return <span className="font-light">{!now || now.day.id !== id ? "A day full of whoas:" : now.today ? "Today’s whoas:" : "The latest whoas:"}</span>;
 }

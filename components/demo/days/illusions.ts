@@ -89,7 +89,7 @@ export const illusions: Day = {
   opening: "squares",
   cover: "/illusions/board-900.webp",
   share: {
-    description: "Move a square that isn’t the grey you think it is, stand under a dome that isn’t there, and hold the Moon between two fingers. A day of whoa to try.",
+    description: "Move a square that isn’t the grey you think it is, stand under a dome that isn’t there, and hold the Moon between two fingers. A day full of whoas to try.",
     image: "/illusions/share.jpg",
     alt: "whoa. A day of illusions, beside a checkerboard with a shadow across it",
   },

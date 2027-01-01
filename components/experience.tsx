@@ -24,8 +24,9 @@ function box(el: HTMLElement): Box {
 }
 
 /**
- * A phone's address bar changes the height of the screen as the page scrolls. The hero keeps the height it
- * first had, and the canvas is as tall as the phone, so nothing is laid out again until the width changes.
+ * A phone's address bar changes the height of the screen as the page scrolls. The hero holds the height it was
+ * given, and the canvas is as tall as the phone, so nothing is laid out again on the way. It takes the new height
+ * when the width changes, or when the page rests at the top (see `settle`).
  */
 function holdSize(root: HTMLElement, canvas: HTMLCanvasElement) {
   if (!matchMedia("(pointer: coarse)").matches) return null;
@@ -161,8 +162,23 @@ export function Experience({ children }: { children: React.ReactNode }) {
       });
     });
 
+    // back at the top with the bar in a different place, the hero fills the screen again
+    let resting = 0;
+    const settle = () => {
+      clearTimeout(resting);
+      if (!held || scrollY > 0) return;
+      resting = window.setTimeout(() => {
+        if (!held || intro || scrollY > 0 || held.h === innerHeight) return;
+        held = holdSize(root, node);
+        layout = measurePage(root, node);
+        engine?.redraw();
+        void letter();
+      }, 250);
+    };
+
     let lastY = scrollY;
     const onScroll = () => {
+      settle();
       // the page never waits for the intro
       if (scrollY > 2) hurry();
       // past the hero the page stops dead at its end, or the bounce would show the eye under the footer
@@ -222,6 +238,7 @@ export function Experience({ children }: { children: React.ReactNode }) {
     })();
 
     addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", settle);
     addEventListener("pointermove", onMove, { passive: true });
     addEventListener("pointerdown", onDown, { passive: true });
     addEventListener("pointerup", onUp, { passive: true });
@@ -233,6 +250,8 @@ export function Experience({ children }: { children: React.ReactNode }) {
       cancelAnimationFrame(queued);
       observer.disconnect();
       removeEventListener("scroll", onScroll);
+      removeEventListener("resize", settle);
+      clearTimeout(resting);
       removeEventListener("pointermove", onMove);
       removeEventListener("pointerdown", onDown);
       removeEventListener("pointerup", onUp);

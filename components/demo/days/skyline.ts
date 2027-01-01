@@ -61,7 +61,7 @@ export const skyline: Day = {
   opening: "lift",
   cover: "/skyline/bridge-900.webp",
   share: {
-    description: "Watch the sun set twice, meet a city made of mud, and see a street four days before it was gone. A day of whoa to try.",
+    description: "Watch the sun set twice, meet a city made of mud, and see a street four days before it was gone. A day full of whoas to try.",
     image: "/skyline/share.jpg",
     alt: "whoa. A day of skylines, over Brooklyn Bridge at sunset",
   },

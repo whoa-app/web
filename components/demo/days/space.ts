@@ -61,7 +61,7 @@ export const space: Day = {
   opening: "hello",
   cover: "/space/eclipse-900.webp",
   share: {
-    description: "Say hello to Voyager 1, guess the colour of a sunset on Mars, and drop a feather on the Moon. A day of whoa to try.",
+    description: "Say hello to Voyager 1, guess the colour of a sunset on Mars, and drop a feather on the Moon. A day full of whoas to try.",
     image: "/space/share.jpg",
     alt: "whoa. A day of space, over a half-lit Earth setting behind the Moon",
   },
