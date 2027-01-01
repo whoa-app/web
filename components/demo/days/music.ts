@@ -44,7 +44,7 @@ export const music: Day = {
   date: "2027-01-03",
   theme: "Music",
   line: "Not just what you hear.",
-  letters: "rise",
+  letters: "pluck",
   opening: "string",
   cover: "/music/guitar-900.webp",
   share: {

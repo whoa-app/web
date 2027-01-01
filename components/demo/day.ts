@@ -67,7 +67,7 @@ export type Day = {
   theme: string;
   line: string;
   /** How the theme's letters arrive. It comes from the theme, so a new day brings its own. Kept in `titles.tsx`. */
-  letters: "rise" | "float" | "tilt" | "swell";
+  letters: "rise" | "float" | "tilt" | "swell" | "pluck";
   /** Something to do before the cards. Each is a component, listed in `demo.tsx`. */
   opening?: "lift" | "hello" | "squares" | "ball" | "string";
   /** Shown on the homepage before it's opened. */

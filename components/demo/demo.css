@@ -1878,6 +1878,23 @@
     width: calc(100% + 1em);
     height: 1.67em;
   }
+  .pluck {
+    position: relative;
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .pluck svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    fill: none;
+  }
   /* a faint reflection, gone within a few lines */
   .water {
     position: absolute;

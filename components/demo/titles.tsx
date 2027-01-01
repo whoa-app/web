@@ -190,10 +190,78 @@ function Swell({ letters, t }: Title) {
 
 const STILL = 2.55;
 
+/* ---- pluck: the whole word is one string, pulled and let go ---- */
+
+/** When the string is let go. */
+const LET_GO = 0.95;
+/** Where along the string it's held, from 0 to 1. */
+const HELD = 0.36;
+
+/** How far the string is from rest at x, from 0 to 1 along it. Positive is down. */
+function bend(x: number, s: number) {
+  if (s < LET_GO) {
+    const pull = ease(s, 0.25, LET_GO - 0.05);
+    return pull * (x < HELD ? x / HELD : (1 - x) / (1 - HELD));
+  }
+  // a plucked string is many simple waves at once, and the quick ones die first
+  const after = s - LET_GO;
+  const fade = 1 - ease(s, 1.9, 2.6);
+  let sum = 0;
+  for (let n = 1; n <= 5; n++) {
+    const size = (2 * Math.sin(n * Math.PI * HELD)) / (n * n * Math.PI * Math.PI * HELD * (1 - HELD));
+    sum += size * Math.sin(n * Math.PI * x) * Math.cos(2 * Math.PI * 3.1 * n * after) * Math.exp(-after * (1.5 + n * n * 0.55));
+  }
+  return sum * fade;
+}
+
+function Pluck({ letters, t }: Title) {
+  const word = useRef<HTMLSpanElement>(null);
+  const line = useRef<SVGPathElement>(null);
+  const opacity = useTransform(t, (s) => ease(s, 0, 0.45));
+  const string = useTransform(t, (s) => 0.55 * ease(s, 0, 0.45) * (1 - ease(s, 1.7, 2.4)));
+  const draw = useRef<(s: number) => void>(undefined);
+
+  useLayoutEffect(() => {
+    const el = word.current!;
+    const spans = [...el.querySelectorAll<HTMLElement>(".stand")];
+    const { offsetWidth: width, offsetHeight: height } = el;
+    const middles = spans.map((span) => (span.offsetLeft - spans[0].offsetLeft + span.offsetWidth / 2) / width);
+    const below = el.closest<HTMLElement>(".opening")!.clientHeight - el.closest<HTMLElement>(".opening-words")!.offsetTop - height;
+    const far = Math.min(height * 1.5, below - height * 0.4);
+    draw.current = (s) => {
+      spans.forEach((span, i) => {
+        const x = middles[i];
+        const slope = ((bend(x + 0.02, s) - bend(x - 0.02, s)) * far) / (0.04 * width);
+        span.style.transform = `translateY(${bend(x, s) * far}px) rotate(${Math.atan(slope) * 0.8}rad)`;
+      });
+      let d = "";
+      for (let k = 0; k <= 48; k++) d += `${k ? "L" : "M"}${(k / 48) * width} ${height / 2 + bend(k / 48, s) * far}`;
+      line.current!.setAttribute("d", d);
+    };
+    draw.current(t.get());
+  }, [letters, t]);
+
+  useMotionValueEvent(t, "change", (s) => draw.current?.(s));
+
+  return (
+    <span ref={word} className="pluck">
+      <motion.svg style={{ opacity: string }}>
+        <path ref={line} />
+      </motion.svg>
+      {letters.map((letter, i) => (
+        <motion.span key={i} className="stand floating" style={{ opacity }}>
+          {letter}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
+
 /** One per theme, and each comes from its theme. A new day brings its own. */
 export const TITLES: Record<Day["letters"], (title: Title) => React.ReactNode> = {
   rise: Rise,
   float: Float,
   tilt: Tilt,
   swell: Swell,
+  pluck: Pluck,
 };
