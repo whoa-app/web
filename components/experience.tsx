@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { EyeEngine, type EyeEvent, type EyeFrame } from "@/lib/eye-engine";
 import { eyeBus, markEyeLoaded } from "@/lib/eye-bus";
-import { lockIntro, type IntroLock } from "@/lib/intro-lock";
 import { Button } from "@/components/ui/button";
 import { LiveEye } from "@/components/live-eye";
 import { WaitlistForm } from "@/components/waitlist";
@@ -75,17 +74,19 @@ export function Experience({ children }: { children: React.ReactNode }) {
     let layout = measurePage(root, node);
     let engine: EyeEngine | null = null;
     let live = true;
-    const lock: IntroLock | null = eyeBus.played ? null : lockIntro(() => engine?.skip());
-    /** Skips the intro. Before the eye has loaded, letting go of the page means it won't play. */
+    let intro = !eyeBus.played && !still && !location.hash && scrollY < 40;
+    /** Skips the intro. Before the eye has loaded, the words show without it. */
     const hurry = () => {
-      engine?.skip();
-      if (!eyeBus.current) lock?.release();
+      if (!intro) return;
+      intro = false;
+      if (eyeBus.current) engine?.skip();
+      else show("words", "impact", "lettered");
     };
 
     const show = (...e: EyeEvent[]) => {
       if (!live) return;
       setOn((s) => [...new Set([...s, ...e])]);
-      if (e.includes("lettered")) lock?.release();
+      if (e.includes("lettered")) intro = false;
     };
     const giveUp = () => {
       if (live) setFailed(true);
@@ -162,11 +163,8 @@ export function Experience({ children }: { children: React.ReactNode }) {
 
     let lastY = scrollY;
     const onScroll = () => {
-      // the page is locked during the intro, so only a restored position or a jump gets here
-      if (scrollY > 40 && lock?.held) {
-        hurry();
-        lock.release();
-      }
+      // the page never waits for the intro
+      if (scrollY > 2) hurry();
       // past the hero the page stops dead at its end, or the bounce would show the eye under the footer
       document.documentElement.toggleAttribute("data-deep", scrollY > innerHeight);
       engine?.stir(Math.abs(scrollY - lastY) / 260);
@@ -194,7 +192,7 @@ export function Experience({ children }: { children: React.ReactNode }) {
     };
     // tabbing on into the page
     const onFocus = (e: FocusEvent) => {
-      if (lock?.held && !(e.target as Element).closest(".skip")) hurry();
+      if (!(e.target as Element).closest(".skip")) hurry();
     };
 
     (async () => {
@@ -213,8 +211,7 @@ export function Experience({ children }: { children: React.ReactNode }) {
         eyeBus.current = engine;
         observer.observe(document.body);
         observer.observe(node);
-        lock?.renew();
-        engine.start(!!lock?.held && scrollY < 40);
+        engine.start(intro);
         eyeBus.played = true;
       } catch {
         engine?.destroy();
@@ -241,7 +238,6 @@ export function Experience({ children }: { children: React.ReactNode }) {
       removeEventListener("pointerup", onUp);
       removeEventListener("keydown", onKey);
       removeEventListener("focusin", onFocus);
-      lock?.destroy();
       document.documentElement.removeAttribute("data-deep");
       document.documentElement.removeEventListener("pointerleave", onLeave);
       if (eyeBus.current === engine) eyeBus.current = null;
@@ -251,7 +247,7 @@ export function Experience({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <canvas ref={canvas} aria-hidden className="stage" data-failed={failed || undefined} data-live={on.length > 0 || undefined} />
+      <canvas ref={canvas} aria-hidden className="stage" data-failed={failed || undefined} data-live={on.includes("start") || undefined} />
       <section ref={hero} id="top" className="hero" data-on={on.join(" ")} data-plain={failed || undefined}>
         <h1 aria-label="What makes you go whoa?">
           <span aria-hidden className="motto">

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 import type { Preview } from "@/components/demo/days";
 import { TodayLink } from "@/components/today-link";
 import { Demo, useRoomy } from "@/components/try-day";
@@ -22,6 +22,16 @@ export function DayStage({ day, days, children }: Props) {
   const [open, setOpen] = useState(false);
   if (date && !open && (date >= day.date || unlocked())) setOpen(true);
   const close = useCallback(() => router.push("/"), [router]);
+
+  // the page behind a day holds still, only while the day is on screen
+  useLayoutEffect(() => {
+    if (!open) return;
+    const html = document.documentElement;
+    html.dataset.day = "";
+    return () => {
+      delete html.dataset.day;
+    };
+  }, [open]);
 
   if (date && !open) return <Soon day={day} days={days} date={date} />;
   return (

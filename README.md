@@ -37,7 +37,6 @@ The page now needs a Node.js server or a host that runs Next.js, not a static ex
 |---|---|
 | `app/page.tsx` | Section order and copy |
 | `components/experience.tsx` | Intro, hero and the eye behind the page |
-| `lib/intro-lock.ts` | Holds the page still while the intro plays |
 | `components/try-day.tsx` | The playable day: in a phone on large screens, full screen on small ones |
 | `components/demo/` | The day itself: an opening (`fact.tsx`, `hello.tsx`, `squares.tsx` or `ball.tsx`), then its cards. Each day is one file in `days/`, with its media in `public/<day>/` (`share.jpg` is its share image). To add one: write that file with its `date`, list it in `days/index.ts` and copy a small `app/<day>/page.tsx`. Each day opens by itself at midnight on its date, by the visitor’s own clock (`lib/today.ts`). Before that its page says when it opens, and once there’s no day for the date the newest one stays up as “the latest”. To look at a day early, add `?preview=1`, or `?preview=2027-01-01` to see the site as on that date. `/explore` lists them all. The poll’s percentages are an example, labelled as one, until there are real votes. What someone writes on a discussion card stays in the page, and only the question can be shared. Nothing in it is saved or sent |
 | `components/play/big-button.tsx` | The big button. Its nine surprises are listed at the top, each in its own file beside it |

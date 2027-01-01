@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { LOCK_EARLY } from "@/lib/intro-lock";
 import "./globals.css";
 
 const clash = localFont({
@@ -27,7 +26,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`dark ${clash.variable}`} suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: LOCK_EARLY }} />
         {children}
       </body>
     </html>

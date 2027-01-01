@@ -72,20 +72,9 @@
     scrollbar-color: #3a3835 #030303;
     scrollbar-gutter: stable;
   }
-  /* Set by lib/intro-lock.ts while the intro plays. */
-  html[data-intro]:not([data-intro="over"]) {
-    touch-action: pinch-zoom;
-    overscroll-behavior: none;
-  }
   /* Only past the hero, so pulling down at the top still refreshes. */
   html[data-deep] {
     overscroll-behavior-y: none;
-  }
-  /* Without a reserved gutter, hiding the scrollbar would shift the page. */
-  @supports (scrollbar-gutter: stable) {
-    html[data-intro]:not([data-intro="over"]) {
-      overflow: hidden;
-    }
   }
   body {
     @apply text-foreground;
@@ -1195,7 +1184,8 @@
     display: none;
   }
   @media not ((min-width: 48rem) and (min-height: 37.5rem)) {
-    html:has(.day) {
+    /* Set by components/day-stage.tsx. Not :has(.day): a page that's been left stays in the document, hidden. */
+    html[data-day] {
       overflow: hidden;
     }
     .day .phone {
