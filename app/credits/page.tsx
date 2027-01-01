@@ -32,7 +32,8 @@ export default function CreditsPage() {
         The page links to <a href="https://earth.nullschool.net/">earth.nullschool.net</a> by Cameron Beccario, the skyline day to{" "}
         <a href="https://1940s.nyc/">1940s.nyc</a> by Julian Boilen, the space day to{" "}
         <a href="https://www.joshworth.com/dev/pixelspace/pixelspace_solarsystem.html">If the Moon Were Only 1 Pixel</a> by Josh Worth, and the illusions day to{" "}
-        <a href="https://illusionoftheyear.com/2016/06/ambiguous-cylinder-illusion/">Ambiguous Cylinder Illusion</a> by Kokichi Sugihara. The tube on that card is our own drawing, made with his method. None has any connection to whoa.
+        <a href="https://illusionoftheyear.com/2016/06/ambiguous-cylinder-illusion/">Ambiguous Cylinder Illusion</a> by Kokichi Sugihara. The tube on that card is our own drawing, made with his method. The music day links to{" "}
+        <a href="https://musiclab.chromeexperiments.com/Song-Maker/">Song Maker</a> by Google Creative Lab, Yotam Mann and Use All Five. None has any connection to whoa.
       </p>
       <section className="mt-14">
         <h2 className="mb-4 text-lg font-medium">Where the facts come from</h2>
