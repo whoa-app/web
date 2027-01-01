@@ -257,7 +257,7 @@ export const music: Day = {
       done: {
         light: "Benjamin Franklin.",
         bold: "Yes, that one.",
-        detail: "He helped found the USA, and he invented things too. He heard a concert played on glasses with wet fingers. In 1761, he finished his own version: this one spins.",
+        detail: "He helped found the USA, and he invented things too. He heard a concert played on glasses with wet fingers. In 1761, he finished his own version, with glass bowls that spin.",
       },
       note: "A glass armonica from the 1700s, at The Met",
       picture: picture.glass,
