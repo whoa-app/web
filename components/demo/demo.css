@@ -1646,6 +1646,12 @@
       height: 178cqh;
       mask-image: linear-gradient(to right, transparent, #000 30%);
     }
+    /* its edge is see-through, so a redder picture underneath has to go once it's covered */
+    .pic[data-aside]:has(~ .sunk-photo[data-on]),
+    .sunk-photo img[data-on]:has(+ img[data-on]) {
+      opacity: 0;
+      transition: opacity 0.6s linear 1.2s;
+    }
     .scrim.clear {
       background: linear-gradient(to bottom, rgb(3 3 3 / 0.62), transparent 5rem);
     }

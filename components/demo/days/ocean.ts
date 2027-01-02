@@ -58,11 +58,12 @@ const picture = {
     tiny: "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBgCdASoqADwAPzmGuFOvKSYisBgMAeAnCUAaGYHo2SPVm3fHkNMQC7CeIVjpRlfLS6y13SUiOOWtwAD+nsPZvY8JFcsRe+Qd/615+5GAGJjt1ovny6NgsIrZL1X8l35XW37XzrxsyAApAuFEjPTS3GdAQu1j2areriJhX45p3dWeWLBf5c3ZIUz9wzXAkAAAAA==",
   },
   red: {
-    src: "/ocean/red",
+    src: "/ocean/vermilion",
     ratio: [900, 1600],
-    alt: "A crowd of bright red striped fish",
-    focus: "50% 40%",
-    tiny: "data:image/webp;base64,UklGRkQBAABXRUJQVlA4IDgBAACwCACdASoqAEsAPzmIvVUvKKajLvkqAeAnCWYAzF25gLBfxAg/JIPqy+5D5cT+FwUMoNUxiv/AIPPfGV6kvfHlj4Auieg4alIktLzuqPgA4CUm8fWejo56hnSzPbfFG6Y7sEhQVOkn2QY/sgu0jX6DnyGz46JfwLmBn7pwKSarvuwbSfzdVTRpFw7R9z7+hHG9Rwh6p+ZoR1/6JBNnsnp2azAFoSj82lx2tAKghZ1JgJO+etz+tuc4FuDpXKMz5RPJUpb0ZY118NdHAi/Mip1s1H293GiQiGa0QX0+WlvFS2Yjjl38UqzSZJvbXEGlr2MhDmtootABPQxIDq/T5N+/M0e7SY2ND5VjwqvkUEJ2dHo5xr0OkkpNkPoCDaGg5ImKC4f+CW5A/ceixQKJAefW7Xii+qCAAAA=",
+    alt: "A big bright red fish resting beside a rock",
+    focus: "50% 18%",
+    aside: true,
+    tiny: "data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAADQBwCdASoqAEsAPzmMvVYvKaajrNgKqeAnCWYAz9wp5XpyboXmpP64BnXw4wRUdK5+l/jWJca2p0dBgGyah1MtSxVJGp9gAAD+6M6Ad8axjYcwavQQRBhdq4FWjJbNxKS1FQ9yg3rL+jFdLqQjjgUsdfTtRMEpuTJFldhUR2mJe/Zpgr9k8YObgeRSQQj146+7+5cF8dTecDSsOrZwDdYRkTJkaIhku4LDSfHQjk3p+Tip75Xzhz4S/cWt0MvLV/FCqcZoRJvbFJr2TslsNeGKaAj1rpLwsxyw62f+GTApokj3hGiGVn20viwxSpXyyyl/jt97pa9aZj7O/AAAAA==",
   },
   colony: {
     src: "/ocean/colony",
