@@ -404,10 +404,10 @@
     position: absolute;
     inset: 0;
   }
-  .explained :is(.words, .film-switch, .half-words, .seam, .poll-why, .hello-pill, .skip) {
+  .explained :is(.words, .film-switch, .sound, .half-words, .seam, .poll-why, .hello-pill, .skip) {
     transition: opacity 0.2s linear;
   }
-  .explained[data-open] :is(.words, .film-switch, .half-words, .seam, .poll-why, .hello-pill, .skip) {
+  .explained[data-open] :is(.words, .film-switch, .sound, .half-words, .seam, .poll-why, .hello-pill, .skip) {
     opacity: 0;
   }
   .why {
@@ -788,6 +788,28 @@
     bottom: var(--bottom);
     flex-wrap: wrap-reverse;
     max-width: calc(100% - 2 * var(--edge));
+  }
+  .film-switch:has(~ .sound) {
+    max-width: calc(100% - 2 * var(--edge) - 3.5rem);
+  }
+  .sound {
+    position: absolute;
+    right: var(--edge);
+    bottom: var(--bottom);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    opacity: 0;
+    visibility: hidden;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: opacity 0.3s linear, visibility 0.3s;
+  }
+  .sound[data-shown] {
+    opacity: 1;
+    visibility: visible;
   }
   .film-switch [data-why] {
     animation: fresh 0.6s var(--ease-out) 0.5s both;

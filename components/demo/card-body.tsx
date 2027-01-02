@@ -8,6 +8,7 @@ import { Lake } from "@/components/demo/lake";
 import { Light } from "@/components/demo/light";
 import { Near } from "@/components/demo/near";
 import { Sink } from "@/components/demo/sink";
+import { SoundButton, useClip } from "@/components/demo/sound";
 import { Explained, WhyButton } from "@/components/demo/why";
 import { SIZES, srcOf, srcSetOf } from "@/components/demo/pictures";
 
@@ -172,20 +173,7 @@ function Video({ card, depth, active, calm, kept, onKeep }: { card: Of<"video">;
   // it starts one card early, so it is already moving when it comes into view
   const near = active && !after && (depth === 0 || depth === 1);
 
-  useEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    if (!near || !wanted) {
-      el.pause();
-      return;
-    }
-    const play = () => {
-      if (!document.hidden) el.play().catch(() => {});
-    };
-    play();
-    document.addEventListener("visibilitychange", play);
-    return () => document.removeEventListener("visibilitychange", play);
-  }, [near, wanted]);
+  const { silent, toggle: toggleSound } = useClip(video, { on: near && wanted, here: active && !after && depth === 0 });
 
   const toggle = () => {
     if (playing) {
@@ -241,6 +229,7 @@ function Video({ card, depth, active, calm, kept, onKeep }: { card: Of<"video">;
           onKeep(!after);
         }}
       />
+      {!after && <SoundButton shown={depth === 0 && wanted} silent={silent} onClick={toggleSound} />}
     </>
   );
 }

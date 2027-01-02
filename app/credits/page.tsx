@@ -26,7 +26,8 @@ export default function CreditsPage() {
       <h1 className="display-md mt-20">Credits</h1>
       <p className="body mt-5">
         The pictures on this site, including the small ones that make up the eye, were cropped, resized and colour graded. Other changes are listed
-        with each one. Nobody here endorses whoa.
+        with each one. Some videos have sound that was added later, and each one says so. The notes on the illusions wheel and the music on the ocean
+        video are our own. Nobody here endorses whoa.
       </p>
       <p className="body mt-4">
         The page links to <a href="https://earth.nullschool.net/">earth.nullschool.net</a> by Cameron Beccario, the skyline day to{" "}

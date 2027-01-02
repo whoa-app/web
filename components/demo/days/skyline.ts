@@ -106,7 +106,7 @@ export const skyline: Day = {
       kind: "A video",
       light: "This street had",
       bold: "four days left.",
-      detail: "San Francisco, 14 April 1906, filmed from a cable car.",
+      detail: "San Francisco, 14 April 1906, filmed from a cable car. The film is silent. We added the sounds.",
       picture: picture.market,
       video: { mp4: "/skyline/market.mp4", webm: "/skyline/market.webm" },
       after: {

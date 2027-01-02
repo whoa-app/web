@@ -14,8 +14,8 @@ const picture = {
     tiny: "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBgCdASoqAEsAPzmYwlkvKyejqJgJceAnCWcA1XwWrzphLEU2uUX+mibkBxc2EB8ajt0FtPILSPo7CjAA/RvxUpeIYlfYIBx1pwLGor5/Q9xDegk2hK+FjtTt4MdnY+qkAlRyOi5SJLJCzJs9uCC3QaQN7WL54KkOpfIAAAA=",
   },
   theremin: {
-    src: "/music/theremin", ratio: [900, 1600], alt: "Two musicians on a stage, one with her hands held beside a box", focus: "50% 24%", aside: true,
-    tiny: "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoYACsAP1WgxluxqyekJWsyMCqJZQDOsAVZgHDv1z3qCwGMAADww2r70Slwke+EcZ+YfuVrh789+BN0dkPcP2EVLDgQLdbUDsT6cAyXavIuy7iragzPkYajxOhU0V8FKxv2yXKkB040p0GyJhVwAA==",
+    src: "/music/theremin", ratio: [900, 1600], alt: "A person behind a smooth white box with a tall rod on one side and a loop on the other. Both hands are in the air, touching nothing", focus: "50% 30%", aside: true,
+    tiny: "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAAAQCACdASoqAEsAPzmQtlQvKqSjLvtqAeAnCWUAzYQQRTy/1q2oKCieA6MADQiQj6SZ9ReoHj6jwFPX9mmAOxbW/otAepQF/sQAAP6TCmwYBIhuTJklySy6qwL1fm+GOQFtZ9yqboCSmmvzIjfXb/1d/TtxGrFQw6eJKolHPdBFhxlkvjWn43UT5AR2DYt2rUieqy153OQNEeIMyNvtLdW2Kpi9IrkkFFKT0pc1wuK4shfJNEgKs7UemFcduCTX4q+DEBdP2qwen8XjMyXLYWUAQAA=",
   },
   sea: {
     src: "/music/sea", ratio: [900, 1292], alt: "People sitting on stone steps by the sea at sunset in Zadar", focus: "50% 0%",
@@ -88,15 +88,15 @@ export const music: Day = {
     {
       type: "video",
       kind: "Watch closely",
-      light: "Watch her hands.",
-      bold: "Where are the keys?",
-      detail: "Follow the player on the right.",
+      light: "Where are",
+      bold: "the keys?",
+      detail: "Watch the hands. Every note comes from this white box.",
       picture: picture.theremin,
       video: { mp4: "/music/theremin.mp4", webm: "/music/theremin.webm" },
       after: {
-        light: "She plays it",
-        bold: "without touching.",
-        detail: "This is a theremin. Leon Theremin, a Russian scientist, first showed it to people in 1920. One hand changes the note, the other changes how loud it is.",
+        light: "No one",
+        bold: "touches it.",
+        detail: "This is a theremin. Leon Theremin, a Russian scientist, first showed one in 1920. This one is modern. One hand changes the note, the other changes how loud it is.",
         show: "Show me",
         hide: "Watch it again",
         picture: picture.theremin,
@@ -109,7 +109,7 @@ export const music: Day = {
           "Inside the box, electricity wobbles very fast. The box turns that wobble into a note.",
           "A hand near the upright antenna changes the wobble, even without touching it.",
           "It’s like walking up to a fire. Closer feels hotter. Here, closer sounds higher.",
-          "Her hands play the gap, not the box.",
+          "The hands play the gap, not the box.",
         ],
       },
       sources: [
