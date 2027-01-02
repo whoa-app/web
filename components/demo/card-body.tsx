@@ -173,7 +173,7 @@ function Video({ card, depth, active, calm, kept, onKeep }: { card: Of<"video">;
   // it starts one card early, so it is already moving when it comes into view
   const near = active && !after && (depth === 0 || depth === 1);
 
-  const { silent, toggle: toggleSound } = useClip(video, { on: near && wanted, here: active && !after && depth === 0 });
+  const { silent, toggle: toggleSound, replay } = useClip(video, { on: near && wanted, here: active && !after && depth === 0 });
 
   const toggle = () => {
     if (playing) {
@@ -222,9 +222,9 @@ function Video({ card, depth, active, calm, kept, onKeep }: { card: Of<"video">;
         after={after}
         onTurn={() => {
           if (after) {
-            // back to how it began, from the first moment
-            if (video.current) video.current.currentTime = 0;
-            setWanted(!calm);
+            // they asked to watch it, so it plays even when it wouldn't start by itself
+            replay();
+            setWanted(true);
           }
           onKeep(!after);
         }}

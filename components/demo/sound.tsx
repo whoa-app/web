@@ -113,7 +113,17 @@ export function useClip(video: RefObject<HTMLVideoElement | null>, { on, here }:
     if (on && el.paused) void el.play().catch(() => {});
   };
 
-  return { silent, toggle };
+  /** From the first moment. Call it inside the tap that asked, which some phones require in low power mode. */
+  const replay = () => {
+    const el = video.current;
+    if (!el) return;
+    rewind(el);
+    mute(el, isOff());
+    // if it's refused, the effect above tries again without sound
+    void el.play().catch(() => {});
+  };
+
+  return { silent, toggle, replay };
 }
 
 export function SoundButton({ shown, silent, onClick }: { shown: boolean; silent: boolean; onClick: () => void }) {
