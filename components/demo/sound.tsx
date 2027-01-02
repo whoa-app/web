@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 
 const KEY = "whoa-sound";
 let off: boolean | undefined;
@@ -32,6 +32,60 @@ const rewind = (el: HTMLVideoElement) => {
 
 /** The one video that can be heard. */
 let heard: HTMLVideoElement | null = null;
+
+type Sources = { mp4: string; webm: string };
+const clips = new Map<string, HTMLVideoElement>();
+
+/** A card is dropped once it's left, and Safari would download its whole clip again each time it came back. So the video itself is kept. */
+function clipOf({ mp4, webm }: Sources) {
+  const had = clips.get(mp4);
+  if (had && !had.error && had.networkState !== HTMLMediaElement.NETWORK_NO_SOURCE) return had;
+  const el = document.createElement("video");
+  el.className = "pic clip";
+  el.muted = el.defaultMuted = el.loop = el.playsInline = el.disablePictureInPicture = true;
+  el.preload = "auto";
+  el.ariaHidden = "true";
+  for (const [src, type] of [[mp4, "video/mp4"], [webm, "video/webm"]]) {
+    const source = document.createElement("source");
+    source.src = src;
+    source.type = type;
+    el.append(source);
+  }
+  clips.set(mp4, el);
+  return el;
+}
+
+/** Puts a card's clip in `frame` while the card is there. It stays unseen until it has started. */
+export function useVideo(sources: Sources, aside?: boolean | string) {
+  const frame = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const { mp4, webm } = sources;
+
+  useLayoutEffect(() => {
+    const el = clipOf({ mp4, webm });
+    const started = () => {
+      el.dataset.seen = "";
+      setPlaying(true);
+    };
+    const paused = () => setPlaying(false);
+    delete el.dataset.seen;
+    if (aside) el.dataset.aside = String(aside);
+    el.addEventListener("playing", started);
+    el.addEventListener("pause", paused);
+    frame.current!.append(el);
+    video.current = el;
+    return () => {
+      el.removeEventListener("playing", started);
+      el.removeEventListener("pause", paused);
+      el.pause();
+      el.remove();
+      video.current = null;
+    };
+  }, [mp4, webm, aside]);
+
+  return { frame, video, playing };
+}
 
 /**
  * Plays a looping video while `on`, and lets it be heard only while it's `here`, the card in hand.

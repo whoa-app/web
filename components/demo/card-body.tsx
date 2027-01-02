@@ -8,7 +8,7 @@ import { Lake } from "@/components/demo/lake";
 import { Light } from "@/components/demo/light";
 import { Near } from "@/components/demo/near";
 import { Sink } from "@/components/demo/sink";
-import { SoundButton, useClip } from "@/components/demo/sound";
+import { SoundButton, useClip, useVideo } from "@/components/demo/sound";
 import { Explained, WhyButton } from "@/components/demo/why";
 import { SIZES, srcOf, srcSetOf } from "@/components/demo/pictures";
 
@@ -165,10 +165,8 @@ function Guess({ card, kept, onKeep }: { card: Of<"guess"> } & Keeps) {
 }
 
 function Video({ card, depth, active, calm, kept, onKeep }: { card: Of<"video">; depth: number; active: boolean; calm: boolean } & Keeps) {
-  const video = useRef<HTMLVideoElement>(null);
+  const { frame, video, playing } = useVideo(card.video, card.picture.aside);
   const [wanted, setWanted] = useState(!calm);
-  const [playing, setPlaying] = useState(false);
-  const [seen, setSeen] = useState(false);
   const after = kept === true;
   // it starts one card early, so it is already moving when it comes into view
   const near = active && !after && (depth === 0 || depth === 1);
@@ -188,26 +186,7 @@ function Video({ card, depth, active, calm, kept, onKeep }: { card: Of<"video">;
   return (
     <>
       <Pic picture={card.picture} />
-      <video
-        ref={video}
-        className="pic clip"
-        data-aside={card.picture.aside}
-        data-seen={seen || undefined}
-        muted
-        loop
-        playsInline
-        disablePictureInPicture
-        preload="auto"
-        aria-hidden
-        onPlaying={() => {
-          setPlaying(true);
-          setSeen(true);
-        }}
-        onPause={() => setPlaying(false)}
-      >
-        <source src={card.video.mp4} type="video/mp4" />
-        <source src={card.video.webm} type="video/webm" />
-      </video>
+      <div ref={frame} />
       <div className="after" data-on={after || undefined} aria-hidden={!after}>
         <Pic picture={card.after.picture} />
       </div>
